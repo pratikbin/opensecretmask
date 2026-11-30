@@ -11,7 +11,7 @@ const CONSUMED =
   'osm: consumed. The delivery could not be masked, so it was not queued.'
 
 /**
- * The five prompt-side channels, all outbound.
+ * The prompt-side channels, all outbound.
  *
  * `prompt.submit`   what the person typed, plus any context blocks attached.
  * `prompt.context`  the blocks on the first user message. `claudeMd` lives
@@ -70,6 +70,27 @@ export function registerPrompt(on: On, vault: Vault) {
       () => ({ blocks: [] }),
     )
   }).catch(() => ({ blocks: [] }))
+
+  // Every section of every system prompt the engine renders: the CLI's
+  // appended prompt and a custom subagent's own prompt, neither of which has a
+  // section name this file could list.
+  on('prompt.compose', async ($, e, next) => {
+    const { sections } = await next(e)
+    return guard(
+      () => ({ sections: sections.map((s) => ({ ...s, text: vault.mask(s.text, 'prompt.compose') })) }),
+      () => ({ sections: [] }),
+    )
+  }).catch(() => ({ sections: [] }))
+
+  // An MCP server's own description of its tool. The input schema is not
+  // offered to a hook, so a secret inside a nested schema description stays open.
+  on('tool.describe', async ($, e, next) => {
+    const out = await next(e)
+    return guard(
+      () => vault.maskDeep(out, `describe:${e.tool}`),
+      () => ({ ...out, description: '' }),
+    )
+  }).catch(() => ({ description: '' }))
 
   on('prompt.section', async ($, e, next) => {
     const { text } = await next(e)

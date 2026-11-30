@@ -374,7 +374,7 @@ bun run scripts/unit-check.ts    # 579 checks on the pure logic
 bun run scripts/corpus-check.ts  # our rules vs gitleaks, Nosey Parker, secretlint fixtures
 npx --yes --package typescript@7 tsc -p tsconfig.json
 claude plugin validate .claude-plugin/plugin.json
-claude plugin test .              # 17 hook tests through the real engine, no login
+claude plugin test .              # 18 hook tests through the real engine, no login
 ```
 
 These cost real model calls:

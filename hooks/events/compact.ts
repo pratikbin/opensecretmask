@@ -24,11 +24,15 @@ const SKIP =
 export function registerCompact(on: On, vault: Vault) {
   on('session.compact', ($, e, next) => {
     const masked = guard(
-      () => e.messages.map((m) => scrub(m, vault)),
+      () => ({
+        messages: e.messages.map((m) => scrub(m, vault)),
+        // The summarizer is told `/compact <text>` too, and a person types it.
+        instructions: e.instructions && vault.mask(e.instructions, 'compact'),
+      }),
       () => undefined,
     )
     if (masked === undefined) return { skip: SKIP }
-    return next({ ...e, messages: masked })
+    return next({ ...e, ...masked })
   }).catch(() => ({ skip: SKIP }))
 }
 

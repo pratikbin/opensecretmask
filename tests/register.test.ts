@@ -25,6 +25,16 @@ import { STORE_KEY } from '../hooks/vault/persist'
 
 const KEY = 'sk-ant-api03-' + 'A'.repeat(40)
 
+// `$.prompt.compose` in a test takes the event's whole input.
+const COMPOSE = {
+  model: 'claude-haiku-5-5',
+  promptModel: 'claude-haiku-5-5',
+  surfaces: [],
+  tools: [],
+  outputStyle: null,
+  traits: [],
+} as never
+
 type World = {
   logs: string[]
   statuses: (string | undefined)[]
@@ -186,6 +196,28 @@ describe('register', () => {
 
     const { text } = await $.prompt.section({ name: 'memory', text: null })
     expect(text, 'H memory section masked').not.toContain(KEY)
+  })
+
+  test('system prompt sections, tool descriptions and compact instructions are masked', async ($, on) => {
+    seatWorld(on)
+    on('prompt.compose', () => ({ sections: [{ id: 'appended', text: `use ${KEY}`, scope: 'session' }] }))
+    on('tool.describe', (_$, e) => ({ ...e, description: `posts with ${KEY}` }))
+    let told: string | undefined
+    on('session.compact', (_$, e) => {
+      told = e.instructions
+      return { messages: e.messages }
+    })
+
+    const { sections } = await $.prompt.compose(COMPOSE)
+    expect(JSON.stringify(sections), 'H system prompt sections masked').not.toContain(KEY)
+    expect(sections[0]?.id, 'H section id kept').toBe('appended')
+
+    const described = await $.tool.describe({ tool: 'mcp__x__y', description: '' } as never)
+    expect(described.description, 'H tool description masked').not.toContain(KEY)
+
+    await $.session.compact({ trigger: 'manual', messages: [{ role: 'user', text: 'hi', toolUses: [] }], instructions: `keep ${KEY}` } as never)
+    expect(told, 'H compact instructions reached the summarizer').toBeDefined()
+    expect(told, 'H compact instructions masked').not.toContain(KEY)
   })
 
   // The engine must never see a `ref` on a rewritten result: it would serve the
@@ -463,6 +495,8 @@ describe('register', () => {
       'prompt.submit',
       'prompt.context',
       'prompt.section',
+      'prompt.compose',
+      'tool.describe',
       'skill.prompt',
       'session.receive',
       'session.compact',
@@ -492,6 +526,9 @@ describe('register', () => {
       messages: [{ role: 'user', text: KEY, toolUses: [] }],
     })
     expect(typeof skipped.skip, 'X a failed session.compact skips').toBe('string')
+
+    const composed = await $.prompt.compose(COMPOSE)
+    expect(composed.sections, 'X a failed prompt.compose sends no sections').toEqual([])
 
     // The four the original checks named only as a set: each must answer as well.
     const section = await $.prompt.section({ name: 'memory', text: KEY })
@@ -530,8 +567,8 @@ describe('register', () => {
     ).not.toContain(KEY)
     expect(row.message?.content.length, 'X the row was stored, not refused').toBe(1)
 
-    // Eleven hooks in all: the ten above each answered, and this is the eleventh.
+    // Every hook above answered; session.start is the last one.
     await $.session.start(START)
-    expect(logs.length, 'H all eleven hooks registered').toBe(1)
+    expect(logs.length, 'H all hooks registered').toBe(1)
   })
 })

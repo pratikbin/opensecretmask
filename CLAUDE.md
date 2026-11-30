@@ -25,7 +25,7 @@ Everything else in this codebase is negotiable. That is not.
 | `hooks/env.ts` | `.env` parsing, comment- and quote-aware |
 | `hooks/events/session-start.ts` | `.env` registration + persistence restore |
 | `hooks/events/tool-call.ts` | The round trip, both directions |
-| `hooks/events/prompt.ts` | The five channels that carry a prompt to the model |
+| `hooks/events/prompt.ts` | The five channels that carry a prompt to the model, plus `prompt.compose` and `tool.describe` |
 | `hooks/events/compact.ts` | `session.compact`, what the summarizer reads |
 | `hooks/events/append.ts` | `session.append`, every row a conversation keeps |
 | `hooks/events/agent-spawn.ts` | `agent.spawn` and `session.send`, the other-model boundary |
@@ -347,7 +347,7 @@ instead, because the engine rewrites the file.
 
 ```sh
 bun run scripts/unit-check.ts                          # 579 pure-logic checks
-claude plugin test .                                   # 17 hook tests, real engine, no login
+claude plugin test .                                   # 18 hook tests, real engine, no login
 bun run scripts/corpus-check.ts                        # our rules vs upstream fixtures
 bun run scripts/fetch-corpus.ts                        # refresh corpus/, needs network
 npx --yes --package typescript@7 tsc -p tsconfig.json  # NB: --package, see below
