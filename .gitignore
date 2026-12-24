@@ -1,7 +1,5 @@
 node_modules/
-bun.lock
 bun.lockb
-package.json
 *.log
 
 .env
@@ -28,3 +26,4 @@ docs/
 
 # Logs pulled back from a sandbox run
 matrix-*.log
+__pycache__/
