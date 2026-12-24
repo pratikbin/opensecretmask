@@ -71,9 +71,9 @@ export function registerPrompt(on: On, vault: Vault) {
     )
   }).catch(() => ({ blocks: [] }))
 
-  // Every section of every system prompt the engine renders: the CLI's
-  // appended prompt and a custom subagent's own prompt, neither of which has a
-  // section name this file could list.
+  // Every section the engine composes, named or not. The CLI's appended prompt
+  // and a custom subagent's own prompt join after this hook and stay unmasked:
+  // the live wire audit shows both, and no hook carries them.
   on('prompt.compose', async ($, e, next) => {
     const { sections } = await next(e)
     return guard(

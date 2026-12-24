@@ -1,0 +1,202 @@
+[
+  {
+    "rule": "Devin Personal API Key",
+    "from": "nomatch:devin-service-api-key::false positive 1",
+    "reason": "upstream NoMatch for the service-key rule is a personal key (apk_user_…): a real credential of the sibling rule"
+  },
+  {
+    "rule": "Artifactory API Key",
+    "from": "nomatch:artifactory-api-key::key without host",
+    "reason": "composite upstream (needs the JFrog host nearby); a real-shaped AKCp key is masked on its own"
+  },
+  {
+    "rule": "Artifactory Reference Token",
+    "from": "nomatch:artifactory-reference-token::token without host",
+    "reason": "composite upstream (needs the JFrog host nearby); a real-shaped cmVmd reference token is masked on its own"
+  },
+  {
+    "rule": "Cloudflare API Key",
+    "from": "nomatch:cloudflare-global-api-key::*",
+    "reason": "upstream NoMatch for a sibling Cloudflare rule is a value of this rule's own shape (a Cloudflare credential, wrong only for the sibling), so masking it is right"
+  },
+  {
+    "rule": "Cloudflare API Key",
+    "from": "nomatch:cloudflare-origin-ca-key::*",
+    "reason": "upstream NoMatch for a sibling Cloudflare rule is a value of this rule's own shape (a Cloudflare credential, wrong only for the sibling), so masking it is right"
+  },
+  {
+    "rule": "Cloudflare Global API Key",
+    "from": "nomatch:cloudflare-api-key.1::*",
+    "reason": "upstream NoMatch for a sibling Cloudflare rule is a value of this rule's own shape (a Cloudflare credential, wrong only for the sibling), so masking it is right"
+  },
+  {
+    "rule": "Cloudflare Global API Key",
+    "from": "nomatch:cloudflare-origin-ca-key::*",
+    "reason": "upstream NoMatch for a sibling Cloudflare rule is a value of this rule's own shape (a Cloudflare credential, wrong only for the sibling), so masking it is right"
+  },
+  {
+    "rule": "RunPod API Key",
+    "from": "nomatch:redirect-pizza-api-token.1::false positive 3",
+    "reason": "the NoMatch value is a full-shape rpa_ RunPod key under another service's variable name; the rpa_ head is the evidence"
+  },
+  {
+    "rule": "Upstash QStash Signing Key",
+    "from": "nomatch:upstash-qstash-signing-key.1::no provider context",
+    "reason": "see divergences/cloud.json: the sig_ head is kept as evidence without a provider name"
+  },
+  {
+    "rule": "Upstash QStash Token",
+    "from": "nomatch:upstash-qstash-token.1::no provider context",
+    "reason": "see divergences/cloud.json: the base64 {\"UserID\" head is the evidence"
+  },
+  {
+    "rule": "Upstash REST Token",
+    "from": "nomatch:upstash-blob-token.1::*",
+    "reason": "NoMatch values of the Upstash blob rule are malformed Upstash tokens under an UPSTASH_ name; masking them is right for a masker"
+  },
+  {
+    "rule": "Upstash REST Token",
+    "from": "nomatch:upstash-*",
+    "reason": "NoMatch values of the other Upstash rules (blob, box, developer, vector, redis) are Upstash tokens that are malformed or belong to a sibling under an UPSTASH_ name; masking them is right for a masker"
+  },
+  {
+    "rule": "Anthropic API Key",
+    "from": "nomatch:anthropic-*",
+    "reason": "a sibling Anthropic key type, or a key cut short or re-tailed: real key material, wrong only for the sibling rule (see divergences/core.json)"
+  },
+  {
+    "rule": "Anthropic API Key",
+    "from": "tree:scripts/local-e2e.sh",
+    "reason": "the file is an osm test fixture or e2e canary: a fabricated credential on purpose"
+  },
+  {
+    "rule": "Anthropic API Key",
+    "from": "tree:scripts/record-demo.sh",
+    "reason": "the file is an osm test fixture or e2e canary: a fabricated credential on purpose"
+  },
+  {
+    "rule": "Anthropic API Key",
+    "from": "tree:scripts/sandbox-e2e.sh",
+    "reason": "the file is an osm test fixture or e2e canary: a fabricated credential on purpose"
+  },
+  {
+    "rule": "Anthropic API Key",
+    "from": "tree:scripts/scenario-e2e.sh",
+    "reason": "the file is an osm test fixture or e2e canary: a fabricated credential on purpose"
+  },
+  {
+    "rule": "Private Key Block",
+    "from": "tree:scripts/unit-check.ts",
+    "reason": "the file is an osm test fixture or e2e canary: a fabricated credential on purpose"
+  },
+  {
+    "rule": "Google API Key",
+    "from": "nomatch:gcp-api-key::*",
+    "reason": "upstream excludes published example keys by a list; by shape they are live keys (see divergences/core.json)"
+  },
+  {
+    "rule": "GitLab PAT",
+    "from": "nomatch:gitlab-pat*",
+    "reason": "a glpat- placeholder of one repeated character; masking it costs nothing (see divergences/core.json)"
+  },
+  {
+    "rule": "Stripe Key",
+    "from": "nomatch:clerk-secret-key::*",
+    "reason": "a Clerk live secret key has the sk_live_ head: a real secret that Stripe Key masks first by rule order"
+  },
+  {
+    "rule": "Stripe Key",
+    "from": "nomatch:highnote-secret-live-key::*",
+    "reason": "a Highnote live secret key has the sk_live_ head: a real secret that Stripe Key masks first by rule order"
+  },
+  {
+    "rule": "Stripe Key",
+    "from": "nomatch:workos-production-api-key.1::*",
+    "reason": "a WorkOS live key has the sk_live_ head: a real secret that Stripe Key masks first by rule order"
+  },
+  {
+    "rule": "Vercel Token",
+    "from": "nomatch:vercel-ai-gateway-key::Wrong prefix",
+    "reason": "the NoMatch value is a token of another Vercel type, still a real Vercel credential"
+  },
+  {
+    "rule": "Vercel Token",
+    "from": "nomatch:vercel-app-refresh-token::Wrong prefix",
+    "reason": "the NoMatch value is a token of another Vercel type, still a real Vercel credential"
+  },
+  {
+    "rule": "Vercel Token",
+    "from": "nomatch:vercel-integration-token::Wrong prefix",
+    "reason": "the NoMatch value is a token of another Vercel type, still a real Vercel credential"
+  },
+  {
+    "rule": "Stripe Key",
+    "from": "nomatch:stripe-access-token::false positive 2",
+    "reason": "the value is a Highnote live secret key with the sk_live_ head: a real secret that Stripe Key masks first by rule order (see divergences/core.json)"
+  },
+  {
+    "rule": "Zoho OAuth Token",
+    "from": "nomatch:zoho-zapi-key.1::false positive 3",
+    "reason": "the value is a 1000.<hex32>.<hex32> Zoho OAuth token under a ZOHO_ name: a real credential of the sibling Zoho rule, which upstream rejects only for the zapi rule"
+  },
+  {
+    "rule": "Ebay Client Secret",
+    "from": "nomatch:ebay-client-secret::secret without client ID",
+    "reason": "upstream is composite (needs the client ID nearby); a PRD- eBay secret under EBAY_CLIENT_SECRET is masked on its own"
+  },
+  {
+    "rule": "Dropbox Short Lived API Token",
+    "from": "nomatch:dropbox-short-lived-api-token.2::legacy prefix only",
+    "reason": "NoMatch for the sl.u.A rule only: the same upstream catalog matches a legacy sl. token under a DROPBOX_ name with its dropbox-short-lived-api-token rule, which this rule is"
+  },
+  {
+    "rule": "Miro Access Token",
+    "from": "nomatch:miro-access-token::false positive 1",
+    "reason": "upstream gates on the word miro; the eyJtaXJv head is base64 of {\"miro, so the head is the evidence and the value is a real-shaped Miro token"
+  },
+  {
+    "rule": "Redirect Pizza API Token",
+    "from": "nomatch:runpod-api-key.1::false positive 2",
+    "reason": "the value is rpa_ plus 30 characters, exactly upstream's Redirect Pizza token; NoMatch for RunPod only because RunPod keys are longer"
+  },
+  {
+    "rule": "Buildkite Agent Session Token",
+    "from": "nomatch:buildkite-service-token::false positive 1",
+    "reason": "osm already accepted bkaa_ bodies of 24 to 128 characters before the port; an off-length token is still a Buildkite token"
+  },
+  {
+    "rule": "Buildkite Agent Session Token",
+    "from": "nomatch:buildkite-service-token::false positive 2",
+    "reason": "osm already accepted bkaa_ bodies of 24 to 128 characters before the port; an off-length token is still a Buildkite token"
+  },
+  {
+    "rule": "Endor Labs API Key",
+    "from": "nomatch:endorlabs-api-key::secret variable",
+    "reason": "the value is an endr+ token under a secret variable name: a real credential of the sibling endorlabs-api-secret rule; one rule covers both"
+  },
+  {
+    "rule": "Endor Labs API Key",
+    "from": "nomatch:endorlabs-api-secret::key variable",
+    "reason": "the value is an endr+ token under a key variable name: a real credential of the sibling endorlabs-api-key rule; one rule covers both"
+  },
+  {
+    "rule": "Sourcegraph Access Token",
+    "from": "nomatch:segment-public-api-token.1::false positive 2",
+    "reason": "the value is sgp_ plus 40 hex, a Sourcegraph token; NoMatch for Segment only because Segment tokens are 64 characters"
+  },
+  {
+    "rule": "Highnote Secret Live Key",
+    "from": "nomatch:stripe-access-token::false positive 2",
+    "reason": "the value is a Highnote live secret key under a HIGHNOTE_ name; upstream Stripe rejects it by its own sk_live_a2V5Xz filter"
+  },
+  {
+    "rule": "Resend API Key",
+    "from": "nomatch:resend-api-key.1::false positive 2",
+    "reason": "upstream limits the body to the base58 alphabet; osm keeps [A-Za-z0-9], since a real key outside that guess would reach the model, and the value keeps the re_ head and the 8_24 shape"
+  },
+  {
+    "rule": "WorkOS Production API Key",
+    "from": "nomatch:highnote-secret-live-key::false positive 2",
+    "reason": "WorkOS and Highnote live keys share the sk_live_a2V5Xz head and body; the value is a real key of one of the two under the other name"
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "rule": "mailchimp-api-key",
+    "test": "true positive 2",
+    "reason": "upstream fixture is a typo (MAILCHIMPE_KEY) that only matches because upstream allows 20 arbitrary characters after the vendor name; osm requires the name after the vendor to be a credential field"
+  },
+  {
+    "rule": "slack-webhook-url",
+    "test": "bare secret 2",
+    "reason": "osm masks a Slack webhook URL from the host on (hooks.slack.com/<path>/<token>), so the http:// or https:// scheme stays readable and the fake keeps the host as its head; the scheme is not part of the secret"
+  },
+  {
+    "rule": "slack-webhook-url",
+    "test": "bare secret 3",
+    "reason": "osm masks a Slack webhook URL from the host on (hooks.slack.com/<path>/<token>), so the http:// or https:// scheme stays readable and the fake keeps the host as its head; the scheme is not part of the secret"
+  },
+  {
+    "rule": "slack-webhook-url",
+    "test": "bare secret 4",
+    "reason": "osm masks a Slack webhook URL from the host on (hooks.slack.com/<path>/<token>), so the http:// or https:// scheme stays readable and the fake keeps the host as its head; the scheme is not part of the secret"
+  },
+  {
+    "rule": "slack-webhook-url",
+    "test": "bare secret 5",
+    "reason": "osm masks a Slack webhook URL from the host on (hooks.slack.com/<path>/<token>), so the http:// or https:// scheme stays readable and the fake keeps the host as its head; the scheme is not part of the secret"
+  },
+  {
+    "rule": "slack-webhook-url",
+    "test": "bare secret 7",
+    "reason": "osm masks a Slack webhook URL from the host on (hooks.slack.com/<path>/<token>), so the http:// or https:// scheme stays readable and the fake keeps the host as its head; the scheme is not part of the secret"
+  },
+  {
+    "rule": "slack-webhook-url",
+    "test": "bare secret 8",
+    "reason": "osm masks a Slack webhook URL from the host on (hooks.slack.com/<path>/<token>), so the http:// or https:// scheme stays readable and the fake keeps the host as its head; the scheme is not part of the secret"
+  },
+  {
+    "rule": "slack-webhook-url",
+    "test": "true positive 1",
+    "reason": "osm masks a Slack webhook URL from the host on (hooks.slack.com/<path>/<token>), so the http:// or https:// scheme stays readable and the fake keeps the host as its head; the scheme is not part of the secret"
+  },
+  {
+    "rule": "slack-webhook-url",
+    "test": "true positive 2",
+    "reason": "osm masks a Slack webhook URL from the host on (hooks.slack.com/<path>/<token>), so the http:// or https:// scheme stays readable and the fake keeps the host as its head; the scheme is not part of the secret"
+  },
+  {
+    "rule": "slack-webhook-url",
+    "test": "bare secret 9",
+    "reason": "osm masks a Slack webhook URL from the host on (hooks.slack.com/<path>/<token>), so the http:// or https:// scheme stays readable and the fake keeps the host as its head; the scheme is not part of the secret"
+  },
+  {
+    "rule": "telegram-bot-api-token",
+    "test": "true positive 2",
+    "reason": "free text \"telegram bot: <token>\" has no credential field name; the context-free Telegram Bot Token rule masks this 8-digit-id value instead"
+  }
+]

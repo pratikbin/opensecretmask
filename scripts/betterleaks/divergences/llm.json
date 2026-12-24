@@ -1,0 +1,27 @@
+[
+  {
+    "rule": "aws-amazon-bedrock-api-key-short-lived",
+    "test": "assignment",
+    "reason": "upstream expects only the fixed 44-character marker (prefix plus base64 of the presigned host), which is public text and identical in every token; osm masks the token body after the marker, so a marker with no body is not a secret"
+  },
+  {
+    "rule": "deepgram-api-key",
+    "test": "multiline client call",
+    "reason": "multi-line context (field on a later line than the provider name); osm rules are single-line to stay linear-time"
+  },
+  {
+    "rule": "deepgram-api-key",
+    "test": "yaml wrapper, not a foreign child or sibling",
+    "reason": "multi-line context (field on a later line than the provider name); osm rules are single-line to stay linear-time"
+  },
+  {
+    "rule": "deepgram-api-key",
+    "test": "hcl provider block",
+    "reason": "multi-line context (field on a later line than the provider name); osm rules are single-line to stay linear-time"
+  },
+  {
+    "rule": "deepgram-api-key",
+    "test": "quoted paren before field",
+    "reason": "a `)` inside a string literal before the field; the compact call shape stops at any parenthesis, and balancing string literals needs nested quantifiers"
+  }
+]

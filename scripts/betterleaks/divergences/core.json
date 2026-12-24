@@ -1,0 +1,142 @@
+[
+  {
+    "rule": "anthropic-admin-api-key",
+    "test": "Too short key (missing characters)",
+    "reason": "a key cut short is still key material, and osm masks from 18 body characters because a longer fake round-trips only without the fixed AA tail"
+  },
+  {
+    "rule": "anthropic-admin-api-key",
+    "test": "Wrong suffix",
+    "reason": "a key with another tail is still key material: the fake does not keep the AA tail, so the rule cannot require it"
+  },
+  {
+    "rule": "anthropic-api-key",
+    "test": "Too short key (missing characters)",
+    "reason": "a key cut short is still key material, and osm masks from 18 body characters because a longer fake round-trips only without the fixed AA tail"
+  },
+  {
+    "rule": "anthropic-api-key",
+    "test": "Wrong suffix",
+    "reason": "a key with another tail is still key material: the fake does not keep the AA tail, so the rule cannot require it"
+  },
+  {
+    "rule": "gcp-api-key",
+    "test": "example keys from https://github.com/firebase/firebase-android-sdk",
+    "reason": "upstream drops these by an explicit list of 16 published AIza example keys (matchesAny); by shape each is a live key, and a masked example costs nothing"
+  },
+  {
+    "rule": "gcp-api-key",
+    "test": "false positive 1",
+    "reason": "upstream drops these by an explicit list of 16 published AIza example keys (matchesAny); by shape each is a live key, and a masked example costs nothing"
+  },
+  {
+    "rule": "gcp-api-key",
+    "test": "false positive 2",
+    "reason": "upstream drops these by an explicit list of 16 published AIza example keys (matchesAny); by shape each is a live key, and a masked example costs nothing"
+  },
+  {
+    "rule": "gcp-api-key",
+    "test": "false positive 3",
+    "reason": "upstream drops these by an explicit list of 16 published AIza example keys (matchesAny); by shape each is a live key, and a masked example costs nothing"
+  },
+  {
+    "rule": "gcp-api-key",
+    "test": "false positive 4",
+    "reason": "upstream drops these by an explicit list of 16 published AIza example keys (matchesAny); by shape each is a live key, and a masked example costs nothing"
+  },
+  {
+    "rule": "gcp-api-key",
+    "test": "false positive 5",
+    "reason": "upstream drops these by an explicit list of 16 published AIza example keys (matchesAny); by shape each is a live key, and a masked example costs nothing"
+  },
+  {
+    "rule": "gcp-api-key",
+    "test": "false positive 6",
+    "reason": "upstream drops these by an explicit list of 16 published AIza example keys (matchesAny); by shape each is a live key, and a masked example costs nothing"
+  },
+  {
+    "rule": "gcp-api-key",
+    "test": "false positive 7",
+    "reason": "upstream drops these by an explicit list of 16 published AIza example keys (matchesAny); by shape each is a live key, and a masked example costs nothing"
+  },
+  {
+    "rule": "gcp-api-key",
+    "test": "false positive 8",
+    "reason": "upstream drops these by an explicit list of 16 published AIza example keys (matchesAny); by shape each is a live key, and a masked example costs nothing"
+  },
+  {
+    "rule": "gcp-api-key",
+    "test": "false positive 9",
+    "reason": "upstream drops these by an explicit list of 16 published AIza example keys (matchesAny); by shape each is a live key, and a masked example costs nothing"
+  },
+  {
+    "rule": "gcp-api-key",
+    "test": "false positive 10",
+    "reason": "upstream drops these by an explicit list of 16 published AIza example keys (matchesAny); by shape each is a live key, and a masked example costs nothing"
+  },
+  {
+    "rule": "gcp-api-key",
+    "test": "false positive 11",
+    "reason": "upstream drops these by an explicit list of 16 published AIza example keys (matchesAny); by shape each is a live key, and a masked example costs nothing"
+  },
+  {
+    "rule": "gcp-api-key",
+    "test": "false positive 12",
+    "reason": "upstream drops these by an explicit list of 16 published AIza example keys (matchesAny); by shape each is a live key, and a masked example costs nothing"
+  },
+  {
+    "rule": "gcp-api-key",
+    "test": "false positive 13",
+    "reason": "upstream drops these by an explicit list of 16 published AIza example keys (matchesAny); by shape each is a live key, and a masked example costs nothing"
+  },
+  {
+    "rule": "gcp-api-key",
+    "test": "false positive 14",
+    "reason": "upstream drops these by an explicit list of 16 published AIza example keys (matchesAny); by shape each is a live key, and a masked example costs nothing"
+  },
+  {
+    "rule": "gcp-api-key",
+    "test": "false positive 15",
+    "reason": "upstream drops these by an explicit list of 16 published AIza example keys (matchesAny); by shape each is a live key, and a masked example costs nothing"
+  },
+  {
+    "rule": "gitlab-pat",
+    "test": "false positive 1",
+    "reason": "glpat- followed by one repeated character is a documented placeholder; osm keeps masking it because its own pattern checks use repeated-character tokens and masking one costs nothing"
+  },
+  {
+    "rule": "gitlab-pat-routable",
+    "test": "false positive 1",
+    "reason": "glpat- followed by one repeated character is a documented placeholder; osm keeps masking it because its own pattern checks use repeated-character tokens and masking one costs nothing"
+  },
+  {
+    "rule": "gitlab-pat-routable-versioned",
+    "test": "false positive 1",
+    "reason": "glpat- followed by one repeated character is a documented placeholder; osm keeps masking it because its own pattern checks use repeated-character tokens and masking one costs nothing"
+  },
+  {
+    "rule": "gitlab-session-cookie",
+    "test": "assignment",
+    "reason": "upstream expects the cookie name in the secret; osm masks only the 32-character value so the name stays readable (the rule keeps group 1 on purpose)"
+  },
+  {
+    "rule": "jwt",
+    "test": "assignment",
+    "reason": "the upstream fixture carries a stray backslash inside the payload (`\\b`); no JWT segment holds one, and a backslash class would eat JSON escapes after the token"
+  },
+  {
+    "rule": "scalr-api-access-token.1",
+    "test": "false positive 1",
+    "reason": "a bare JWT is masked whichever vendor issued it; upstream expects no match when the Scalr context is absent"
+  },
+  {
+    "rule": "stripe-access-token",
+    "test": "false positive 2",
+    "reason": "the value is a Highnote live secret key (sk_live_ head): a real secret that the Highnote rule labels; Stripe Key masks it first by rule order"
+  },
+  {
+    "rule": "temporal-cloud-api-key.1",
+    "test": "false positive 1",
+    "reason": "a bare JWT is masked whichever vendor issued it; upstream expects no match when the Temporal context is absent"
+  }
+]

@@ -10,7 +10,10 @@
 // What a CAPTURE-GROUP rule must refuse is declared in `rules/deny.ts`, not
 // here: that is a property of the rules, and it belongs where they are.
 
-import { denyRules, type Deny } from './rules/deny'
+import type { Rule } from './rule'
+import { RULES } from './rules'
+import { captureSource } from './prefix'
+import { denyRules, FIELD_RULES, type Deny } from './rules/deny'
 
 /**
  * Prefixes that name a PUBLIC object id, not a key.
@@ -56,14 +59,28 @@ function isCodeName(token: string): boolean {
  *
  * The shapes themselves live in `rules/deny.ts`, beside the rules they answer.
  */
-export function isPlaceholder(value: string): boolean {
-  return denyRules.some((d) => d.re.test(value))
+export function isPlaceholder(value: string, rule = ''): boolean {
+  return denialOf(value, rule) !== undefined
 }
 
 /** The deny rule that refused `value`, for a message that can name a reason. */
-export function denialOf(value: string): Deny | undefined {
-  return denyRules.find((d) => d.re.test(value))
+export function denialOf(value: string, rule = ''): Deny | undefined {
+  return denyRules.find(
+    (d) =>
+      (!d.field || FIELD_RULES.has(rule)) &&
+      (!d.only || d.only.includes(rule)) &&
+      (!d.wildcard || hasWildcard(rule)) &&
+      d.re.test(value),
+  )
 }
+
+/** Whether a capture can match text that is not shaped like one vendor's credential: `\S`, `\w`, `.`, `[^…]`. */
+const isWildcard = (r: Rule) => r.group > 0 && /\\[SsWwD]|\[\^|(?<!\\)\./.test((captureSource(r.re.source, r.group) ?? '').replace(/\\\\/g, ''))
+
+let wildcards: Map<string, boolean> | undefined
+/** Built on first use, so `rules/` is not read while it loads. An unknown rule counts as a wildcard: the old behaviour. */
+const hasWildcard = (name: string) =>
+  (wildcards ??= RULES.reduce((m, r) => m.set(r.name, m.get(r.name) || isWildcard(r)), new Map<string, boolean>())).get(name) ?? true
 
 /** A captured value's edges, where the surrounding syntax ends up. */
 const EDGES = /^['"`([{,;:\s]+|['"`)\]}.,;:\s]+$/g

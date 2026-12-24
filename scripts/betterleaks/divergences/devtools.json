@@ -1,0 +1,27 @@
+[
+  {
+    "rule": "buildkite-service-token",
+    "test": "false positive 1",
+    "reason": "Upstream pins the bkaa_ body to exactly 75 characters and this input has 74. osm keeps a 24-128 range: PATTERNS.md records that Buildkite documents prefixes but no width, and the existing Agent Session fixture is 73 characters, so a tighter rule would let a real token of another length through."
+  },
+  {
+    "rule": "buildkite-service-token",
+    "test": "false positive 2",
+    "reason": "Same as false positive 1: a bkaa_ body of 80 characters with a dash. Upstream rejects it by exact length only; osm keeps its range rather than fail open on a width the vendor does not promise."
+  },
+  {
+    "rule": "endorlabs-api-key",
+    "test": "secret variable",
+    "reason": "Upstream splits one value shape (endr+ and 16 characters) into a key rule and a secret rule and tells them apart only by the variable name. This input is the secret rule's own Match value. osm masks the value under any name, so one rule answers both and one NoMatch must give."
+  },
+  {
+    "rule": "endorlabs-api-secret",
+    "test": "key variable",
+    "reason": "Mirror of endorlabs-api-key \"secret variable\": the value is the key rule's own Match value, and osm masks it whatever the variable is called."
+  },
+  {
+    "rule": "resend-api-key.1",
+    "test": "false positive 2",
+    "reason": "Upstream narrows the body to base58 (no 0, O, I, l), which drops this digit-heavy input. osm keeps base62: its Resend fixture is generated from a base62 alphabet and PATTERNS.md records real keys as alphanumeric, so base58 would miss keys that contain those four letters."
+  }
+]

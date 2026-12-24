@@ -57,7 +57,7 @@ RECORDER=$!
 trap 'kill $RECORDER 2>/dev/null' EXIT
 for _ in $(seq 1 50); do curl -sf "http://127.0.0.1:$WIRE_PORT/" >/dev/null 2>&1 && break; sleep 0.2; done
 
-M='anthropic/claude-sonnet-4.5'
+M="${OSM_MODEL:-anthropic/claude-haiku-4.5}"
 export ANTHROPIC_BASE_URL="http://127.0.0.1:$WIRE_PORT" ANTHROPIC_AUTH_TOKEN="$OPENROUTER_API_KEY"
 export ANTHROPIC_MODEL="$M" ANTHROPIC_DEFAULT_OPUS_MODEL="$M" ANTHROPIC_DEFAULT_SONNET_MODEL="$M"
 export ANTHROPIC_DEFAULT_HAIKU_MODEL="$M" CLAUDE_CODE_SUBAGENT_MODEL="$M"

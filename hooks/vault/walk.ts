@@ -49,7 +49,8 @@ export function isOpaque(s: string): boolean {
  * in both directions and risks corrupting a real structure, for a case that
  * barely occurs: a credential used as a JSON key.
  */
-export function walk<T>(value: T, fn: (s: string) => string, depth = 0): T {
+// Hosts may allow deeper request envelopes without changing the default for Claude Code.
+export function walk<T>(value: T, fn: (s: string) => string, depth = 0, maxDepth = MAX_DEPTH): T {
   if (typeof value === 'string') {
     // `isOpaque` no longer gates this. Skipping a payload skipped BOTH of
     // mask()'s passes, and only the scan pass has false positives to protect
@@ -60,12 +61,12 @@ export function walk<T>(value: T, fn: (s: string) => string, depth = 0): T {
     if (value.length > MAX_STRING) return value
     return fn(value) as T
   }
-  if (depth >= MAX_DEPTH) return value
+  if (depth >= maxDepth) return value
 
   if (Array.isArray(value)) {
     let out: unknown[] | undefined
     for (let i = 0; i < value.length; i++) {
-      const next = walk(value[i], fn, depth + 1)
+      const next = walk(value[i], fn, depth + 1, maxDepth)
       if (next === value[i]) {
         out?.push(next)
         continue
@@ -79,7 +80,7 @@ export function walk<T>(value: T, fn: (s: string) => string, depth = 0): T {
   if (value !== null && typeof value === 'object') {
     let out: Record<string, unknown> | undefined
     for (const [key, item] of Object.entries(value)) {
-      const next = walk(item, fn, depth + 1)
+      const next = walk(item, fn, depth + 1, maxDepth)
       if (next !== item) out ??= { ...(value as Record<string, unknown>) }
       if (out) out[key] = next
     }

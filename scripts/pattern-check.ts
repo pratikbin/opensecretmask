@@ -21,10 +21,13 @@ export function checkPatterns(ok: (name: string, condition: boolean) => void) {
       `PAT ${c.name} survives the scanner gate`,
       scan(c.text).some((f) => f.value === c.value),
     );
-    ok(
-      `PAT ${c.name} keeps a sentence-ending dot`,
-      scan(c.value + ".").some((f) => f.value === c.value),
-    );
+    // A context rule needs its context: the bare value alone is not a finding.
+    if (rule?.group === 0) {
+      ok(
+        `PAT ${c.name} keeps a sentence-ending dot`,
+        scan(c.value + ".").some((f) => f.value === c.value),
+      );
+    }
     const vault = new Vault();
     const masked = vault.mask(`before\n${c.text}\nafter`, "pattern-check");
     const entry = vault.ledger().find((e) => e.secret === c.value);

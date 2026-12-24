@@ -49,7 +49,7 @@ echo
 echo "=== 5. provider wiring ==="
 export ANTHROPIC_BASE_URL=https://openrouter.ai/api
 export ANTHROPIC_AUTH_TOKEN="$OPENROUTER_API_KEY"
-M='anthropic/claude-sonnet-4.5'
+M="${OSM_MODEL:-anthropic/claude-haiku-4.5}"
 export ANTHROPIC_MODEL="$M"
 export ANTHROPIC_DEFAULT_OPUS_MODEL="$M"
 export ANTHROPIC_DEFAULT_SONNET_MODEL="$M"

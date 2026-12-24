@@ -1,0 +1,4781 @@
+[
+ {
+  "id": "1password-secret-key",
+  "file": "rules/1password.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "1password-service-account-token",
+  "file": "rules/1password.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "abuseipdb-api-key.1",
+  "file": "rules/abuseipdb.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "abuseipdb"
+  ],
+  "body": "(?i)[a-f0-9]{80}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "adafruit-api-key",
+  "file": "rules/adafruit.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "adafruit"
+  ],
+  "body": "(?i)[a-z0-9_-]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "adobe-client-secret",
+  "file": "rules/adobe.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "p8e-[a-zA-Z0-9-]{32}"
+ },
+ {
+  "id": "adobe-client-secret-identifier",
+  "file": "rules/adobe.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "client_id",
+   "clientid",
+   "client-id",
+   "api_key",
+   "apikey",
+   "api-key"
+  ],
+  "body": "[a-f0-9]{32}"
+ },
+ {
+  "id": "age-secret-key",
+  "file": "rules/age.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "aikido-ci-token",
+  "file": "rules/aikido.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "aikido-client-id",
+  "file": "rules/aikido.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "AIK_CLIENT_[A-Za-z0-9]{24}"
+ },
+ {
+  "id": "aikido-client-secret",
+  "file": "rules/aikido.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "AIK_SECRET_[A-Za-z0-9]{64}"
+ },
+ {
+  "id": "airtable-api-key",
+  "file": "rules/airtable.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "airtable"
+  ],
+  "body": "(?i)[a-z0-9]{17}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "airtable-oauth-token",
+  "file": "rules/airtable.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "airtable"
+  ],
+  "body": "(?i)[A-Z0-9]+\\.v1\\.[A-Z0-9_-]+\\.[a-f0-9]+",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "airtable-personnal-access-token",
+  "file": "rules/airtable.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "aiven-auth-token",
+  "file": "rules/aiven.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "algolia-api-key",
+  "file": "rules/algolia.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "algolia"
+  ],
+  "body": "(?i)[a-z0-9]{32}"
+ },
+ {
+  "id": "algolia-application-id",
+  "file": "rules/algolia.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "algolia"
+  ],
+  "body": "(?i)[a-z0-9]{10}"
+ },
+ {
+  "id": "alibaba-access-key-id",
+  "file": "rules/alibaba.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "alibaba-secret-key",
+  "file": "rules/alibaba.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "alibaba",
+   "aliyun",
+   "secret",
+   "key"
+  ],
+  "body": "(?i)[A-Za-z0-9]{30}"
+ },
+ {
+  "id": "alibaba-sts-access-key-id",
+  "file": "rules/alibaba.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "alibaba-sts-access-key-secret",
+  "file": "rules/alibaba.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "alibaba",
+   "aliyun",
+   "secret",
+   "key"
+  ],
+  "body": "(?i)[A-Za-z0-9]{30,64}"
+ },
+ {
+  "id": "alibaba-sts-security-token",
+  "file": "rules/alibaba.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "alibaba",
+   "aliyun",
+   "secret",
+   "key"
+  ],
+  "body": "(?i)CAIS[A-Za-z0-9+/_=-]{20,1000}[A-Za-z0-9+/_=-]{0,24}"
+ },
+ {
+  "id": "amplitude-secret-key",
+  "file": "rules/amplitude.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "anthropic-admin-api-key",
+  "file": "rules/anthropic.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "sk-ant-admin01-[a-zA-Z0-9_\\-]{93}AA"
+ },
+ {
+  "id": "anthropic-api-key",
+  "file": "rules/anthropic.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "sk-ant-api03-[a-zA-Z0-9_\\-]{93}AA"
+ },
+ {
+  "id": "anthropic-oauth-access-token",
+  "file": "rules/anthropic.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "sk-ant-oat01-[a-zA-Z0-9_\\-]{80,}"
+ },
+ {
+  "id": "anthropic-oauth-refresh-token",
+  "file": "rules/anthropic.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "sk-ant-ort01-[a-zA-Z0-9_\\-]{80,}"
+ },
+ {
+  "id": "apify-api-token",
+  "file": "rules/apify.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "apollo-api-key.1",
+  "file": "rules/apollo.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "apollo"
+  ],
+  "body": "[A-Za-z0-9_-]{22}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "artifactory-api-key",
+  "file": "rules/artifactory.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "artifactory-jfrog-url",
+  "file": "rules/artifactory.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "artifactory-reference-token",
+  "file": "rules/artifactory.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "asaas-api-token",
+  "file": "rules/asaas.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "asana-client-id",
+  "file": "rules/asana.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "asana"
+  ],
+  "body": "(?i)[0-9]{16}"
+ },
+ {
+  "id": "asana-client-secret",
+  "file": "rules/asana.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "asana"
+  ],
+  "body": "(?i)[a-z0-9]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "assemblyai-api-key",
+  "file": "rules/assemblyai.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "assemblyai"
+  ],
+  "body": "(?i)[a-z0-9]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "atlassian-api-token",
+  "file": "rules/atlassian.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "ATAT[A-Za-z0-9_\\-=]{100,}"
+ },
+ {
+  "id": "auth0-client-id.1",
+  "file": "rules/auth0.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "auth0[_.-]?(?:client[_.-]?)?(?:id|identifier)"
+  ],
+  "body": "[A-Za-z0-9_-]{32,60}"
+ },
+ {
+  "id": "auth0-client-secret.1",
+  "file": "rules/auth0.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "auth0[_.-]?(?:client[_.-]?)?(?:secret|private|key|token)"
+  ],
+  "body": "[A-Za-z0-9_-]{64,128}"
+ },
+ {
+  "id": "auth0-domain.1",
+  "file": "rules/auth0.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+auth0\\.com"
+ },
+ {
+  "id": "authress-service-client-access-key",
+  "file": "rules/authress.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "aws-access-token",
+  "file": "rules/aws.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "aws-amazon-bedrock-api-key-long-lived",
+  "file": "rules/aws.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "ABSK[A-Za-z0-9+/]{109,269}={0,2}"
+ },
+ {
+  "id": "aws-amazon-bedrock-api-key-short-lived",
+  "file": "rules/aws.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "aws-secret-access-key",
+  "file": "rules/aws.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "secret",
+   "access",
+   "key",
+   "token"
+  ],
+  "body": "[A-Za-z0-9/+=]{40}"
+ },
+ {
+  "id": "azure-ad-client-secret",
+  "file": "rules/azure.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "azure-app-configuration-connection-string",
+  "file": "rules/azure.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "azure-client-id",
+  "file": "rules/azure.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "azure-servicebus-connection-string",
+  "file": "rules/azure.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "azure-storage-account-key",
+  "file": "rules/azure.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "azure-storage-account-name",
+  "file": "rules/azure.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "azure-tenant-id",
+  "file": "rules/azure.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "beamer-api-token",
+  "file": "rules/beamer.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "beamer"
+  ],
+  "body": "(?i)b_[a-z0-9=_\\-+/]{44}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "bitbucket-client-id",
+  "file": "rules/bitbucket.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "bitbucket"
+  ],
+  "body": "(?i)[a-z0-9]{32}"
+ },
+ {
+  "id": "bitbucket-client-secret",
+  "file": "rules/bitbucket.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "bitbucket"
+  ],
+  "body": "(?i)[a-z0-9=_\\-]{64}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "bitbucket-data-center-token",
+  "file": "rules/bitbucket.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "BBDC-[A-Za-z0-9+/=]{32,}"
+ },
+ {
+  "id": "bitly-access-token",
+  "file": "rules/bitly.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "bitrise-access-token",
+  "file": "rules/bitrise.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "bitrise(?:[ _-]*(?:personal|workspace))?(?:[ _-]*(?:access|api))?[ _-]*token"
+  ],
+  "body": "[A-Za-z0-9_-]{60,120}"
+ },
+ {
+  "id": "bittrex-access-key",
+  "file": "rules/bittrex.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "bittrex"
+  ],
+  "body": "(?i)[a-z0-9]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "box-api-access-token",
+  "file": "rules/box.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "box"
+  ],
+  "body": "(?i)[a-z0-9]{32}"
+ },
+ {
+  "id": "brave-search-api-key",
+  "file": "rules/brave.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "browserstack-access-key.1",
+  "file": "rules/browserstack.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "browserstack[_.-]?(?:access[_.-]?)?(?:key|secret|token)"
+  ],
+  "body": "[A-Za-z0-9]{20}"
+ },
+ {
+  "id": "browserstack-username.1",
+  "file": "rules/browserstack.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "browserstack[_.-]?(?:username|user)"
+  ],
+  "body": "[A-Za-z0-9][A-Za-z0-9._-]{2,39}"
+ },
+ {
+  "id": "buildkite-service-token",
+  "file": "rules/buildkite.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "buildkite-user-access-token",
+  "file": "rules/buildkite.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "cal-api-key",
+  "file": "rules/cal.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "cal_live_[a-f0-9]{32}"
+ },
+ {
+  "id": "canadian-digital-service-notify-api-key",
+  "file": "rules/gcnotify.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "canva-client-id",
+  "file": "rules/canva.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "canva-client-secret",
+  "file": "rules/canva.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "cartesia-api-key.1",
+  "file": "rules/cartesia.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "sk_car_[A-Za-z0-9_]{20}"
+ },
+ {
+  "id": "cerebras-api-key",
+  "file": "rules/cerebras.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)csk-[a-z0-9]{48}"
+ },
+ {
+  "id": "checkout-secret-key",
+  "file": "rules/checkout.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "checkout"
+  ],
+  "body": "(?i)sk_[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "circleci-personal-token",
+  "file": "rules/circleci.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "circleci-project-token",
+  "file": "rules/circleci.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "circleci"
+  ],
+  "body": "(?i)[a-f0-9]{40}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "cisco-meraki-api-key",
+  "file": "rules/meraki.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "(?-i:[Mm]eraki|MERAKI)"
+  ],
+  "body": "[0-9a-f]{40}"
+ },
+ {
+  "id": "civo-api-key",
+  "file": "rules/civo.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "civo"
+  ],
+  "body": "(?i)[a-z0-9]{50}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "clerk-secret-key",
+  "file": "rules/clerk.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "clerk"
+  ],
+  "body": "(?i)sk_(?:test|live)_[A-Za-z0-9]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "clickhouse-cloud-api-secret-key",
+  "file": "rules/clickhouse.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "clickhouse-cloud-key-id",
+  "file": "rules/clickhouse.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "clickup-personal-api-token",
+  "file": "rules/clickup.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "clickup"
+  ],
+  "body": "(?i)pk_[0-9]{8,9}_[a-z0-9]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "clojars-api-token",
+  "file": "rules/clojars.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "cloudflare-account-id.1",
+  "file": "rules/cloudflare.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "account[_. -]*id"
+  ],
+  "body": "[a-f0-9]{32}"
+ },
+ {
+  "id": "cloudflare-api-key.1",
+  "file": "rules/cloudflare.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "cloudflare"
+  ],
+  "body": "(?i)[a-z0-9_-]{40}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "cloudflare-api-key.2",
+  "file": "rules/cloudflare.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "cf[ua]t_[A-Za-z0-9]{40}[a-f0-9]{8}"
+ },
+ {
+  "id": "cloudflare-global-api-key",
+  "file": "rules/cloudflare.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "cloudflare"
+  ],
+  "body": "(?i)[a-f0-9]{37}"
+ },
+ {
+  "id": "cloudflare-origin-ca-key",
+  "file": "rules/cloudflare.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "v1\\.0-[a-f0-9]{24}-[a-f0-9]{146}"
+ },
+ {
+  "id": "cloudinary-api-key",
+  "file": "rules/cloudinary.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "cloudinary-api-secret",
+  "file": "rules/cloudinary.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "cloudinary-cloud-name",
+  "file": "rules/cloudinary.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "cloudsmith-api-key",
+  "file": "rules/cloudsmith.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "csa_[a-f0-9]{30}[A-Za-z0-9]{6}"
+ },
+ {
+  "id": "cockroachlabs-cloud-api-key",
+  "file": "rules/cockroachlabs.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "codecov-access-token",
+  "file": "rules/codecov.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "codecov"
+  ],
+  "body": "(?i)[A-Z0-9-]{36}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "cohere-api-token",
+  "file": "rules/cohere.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "cohere"
+  ],
+  "body": "[A-Za-z0-9]{40}",
+  "fields": [],
+  "aliases": [
+   "CO_API_KEY"
+  ]
+ },
+ {
+  "id": "coinbase-access-token",
+  "file": "rules/coinbase.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "coinbase"
+  ],
+  "body": "(?i)[a-z0-9_-]{64}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "composio-api-key",
+  "file": "rules/composio.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "composio"
+  ],
+  "body": "ak_[A-Za-z0-9]{20}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "configcat-sdk-key",
+  "file": "rules/configcat.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "configcat"
+  ],
+  "body": "(?i)[A-Za-z0-9_-]{22}/[A-Za-z0-9_-]{22}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "configcat-sdk-key-extended",
+  "file": "rules/configcat.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "configcat-sdk-1/[A-Za-z0-9_-]{22}/[A-Za-z0-9_-]{22}"
+ },
+ {
+  "id": "confluent-access-token",
+  "file": "rules/confluent.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "confluent"
+  ],
+  "body": "(?i)[a-z0-9]{16}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "confluent-secret-key",
+  "file": "rules/confluent.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "confluent"
+  ],
+  "body": "(?i)[a-z0-9]{64}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "contentful-delivery-api-token",
+  "file": "rules/contentful.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "contentful"
+  ],
+  "body": "(?i)[a-z0-9=_\\-]{43}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "contentful-delivery-api-token-identifier",
+  "file": "rules/contentful.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "contentful_space_id",
+   "contentful_space",
+   "contentful_spaceid"
+  ],
+  "body": "\\b[a-zA-Z0-9]{12}\\b"
+ },
+ {
+  "id": "couchbase-capella-api-key",
+  "file": "rules/couchbase.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "coveralls-personal-api-token",
+  "file": "rules/coveralls.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "coveralls"
+  ],
+  "body": "(?i)[A-Za-z0-9-]{36,37}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "coveralls-repo-token",
+  "file": "rules/coveralls.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "coveralls"
+  ],
+  "body": "[A-Za-z0-9]{33}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "coveralls-repo-token-coveralls-yml",
+  "file": "rules/coveralls.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "\\b",
+  "names": [
+   "repo_token"
+  ],
+  "body": "[A-Za-z0-9]{33}"
+ },
+ {
+  "id": "crates-io-api-key",
+  "file": "rules/cratesio.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "crates(?:[_.-]?io)?"
+  ],
+  "body": "(?i)cio[A-Za-z0-9]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "curl-auth-header",
+  "file": "rules/curl.go",
+  "builder": "raw",
+  "verified": false
+ },
+ {
+  "id": "curl-auth-user",
+  "file": "rules/curl.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "cursor-api-key",
+  "file": "rules/cursor.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "cursor"
+  ],
+  "body": "(?i)key_[0-9a-f]{64}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "cypress-project-id",
+  "file": "rules/cypress.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "cypress"
+  ],
+  "body": "[a-z0-9]{6}"
+ },
+ {
+  "id": "cypress-record-key",
+  "file": "rules/cypress.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "cypress"
+  ],
+  "body": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+ },
+ {
+  "id": "databento-api-key",
+  "file": "rules/databento.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "databento"
+  ],
+  "body": "(?i)db-[A-Za-z0-9]{29}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "databricks-api-token",
+  "file": "rules/databricks.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "dapi[a-f0-9]{32}(?:-\\d)?"
+ },
+ {
+  "id": "datadog-api-key",
+  "file": "rules/datadog.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "datadog"
+  ],
+  "body": "(?i)[a-z0-9]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "datadog-application-key",
+  "file": "rules/datadog.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "datadog"
+  ],
+  "body": "(?i)[A-Za-z0-9-]{40}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "datagov-api-key",
+  "file": "rules/datagov.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "data\\.gov"
+  ],
+  "body": "(?i)[a-z0-9]{40}"
+ },
+ {
+  "id": "datastax-astra-application-token",
+  "file": "rules/datastax.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "daytona-api-key",
+  "file": "rules/daytona.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "dtn_[a-f0-9]{64}"
+ },
+ {
+  "id": "deepgram-api-key",
+  "file": "rules/deepgram.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "deepgram"
+  ],
+  "body": "(?i)[a-f0-9]{40}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "deepseek-api-key",
+  "file": "rules/deepseek.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "deepseek"
+  ],
+  "body": "(?i)sk-[a-f0-9]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "defined-networking-api-token",
+  "file": "rules/definednetworking.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "dnkey"
+  ],
+  "body": "(?i)dnkey-[a-z0-9=_\\-]{26}-[a-z0-9=_\\-]{52}"
+ },
+ {
+  "id": "deno-account-token",
+  "file": "rules/deno.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "ddp_[A-Za-z0-9]{36}"
+ },
+ {
+  "id": "devcycle-server-sdk-key",
+  "file": "rules/devcycle.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "devin-personal-api-key",
+  "file": "rules/devin.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "apk_user_[A-Za-z0-9+/]{120,180}={0,2}"
+ },
+ {
+  "id": "devin-service-api-key",
+  "file": "rules/devin.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "apk_[A-Za-z0-9+/]{80,100}={0,2}"
+ },
+ {
+  "id": "devin-service-user-token",
+  "file": "rules/devin.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "cog_[a-z2-7]{52}"
+ },
+ {
+  "id": "digitalocean-access-token",
+  "file": "rules/digitalocean.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "doo_v1_[a-f0-9]{64}"
+ },
+ {
+  "id": "digitalocean-pat",
+  "file": "rules/digitalocean.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "dop_v1_[a-f0-9]{64}"
+ },
+ {
+  "id": "digitalocean-refresh-token",
+  "file": "rules/digitalocean.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)dor_v1_[a-f0-9]{64}"
+ },
+ {
+  "id": "discord-api-token",
+  "file": "rules/discord.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "discord"
+  ],
+  "body": "(?i)[a-f0-9]{64}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "discord-client-id",
+  "file": "rules/discord.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "discord"
+  ],
+  "body": "(?i)[0-9]{18}"
+ },
+ {
+  "id": "discord-client-secret",
+  "file": "rules/discord.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "discord"
+  ],
+  "body": "(?i)[a-z0-9=_\\-]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "discord-webhook-url",
+  "file": "rules/discord.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "disqus-api-key",
+  "file": "rules/disqus.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "disqus"
+  ],
+  "body": "(?i)[a-z0-9]{64}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "docker-swarm-join-token",
+  "file": "rules/docker.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "docker-swarm-unlock-key",
+  "file": "rules/docker.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "dockerhub-organization-access-token",
+  "file": "rules/dockerhub.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "dckr_oat_[A-Za-z0-9_-]{32}"
+ },
+ {
+  "id": "dockerhub-personal-access-token",
+  "file": "rules/dockerhub.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "dckr_pat_[A-Za-z0-9_-]{27}"
+ },
+ {
+  "id": "dockerhub-personal-access-token-identifier",
+  "file": "rules/dockerhub.go",
+  "builder": "raw",
+  "verified": false
+ },
+ {
+  "id": "doppler-api-token",
+  "file": "rules/doppler.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "droneci-access-token",
+  "file": "rules/droneci.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "droneci"
+  ],
+  "body": "(?i)[a-z0-9]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "dropbox-api-token",
+  "file": "rules/dropbox.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "dropbox"
+  ],
+  "body": "(?i)[a-z0-9]{15}",
+  "fields": [
+   "app secret",
+   "client secret",
+   "consumer secret",
+   "api secret",
+   "secret",
+   "token"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "dropbox-api-token-identifier",
+  "file": "rules/dropbox.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "dropbox"
+  ],
+  "body": "(?i)[a-z0-9]{15}",
+  "fields": [
+   "app key",
+   "client id",
+   "consumer key",
+   "api key",
+   "key"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "dropbox-long-lived-api-token",
+  "file": "rules/dropbox.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "dropbox"
+  ],
+  "body": "(?i)[a-z0-9]{11}(AAAAAAAAAA)[a-z0-9\\-_=]{43}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "dropbox-short-lived-api-token",
+  "file": "rules/dropbox.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "dropbox"
+  ],
+  "body": "(?i)sl\\.[a-z0-9\\-=_]{130,}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "dropbox-short-lived-api-token.2",
+  "file": "rules/dropbox.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "sl\\.u\\.A[A-Za-z0-9_-]{999}[A-Za-z0-9_-]{0,1000}"
+ },
+ {
+  "id": "duffel-api-token",
+  "file": "rules/duffel.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "dynatrace-api-token",
+  "file": "rules/dynatrace.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "e2b-api-key",
+  "file": "rules/e2b.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "e2b_[a-f0-9]{40}"
+ },
+ {
+  "id": "easypost-api-token",
+  "file": "rules/easypost.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "easypost-test-api-token",
+  "file": "rules/easypost.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "ebay-client-id",
+  "file": "rules/ebay.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "ebay-client-secret",
+  "file": "rules/ebay.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "ebay(?:[_. -]*(?:client|api))?[_. -]*(?:secret|key)"
+  ],
+  "body": "PRD-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4,12}"
+ },
+ {
+  "id": "elastic-cloud-api-key",
+  "file": "rules/elastic.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "essu_[A-Za-z0-9_\\-]{60,200}={0,2}"
+ },
+ {
+  "id": "elevenlabs-api-key",
+  "file": "rules/elevenlabs.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "elevenlabs"
+  ],
+  "body": "(?i)sk_[0-9a-f]{48}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "endorlabs-api-key",
+  "file": "rules/endorlabs.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "endor(?:labs)?[\\w.-]{0,20}?key",
+   "key"
+  ],
+  "body": "(?i)endr\\+[A-Za-z0-9-]{16}"
+ },
+ {
+  "id": "endorlabs-api-secret",
+  "file": "rules/endorlabs.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "endor(?:labs)?[\\w.-]{0,20}?secret",
+   "secret"
+  ],
+  "body": "(?i)endr\\+[A-Za-z0-9-]{16}"
+ },
+ {
+  "id": "etsy-open-api-key",
+  "file": "rules/etsy.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "etsy",
+   "x-api-key"
+  ],
+  "body": "(?i)[a-z0-9]{24}:[a-z0-9]{10,64}"
+ },
+ {
+  "id": "exoscale-api-key",
+  "file": "rules/exoscale.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "EXO[a-zA-Z0-9]{24,30}"
+ },
+ {
+  "id": "exoscale-api-secret",
+  "file": "rules/exoscale.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "exoscale"
+  ],
+  "body": "(?i)[A-Za-z0-9_\\-]{40,60}"
+ },
+ {
+  "id": "facebook-access-token",
+  "file": "rules/facebook.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)\\d{15,16}(\\||%)[0-9a-z\\-_]{27,40}"
+ },
+ {
+  "id": "facebook-page-access-token",
+  "file": "rules/facebook.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "EAA[MC](?i)[a-z0-9]{100,}"
+ },
+ {
+  "id": "facebook-secret",
+  "file": "rules/facebook.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "facebook"
+  ],
+  "body": "(?i)[a-f0-9]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "fal-api-key.1",
+  "file": "rules/falai.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "falai",
+   "fal_ai",
+   "fal-ai",
+   "fal.ai",
+   "fal-api",
+   "fal_api",
+   "fal_key",
+   "fal-key"
+  ],
+  "body": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}:[a-f0-9]{32}"
+ },
+ {
+  "id": "fastly-api-token",
+  "file": "rules/fastly.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "fastly"
+  ],
+  "body": "(?i)[a-z0-9_-]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "figma-personal-access-header-token",
+  "file": "rules/figma.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "x-figma-token",
+   "xfigmatoken",
+   "x_figma_token"
+  ],
+  "body": "(?i)[0-9A-F]{4}-[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12}"
+ },
+ {
+  "id": "figma-personal-access-token",
+  "file": "rules/figma.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)figd_[A-Z0-9_-]{38,42}"
+ },
+ {
+  "id": "finicity-api-token",
+  "file": "rules/finicity.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "finicity"
+  ],
+  "body": "(?i)[a-f0-9]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "finicity-client-secret",
+  "file": "rules/finicity.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "finicity"
+  ],
+  "body": "(?i)[a-z0-9]{20}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "finnhub-access-token",
+  "file": "rules/finnhub.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "finnhub"
+  ],
+  "body": "(?i)[a-z0-9]{20}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "firecrawl-api-key",
+  "file": "rules/firecrawl.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "fc-[a-f0-9]{32}"
+ },
+ {
+  "id": "flickr-access-token",
+  "file": "rules/flickr.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "flickr"
+  ],
+  "body": "(?i)[a-z0-9]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "flutterwave-encryption-key",
+  "file": "rules/flutterwave.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "flutterwave-secret-key",
+  "file": "rules/flutterwave.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "flyio-access-token",
+  "file": "rules/flyio.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "FlyV1\\s[A-Za-z0-9=_\\-,/+]{100,}"
+ },
+ {
+  "id": "frameio-api-token",
+  "file": "rules/frameio.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "freemius-secret-key",
+  "file": "rules/freemius.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "freshbooks-access-token",
+  "file": "rules/freshbooks.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "freshbooks"
+  ],
+  "body": "(?i)[a-z0-9]{64}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "fullstory-api-key",
+  "file": "rules/fullstory.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "(?:fullstory|fs_api|fullstory_api)"
+  ],
+  "body": "(?i)(?:na1|eu1)\\.[A-Za-z0-9]{20,}"
+ },
+ {
+  "id": "gcp-api-key",
+  "file": "rules/gcp.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "AIza[\\w-]{35}"
+ },
+ {
+  "id": "gcp-application-default-credentials",
+  "file": "rules/gcp.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gcp-gemini-api",
+  "file": "rules/gcp.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "AQ\\.Ab8RN6[A-Za-z0-9_-]{44}"
+ },
+ {
+  "id": "gcp-service-account",
+  "file": "rules/gcp.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "generic-api-key",
+  "file": "rules/generic/api_key.go",
+  "builder": "raw",
+  "verified": false
+ },
+ {
+  "id": "generic-credential-uri",
+  "file": "rules/generic/credential_uri.go",
+  "builder": "raw",
+  "verified": false
+ },
+ {
+  "id": "generic-password",
+  "file": "rules/generic/password.go",
+  "builder": "raw",
+  "verified": false
+ },
+ {
+  "id": "generic-username",
+  "file": "rules/generic/password.go",
+  "builder": "raw",
+  "verified": false
+ },
+ {
+  "id": "gitea-access-token",
+  "file": "rules/gitea.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "gitea[_.-]?(?:token|key|secret|access)"
+  ],
+  "body": "(?i)[a-f0-9]{40}"
+ },
+ {
+  "id": "github-app-client-id",
+  "file": "rules/github.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)(?:Iv1\\.[0-9a-f]{16}|[IO]v23[A-Za-z0-9]{16})"
+ },
+ {
+  "id": "github-app-client-secret",
+  "file": "rules/github.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "(?:client)?[_.-]?(?:token|key|secret|password)"
+  ],
+  "body": "[0-9a-fA-F]{40}"
+ },
+ {
+  "id": "github-app-token",
+  "file": "rules/github.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "github-fine-grained-pat",
+  "file": "rules/github.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "github-legacy-oauth-client-id",
+  "file": "rules/github.go",
+  "builder": "raw",
+  "verified": false
+ },
+ {
+  "id": "github-legacy-oauth-client-secret",
+  "file": "rules/github.go",
+  "builder": "raw",
+  "verified": false
+ },
+ {
+  "id": "github-oauth",
+  "file": "rules/github.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "github-pat",
+  "file": "rules/github.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "github-refresh-token",
+  "file": "rules/github.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gitlab-cicd-job-token",
+  "file": "rules/gitlab.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gitlab-deploy-token",
+  "file": "rules/gitlab.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gitlab-feature-flag-client-token",
+  "file": "rules/gitlab.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gitlab-feed-token",
+  "file": "rules/gitlab.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gitlab-incoming-mail-address-token",
+  "file": "rules/gitlab.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gitlab-incoming-mail-token",
+  "file": "rules/gitlab.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gitlab-kubernetes-agent-token",
+  "file": "rules/gitlab.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gitlab-oauth-app-secret",
+  "file": "rules/gitlab.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gitlab-pat",
+  "file": "rules/gitlab.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gitlab-pat-routable",
+  "file": "rules/gitlab.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gitlab-pat-routable-versioned",
+  "file": "rules/gitlab.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gitlab-ptt",
+  "file": "rules/gitlab.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gitlab-rrt",
+  "file": "rules/gitlab.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gitlab-runner-authentication-token",
+  "file": "rules/gitlab.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gitlab-runner-authentication-token-routable",
+  "file": "rules/gitlab.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gitlab-scim-token",
+  "file": "rules/gitlab.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gitlab-session-cookie",
+  "file": "rules/gitlab.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "gitter-access-token",
+  "file": "rules/gitter.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "gitter"
+  ],
+  "body": "(?i)[a-z0-9_-]{40}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "gocardless-api-token",
+  "file": "rules/gocardless.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "gocardless"
+  ],
+  "body": "(?i)live_(?i)[a-z0-9\\-_=]{40}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "grafana-api-key",
+  "file": "rules/grafana.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "eyJrIjoi[A-Za-z0-9+/]{40,380}={0,2}"
+ },
+ {
+  "id": "grafana-cloud-api-token",
+  "file": "rules/grafana.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "glc_[A-Za-z0-9+/]{40,150}={0,2}"
+ },
+ {
+  "id": "grafana-service-account-token",
+  "file": "rules/grafana.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "glsa_[A-Za-z0-9]{32}_[A-Fa-f0-9]{8}"
+ },
+ {
+  "id": "greptile-api-key",
+  "file": "rules/greptile.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "greptile"
+  ],
+  "body": "(?i)[a-zA-Z0-9+/]{48}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "groq-api-key",
+  "file": "rules/groq.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)gsk_[A-Z0-9]{52}"
+ },
+ {
+  "id": "gumroad-access-token",
+  "file": "rules/gumroad.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "gumroad"
+  ],
+  "body": "(?i)(?:[a-f0-9]{64}|[A-Za-z0-9-]{43})",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "harness-api-key",
+  "file": "rules/harness.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "hashicorp-tf-api-token",
+  "file": "rules/hashicorp.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "hashicorp-tf-password",
+  "file": "rules/hashicorp.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "administrator_login_password",
+   "password"
+  ],
+  "body": "(?i)\"[a-z0-9=_\\-]{8,20}\""
+ },
+ {
+  "id": "heroku-api-key",
+  "file": "rules/heroku.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "heroku"
+  ],
+  "body": "(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "heroku-api-key-v2",
+  "file": "rules/heroku.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(HRKU-AA[0-9a-zA-Z_-]{58})"
+ },
+ {
+  "id": "highnote-secret-live-key",
+  "file": "rules/highnote.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "highnote(?:[_. -]*(?:api))?[_. -]*(?:secret|key|token|sk[_. -]*live)"
+  ],
+  "body": "sk_live_a2V5Xz[A-Za-z0-9+/]{69}={0,2}"
+ },
+ {
+  "id": "honeycomb-api-key",
+  "file": "rules/honeycomb.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "honeycomb"
+  ],
+  "body": "(?i)(?:[a-f0-9]{32}|[a-z0-9]{22})",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "hubspot-api-key",
+  "file": "rules/hubspot.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "hubspot"
+  ],
+  "body": "(?i)[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "huggingface-access-token",
+  "file": "rules/huggingface.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "hf_(?i:[a-z]{34})"
+ },
+ {
+  "id": "huggingface-organization-api-token",
+  "file": "rules/huggingface.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "api_org_(?i:[a-z]{34})"
+ },
+ {
+  "id": "hunter-api-key.1",
+  "file": "rules/hunter.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "hunter"
+  ],
+  "body": "[a-f0-9]{40}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "ibm-cloud-user-api-key",
+  "file": "rules/ibm.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "ibm(?:cloud)?",
+   "bx"
+  ],
+  "body": "(?i)[a-z0-9_-]{42,44}"
+ },
+ {
+  "id": "influxdb-api-token",
+  "file": "rules/influxdb.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "infomaniak-api-token",
+  "file": "rules/infomaniak.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "infomaniak"
+  ],
+  "body": "(?i)[A-Za-z0-9_\\-]{60,100}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "infracost-api-token",
+  "file": "rules/infracost.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "ico-[a-zA-Z0-9]{32}"
+ },
+ {
+  "id": "infura-api-key",
+  "file": "rules/infura.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "infura"
+  ],
+  "body": "[0-9a-fA-F]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "instantly-api-key.1",
+  "file": "rules/instantly.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "instantly"
+  ],
+  "body": "[A-Za-z0-9+/]{66}==",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "intercom-api-key",
+  "file": "rules/intercom.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "intercom"
+  ],
+  "body": "(?i)[a-z0-9=_\\-]{60}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "intra42-client-secret",
+  "file": "rules/intra42.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "s-s4t2(?:ud|af)-(?i)[abcdef0123456789]{64}"
+ },
+ {
+  "id": "ionic-personal-access-token",
+  "file": "rules/ionic.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "ion_[A-Za-z0-9]{42}"
+ },
+ {
+  "id": "jina-ai-api-key",
+  "file": "rules/jina.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "jina_[A-Za-z0-9_\\-]{60}"
+ },
+ {
+  "id": "jumpcloud-api-key",
+  "file": "rules/jumpcloud.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "jumpcloud"
+  ],
+  "body": "(?i)[a-z0-9]{40}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "jwt",
+  "file": "rules/jwt.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "ey[a-zA-Z0-9]{17,}\\.ey[a-zA-Z0-9\\/\\\\_-]{17,}\\.(?:[a-zA-Z0-9\\/\\\\_-]{10,}={0,2})?"
+ },
+ {
+  "id": "jwt-base64",
+  "file": "rules/jwt.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "kagi-api-key",
+  "file": "rules/kagi.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "kagi"
+  ],
+  "body": "(?i)[a-z0-9_-]{11}\\.[a-z0-9_-]{43}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "kimi-api-key",
+  "file": "rules/kimi.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "kimi",
+   "moonshot"
+  ],
+  "body": "(?i)sk-[A-Za-z0-9_-]{48}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "klaviyo-api-key",
+  "file": "rules/klaviyo.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "klaviyo"
+  ],
+  "body": "(?i)pk_[a-z0-9]{34}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "kraken-access-token",
+  "file": "rules/kraken.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "kraken"
+  ],
+  "body": "(?i)[a-z0-9\\/=_\\+\\-]{80,90}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "kubernetes-secret-yaml",
+  "file": "rules/kubernetes.go",
+  "builder": "raw",
+  "verified": false
+ },
+ {
+  "id": "kucoin-access-token",
+  "file": "rules/kucoin.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "kucoin"
+  ],
+  "body": "(?i)[a-f0-9]{24}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "kucoin-secret-key",
+  "file": "rules/kucoin.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "kucoin"
+  ],
+  "body": "(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "labelbox-api-key",
+  "file": "rules/labelbox.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "lbx_[\\w-]{42}[AEIMQUYcgkosw048]"
+ },
+ {
+  "id": "labelbox-recursion-api-key",
+  "file": "rules/labelbox.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "rma_[\\w-]{42}[AEIMQUYcgkosw048]"
+ },
+ {
+  "id": "langchain-langsmith-personal-access-token",
+  "file": "rules/langchain.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "langchain-langsmith-service-key",
+  "file": "rules/langchain.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "langfuse-public-key.1",
+  "file": "rules/langfuse.go",
+  "builder": "raw",
+  "verified": false
+ },
+ {
+  "id": "langfuse-secret-key.1",
+  "file": "rules/langfuse.go",
+  "builder": "raw",
+  "verified": false
+ },
+ {
+  "id": "lark-app-id",
+  "file": "rules/lark.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "lark-app-secret",
+  "file": "rules/lark.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "lark",
+   "larksuite"
+  ],
+  "body": "(?i)[A-Za-z0-9]{32}"
+ },
+ {
+  "id": "launchdarkly-access-token",
+  "file": "rules/launchdarkly.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "launchdarkly"
+  ],
+  "body": "(?i)[a-z0-9=_\\-]{40}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "lichess-personal-access-token",
+  "file": "rules/lichess.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "lip_[A-Za-z0-9_]{16,60}"
+ },
+ {
+  "id": "lighton-paradigm-api-key",
+  "file": "rules/lighton.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "lighton",
+   "paradigm"
+  ],
+  "body": "(?i)[A-Za-z0-9_\\-]{40,80}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "linear-api-key",
+  "file": "rules/linear.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "linear-client-secret",
+  "file": "rules/linear.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "linear"
+  ],
+  "body": "(?i)[a-f0-9]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "linkedin-client-id",
+  "file": "rules/linkedin.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "linked[_-]?in"
+  ],
+  "body": "(?i)[a-z0-9]{14}"
+ },
+ {
+  "id": "linkedin-client-secret",
+  "file": "rules/linkedin.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "linked[_-]?in"
+  ],
+  "body": "(?i)[a-z0-9]{16}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "llama-cloud-api-key.1",
+  "file": "rules/llamacloud.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "llx-[A-Za-z0-9]{44,52}"
+ },
+ {
+  "id": "lob-api-key",
+  "file": "rules/lob.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "lob"
+  ],
+  "body": "(?i)(live|test)_[a-f0-9]{35}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "looker-client-id",
+  "file": "rules/looker.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "looker"
+  ],
+  "body": "(?i)[a-z0-9]{20}"
+ },
+ {
+  "id": "looker-client-secret",
+  "file": "rules/looker.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "looker"
+  ],
+  "body": "(?i)[a-z0-9]{24}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "mailchimp-api-key",
+  "file": "rules/mailchimp.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "mailchimp"
+  ],
+  "body": "(?i)[a-f0-9]{32}-us\\d\\d",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "mailersend-api-token",
+  "file": "rules/mailersend.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "mlsn\\.[A-Za-z0-9]{30,100}"
+ },
+ {
+  "id": "mailgun-private-api-token",
+  "file": "rules/mailgun.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "mailgun"
+  ],
+  "body": "(?i)key-[a-f0-9]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "mailgun-pub-key",
+  "file": "rules/mailgun.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "mailgun"
+  ],
+  "body": "(?i)pubkey-[a-f0-9]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "mailgun-signing-key",
+  "file": "rules/mailgun.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "mailgun"
+  ],
+  "body": "(?i)[a-h0-9]{32}-[a-h0-9]{8}-[a-h0-9]{8}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "mapbox-api-token",
+  "file": "rules/mapbox.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "mapbox-secret-token",
+  "file": "rules/mapbox.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "maptiler-api-key",
+  "file": "rules/maptiler.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "maptiler",
+   "map_tiler",
+   "map-tiler"
+  ],
+  "body": "[A-Za-z0-9]{20}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "maptiler-api-key-url",
+  "file": "rules/maptiler.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "mattermost-access-token",
+  "file": "rules/mattermost.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "mattermost"
+  ],
+  "body": "(?i)[a-z0-9]{26}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "maxmind-license-key",
+  "file": "rules/maxmind.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "[A-Za-z0-9]{6}_[A-Za-z0-9]{29}_mmk"
+ },
+ {
+  "id": "mem0-api-key.1",
+  "file": "rules/mem0.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "mem0"
+  ],
+  "body": "m0-[A-Za-z0-9]{24,44}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "mercury-production-api-token",
+  "file": "rules/mercury.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "mercury_production_[a-z]{3,6}_[A-Za-z0-9]{40,50}_yrucrem"
+ },
+ {
+  "id": "mergify-application-key",
+  "file": "rules/mergify.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "mergify_application_key_[A-Za-z0-9_-]{40,200}"
+ },
+ {
+  "id": "messagebird-api-token",
+  "file": "rules/messagebird.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "message[_-]?bird"
+  ],
+  "body": "(?i)[a-z0-9]{25}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "messagebird-client-id",
+  "file": "rules/messagebird.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "message[_-]?bird"
+  ],
+  "body": "(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+ },
+ {
+  "id": "microsoft-teams-webhook",
+  "file": "rules/teams.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "midtrans-production-server-client-key",
+  "file": "rules/midtrans.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "midtrans",
+   "mid[_-]?"
+  ],
+  "body": "(?i)Mid-(?:server|client)-[A-Za-z0-9_]{10,20}"
+ },
+ {
+  "id": "minimax-api-key",
+  "file": "rules/minimax.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)sk-api-[A-Za-z0-9_-]{119}"
+ },
+ {
+  "id": "miro-access-token",
+  "file": "rules/miro.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "eyJtaXJv[A-Za-z0-9-]{10,64}_[A-Za-z0-9_-]{20,64}"
+ },
+ {
+  "id": "miro-client-id",
+  "file": "rules/miro.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "miro[_. -]*client[_. -]*id"
+  ],
+  "body": "(?i)[0-9]{15,21}"
+ },
+ {
+  "id": "miro-client-secret",
+  "file": "rules/miro.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "miro"
+  ],
+  "body": "(?i)[a-z0-9]{32}"
+ },
+ {
+  "id": "mistral-api-key",
+  "file": "rules/mistral.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "mistral"
+  ],
+  "body": "(?i)[A-Z0-9]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "monday-api-token.1",
+  "file": "rules/monday.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "monday"
+  ],
+  "body": "eyJ[A-Za-z0-9_-]{10,200}\\.eyJ[A-Za-z0-9_-]{50,1000}\\.[A-Za-z0-9_-]{20,500}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "mongodb-atlas-service-account-id",
+  "file": "rules/mongodb.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "mdb_sa_id_[a-f0-9]{24}"
+ },
+ {
+  "id": "mongodb-atlas-service-account-secret",
+  "file": "rules/mongodb.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "mdb_sa_sk_[A-Za-z0-9_-]{40}"
+ },
+ {
+  "id": "mongodb-connection-string",
+  "file": "rules/mongodb.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "mux-access-token-id.1",
+  "file": "rules/mux.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "mux[_.-]?(?:access[_.-]?)?token[_.-]?(?:id|identifier)"
+  ],
+  "body": "(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+ },
+ {
+  "id": "mux-access-token-secret.1",
+  "file": "rules/mux.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "mux[_.-]?(?:access[_.-]?)?token[_.-]?(?:secret|private|key)"
+  ],
+  "body": "[A-Za-z0-9+/]{75}"
+ },
+ {
+  "id": "neon-api-key",
+  "file": "rules/neon.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "napi_[A-Za-z0-9]{64}"
+ },
+ {
+  "id": "netlify-access-token",
+  "file": "rules/netlify.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "netlify"
+  ],
+  "body": "(?i)[a-z0-9=_\\-]{40,46}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "new-relic-browser-api-token",
+  "file": "rules/newrelic.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "new-relic",
+   "newrelic",
+   "new_relic"
+  ],
+  "body": "(?i)NRJS-[a-f0-9]{19}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "new-relic-insert-key",
+  "file": "rules/newrelic.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "new-relic",
+   "newrelic",
+   "new_relic"
+  ],
+  "body": "(?i)NRII-[a-z0-9-]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "new-relic-user-api-id",
+  "file": "rules/newrelic.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "new-relic",
+   "newrelic",
+   "new_relic"
+  ],
+  "body": "(?i)[a-z0-9]{64}"
+ },
+ {
+  "id": "new-relic-user-api-key",
+  "file": "rules/newrelic.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "new-relic",
+   "newrelic",
+   "new_relic"
+  ],
+  "body": "(?i)NRAK-[a-z0-9]{27}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "ngrok-api-key.1",
+  "file": "rules/ngrok.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "ngrok[_. -]*(?:(?:api|agent)[_. -]*)?(?:secret|key|token|authtoken)"
+  ],
+  "body": "2[A-Za-z0-9]{26}_[0-9][A-Za-z0-9]{20}"
+ },
+ {
+  "id": "notion-api-token",
+  "file": "rules/notion.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "ntn_[0-9]{11}[A-Za-z0-9]{32}[A-Za-z0-9]{3}"
+ },
+ {
+  "id": "npm-access-token",
+  "file": "rules/npm.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)npm_[a-z0-9]{36}"
+ },
+ {
+  "id": "nuget-api-key",
+  "file": "rules/nuget.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)oy2[a-p][a-z2-7]{15}[aq][a-z2-7]{25}[aeimquy4]"
+ },
+ {
+  "id": "nuget-config-password",
+  "file": "rules/nuget.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "nvidia-api-key",
+  "file": "rules/nvidia.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)nvapi-[A-Z0-9_-]{60,70}"
+ },
+ {
+  "id": "nx-cloud-access-token",
+  "file": "rules/nx.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "nxcloud",
+   "nx_cloud",
+   "nx\\-cloud"
+  ],
+  "body": "(?:[A-Za-z0-9+/=]{64}|[A-Za-z0-9+/=]{56})"
+ },
+ {
+  "id": "nx-cloud-access-token-nx-json",
+  "file": "rules/nx.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "\\b",
+  "names": [
+   "accesstoken"
+  ],
+  "body": "(?:[A-Za-z0-9+/=]{64}|[A-Za-z0-9+/=]{56})"
+ },
+ {
+  "id": "nylas-api-key.1",
+  "file": "rules/nylas.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "nyk_[A-Za-z0-9]{67}"
+ },
+ {
+  "id": "nytimes-access-token",
+  "file": "rules/nytimes.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "nytimes",
+   "new-york-times",
+   "newyorktimes"
+  ],
+  "body": "(?i)[a-z0-9=_\\-]{32}"
+ },
+ {
+  "id": "octopus-deploy-api-key",
+  "file": "rules/octopusdeploy.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "API-(?:[A-Z0-9]{26}|[A-Z0-9]{30}|[A-Z0-9]{31})"
+ },
+ {
+  "id": "octopus-deploy-api-key-identifier",
+  "file": "rules/octopusdeploy.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "okta-access-token",
+  "file": "rules/okta.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "(?-i:[Oo]kta|OKTA)"
+  ],
+  "body": "00[\\w=\\-]{40}"
+ },
+ {
+  "id": "ollama-api-key",
+  "file": "rules/ollama.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "ollama"
+  ],
+  "body": "(?i)[a-f0-9]{32}\\.[a-zA-Z0-9_-]{24}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "onesignal-rich-authentication-token",
+  "file": "rules/onesignal.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "os_v2_(?:app|org)_[a-z2-7]{103}"
+ },
+ {
+  "id": "onfido-live-api-token-ca",
+  "file": "rules/onfido.go",
+  "builder": "raw",
+  "verified": false
+ },
+ {
+  "id": "onfido-live-api-token-eu",
+  "file": "rules/onfido.go",
+  "builder": "raw",
+  "verified": false
+ },
+ {
+  "id": "onfido-live-api-token-us",
+  "file": "rules/onfido.go",
+  "builder": "raw",
+  "verified": false
+ },
+ {
+  "id": "openai-api-key",
+  "file": "rules/openai.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "sk-(?:proj|svcacct|admin)-(?:[A-Za-z0-9_-]{74}|[A-Za-z0-9_-]{58}|[A-Za-z0-9_-]{20})T3BlbkFJ(?:[A-Za-z0-9_-]{74}|[A-Za-z0-9_-]{58}|[A-Za-z0-9_-]{20})\\b|sk-[a-zA-Z0-9]{20}T3BlbkFJ[a-zA-Z0-9]{20}"
+ },
+ {
+  "id": "openrouter-api-key",
+  "file": "rules/openrouter.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)sk-or-v1-[0-9a-f]{64}"
+ },
+ {
+  "id": "openshift-user-token",
+  "file": "rules/openshift.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "openweather-api-key",
+  "file": "rules/openweather.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "openweather",
+   "pyowm"
+  ],
+  "body": "[a-z0-9]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "opsgenie-api-key.1",
+  "file": "rules/opsgenie.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "opsgenie"
+  ],
+  "body": "(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "ovh-application-key",
+  "file": "rules/ovh.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "app(?:lication)?[_.-]{0,1}key"
+  ],
+  "body": "(?i)[A-Za-z0-9-]{16}"
+ },
+ {
+  "id": "ovh-application-secret",
+  "file": "rules/ovh.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "app(?:lication)?[_.-]{0,1}secret"
+  ],
+  "body": "(?i)[A-Za-z0-9-]{32}"
+ },
+ {
+  "id": "ovh-consumer-key",
+  "file": "rules/ovh.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "consumer[_.-]{0,1}key"
+  ],
+  "body": "(?i)[A-Za-z0-9-]{32}"
+ },
+ {
+  "id": "paddle-live-api-key",
+  "file": "rules/paddle.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "pdl_live_apikey_[a-z0-9]{26}_[A-Za-z0-9]{22}_[A-Za-z0-9]{3}"
+ },
+ {
+  "id": "pagerduty-authorization-token.1",
+  "file": "rules/pagerduty.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "pagerduty"
+  ],
+  "body": "u\\+[A-Za-z0-9_+-]{18}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "paypal-client-id.1",
+  "file": "rules/paypal.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "paypal[_.-]?(?:client[_.-]?)?(?:id|user)"
+  ],
+  "body": "A[A-Za-z0-9_-]{78,99}"
+ },
+ {
+  "id": "paypal-client-secret.1",
+  "file": "rules/paypal.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "paypal[_.-]?(?:client[_.-]?)?(?:secret|private|access|key|token)"
+  ],
+  "body": "[A-Za-z0-9_.-]{78,120}"
+ },
+ {
+  "id": "perplexity-api-key",
+  "file": "rules/perplexity.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "persona-production-api-key",
+  "file": "rules/persona.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "persona_production_[a-z0-9_-]{20,80}"
+ },
+ {
+  "id": "pinecone-api-key.1",
+  "file": "rules/pinecone.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "pinecone"
+  ],
+  "body": "(?i)[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}",
+  "fields": [
+   "api key"
+  ],
+  "aliases": [
+   "pinecone key",
+   "pinecone token",
+   "pinecone secret",
+   "pinecone api token",
+   "pinecone api secret"
+  ]
+ },
+ {
+  "id": "pinecone-api-key.2",
+  "file": "rules/pinecone.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "pcsk_[A-Za-z0-9]{5,6}_[A-Za-z0-9]{63}"
+ },
+ {
+  "id": "pinterest-access-token",
+  "file": "rules/pinterest.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "pina_[A-Za-z0-9_-]{20,200}"
+ },
+ {
+  "id": "pkcs12-file",
+  "file": "rules/privatekey.go",
+  "builder": "none",
+  "verified": true
+ },
+ {
+  "id": "plaid-api-token",
+  "file": "rules/plaid.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "plaid"
+  ],
+  "body": "(?i)access-(?:sandbox|development|production)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "plaid-client-id",
+  "file": "rules/plaid.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "plaid"
+  ],
+  "body": "(?i)[a-z0-9]{24}",
+  "fields": [
+   "client id"
+  ],
+  "aliases": [
+   "plaid token"
+  ]
+ },
+ {
+  "id": "plaid-secret-key",
+  "file": "rules/plaid.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "plaid"
+  ],
+  "body": "(?i)[a-z0-9]{30}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "planetscale-api-token",
+  "file": "rules/planetscale.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "pscale_tkn_(?i)[\\w=\\.-]{32,64}"
+ },
+ {
+  "id": "planetscale-id",
+  "file": "rules/planetscale.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "planetscale-oauth-token",
+  "file": "rules/planetscale.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "pscale_oauth_[\\w=\\.-]{32,64}"
+ },
+ {
+  "id": "planetscale-password",
+  "file": "rules/planetscale.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)pscale_pw_(?i)[\\w=\\.-]{32,64}"
+ },
+ {
+  "id": "plivo-auth-id",
+  "file": "rules/plivo.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "plivo(?:[_. -]*(?:auth|account))?[_. -]*(?:id|sid)"
+  ],
+  "body": "(?i)MA[A-Z0-9]{18}"
+ },
+ {
+  "id": "plivo-auth-token",
+  "file": "rules/plivo.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "plivo(?:[_. -]*(?:auth))?[_. -]*(?:secret|token|key)"
+  ],
+  "body": "[A-Za-z0-9_-]{40}"
+ },
+ {
+  "id": "polar-oauth-access-token",
+  "file": "rules/polar.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "polar_at_[A-Za-z0-9_-]{20,100}"
+ },
+ {
+  "id": "polar-organization-access-token",
+  "file": "rules/polar.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "polar_oat_[A-Za-z0-9_-]{20,100}"
+ },
+ {
+  "id": "polar-personal-access-token",
+  "file": "rules/polar.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "polar_pat_[A-Za-z0-9_-]{20,100}"
+ },
+ {
+  "id": "polymarket-address",
+  "file": "rules/polymarket.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "poly.{0,20}address"
+  ],
+  "body": "0x[a-fA-F0-9]{40}"
+ },
+ {
+  "id": "polymarket-api-key",
+  "file": "rules/polymarket.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "poly.{0,20}key"
+  ],
+  "body": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+ },
+ {
+  "id": "polymarket-api-secret",
+  "file": "rules/polymarket.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "poly.{0,20}secret"
+  ],
+  "body": "[a-zA-Z0-9+/]{40,}={0,2}"
+ },
+ {
+  "id": "polymarket-passphrase",
+  "file": "rules/polymarket.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "poly.{0,20}passphrase"
+  ],
+  "body": "[a-zA-Z0-9_]{8,128}"
+ },
+ {
+  "id": "polymarket-private-key",
+  "file": "rules/polymarket.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "poly.{0,20}private.{0,20}key"
+  ],
+  "body": "0x[a-fA-F0-9]{64}"
+ },
+ {
+  "id": "posthog-personal-api-key",
+  "file": "rules/posthog.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)phx_[a-zA-Z0-9_\\-]{41,49}"
+ },
+ {
+  "id": "postman-api-token",
+  "file": "rules/postman.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "PMAK-(?i)[a-f0-9]{24}\\-[a-f0-9]{34}"
+ },
+ {
+  "id": "postmark-api-token.1",
+  "file": "rules/postmark.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "postmark"
+  ],
+  "body": "(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "prefect-api-token",
+  "file": "rules/prefect.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "pnu_[a-zA-Z0-9]{36}"
+ },
+ {
+  "id": "private-key",
+  "file": "rules/privatekey.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "privateai-api-token",
+  "file": "rules/privateai.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "private[_-]?ai"
+  ],
+  "body": "[a-z0-9]{32}"
+ },
+ {
+  "id": "proof-full-access-api-key",
+  "file": "rules/proof.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "prf_(?:cli_)?[A-Za-z0-9_-]{20,80}"
+ },
+ {
+  "id": "pulumi-api-token",
+  "file": "rules/pulumi.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "pul-[a-f0-9]{40}"
+ },
+ {
+  "id": "pypi-upload-token",
+  "file": "rules/pypi.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "rainforest-pay-production-api-key",
+  "file": "rules/rainforestpay.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "rainforest(?:[_. -]*pay)?(?:[_. -]*(?:api))?[_. -]*(?:secret|key|token)"
+  ],
+  "body": "apikey_[a-f0-9]{64}"
+ },
+ {
+  "id": "ramp-client-id",
+  "file": "rules/ramp.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "ramp_id_[A-Za-z0-9]{40}"
+ },
+ {
+  "id": "ramp-client-secret",
+  "file": "rules/ramp.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "ramp_sec_[A-Za-z0-9]{48}"
+ },
+ {
+  "id": "rapidapi-access-token",
+  "file": "rules/rapidapi.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "rapidapi"
+  ],
+  "body": "(?i)[a-z0-9_-]{50}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "razorpay-key-id.1",
+  "file": "rules/razorpay.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "rzp_(?:live|test)_[A-Za-z0-9]{14}"
+ },
+ {
+  "id": "razorpay-key-secret.1",
+  "file": "rules/razorpay.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "razorpay[_.-]?(?:(?:api|key)[_.-]?)?(?:secret|private|token)"
+  ],
+  "body": "[A-Za-z0-9]{24}"
+ },
+ {
+  "id": "readme-api-token",
+  "file": "rules/readme.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "rdme_[a-z0-9]{70}"
+ },
+ {
+  "id": "redirect-pizza-api-token.1",
+  "file": "rules/redirectpizza.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "rpa_[A-Za-z0-9]{30}"
+ },
+ {
+  "id": "render-api-key",
+  "file": "rules/render.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "rnd_[A-Za-z0-9]{28}"
+ },
+ {
+  "id": "replicate-api-token",
+  "file": "rules/replicate.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)r8_[A-Za-z0-9]{37}"
+ },
+ {
+  "id": "resend-api-key.1",
+  "file": "rules/resend.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "re_[1-9A-HJ-NP-Za-km-z]{8}_[1-9A-HJ-NP-Za-km-z]{24}"
+ },
+ {
+  "id": "retell-api-key.1",
+  "file": "rules/retell.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "retell"
+  ],
+  "body": "key_[a-f0-9]{28}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "rootly-api-key.1",
+  "file": "rules/rootly.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "rootly_[a-f0-9]{64}"
+ },
+ {
+  "id": "rubygems-api-token",
+  "file": "rules/rubygems.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "rubygems_[a-f0-9]{48}"
+ },
+ {
+  "id": "runpod-api-key.1",
+  "file": "rules/runpod.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "rpa_[A-Z0-9]{40}[A-Za-z0-9]{6}"
+ },
+ {
+  "id": "salesforce-access-token.1",
+  "file": "rules/salesforce.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "00[A-Za-z0-9]{13}![A-Za-z0-9._-]{80,260}"
+ },
+ {
+  "id": "salesforce-instance-url.1",
+  "file": "rules/salesforce.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "samsara-api-token.1",
+  "file": "rules/samsara.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "samsara_api_[A-Za-z0-9]{26,32}"
+ },
+ {
+  "id": "scaleway-secret-key",
+  "file": "rules/scaleway.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "(?:scaleway|scw).{0,20}?(?:secret|token)"
+  ],
+  "body": "(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+ },
+ {
+  "id": "scalingo-api-token",
+  "file": "rules/scalingo.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "tk-us-[\\w-]{48}"
+ },
+ {
+  "id": "scalr-api-access-token.1",
+  "file": "rules/scalr.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "scalr(?:[_. -]*(?:api|access))?[_. -]*(?:secret|key|token)"
+  ],
+  "body": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\\.eyJpc3MiOiJ1c2VyIiwianRpIjoiYXQt[A-Za-z0-9_-]{20,40}\\.[A-Za-z0-9_-]{43}"
+ },
+ {
+  "id": "searchapi-api-key",
+  "file": "rules/searchapi.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "searchapi"
+  ],
+  "body": "(?i)[a-z0-9]{24}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "segment-public-api-token.1",
+  "file": "rules/segment.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "sgp_[A-Za-z0-9]{64}"
+ },
+ {
+  "id": "sendbird-access-id",
+  "file": "rules/sendbird.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "sendbird"
+  ],
+  "body": "(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+ },
+ {
+  "id": "sendbird-access-token",
+  "file": "rules/sendbird.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "sendbird"
+  ],
+  "body": "(?i)[a-f0-9]{40}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "sendgrid-api-token",
+  "file": "rules/sendgrid.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "SG\\.(?i)[a-z0-9=_\\-\\.]{66}"
+ },
+ {
+  "id": "sendinblue-api-token",
+  "file": "rules/sendinblue.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "sentry-access-token",
+  "file": "rules/sentry.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "sentry"
+  ],
+  "body": "(?i)[a-f0-9]{64}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "sentry-org-token",
+  "file": "rules/sentry.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "sentry-user-token",
+  "file": "rules/sentry.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "sntryu_[a-f0-9]{64}"
+ },
+ {
+  "id": "settlemint-application-access-token",
+  "file": "rules/settlemint.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "sm_aat_[a-zA-Z0-9]{16}"
+ },
+ {
+  "id": "settlemint-personal-access-token",
+  "file": "rules/settlemint.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "sm_pat_[a-zA-Z0-9]{16}"
+ },
+ {
+  "id": "settlemint-service-access-token",
+  "file": "rules/settlemint.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "sm_sat_[a-zA-Z0-9]{16}"
+ },
+ {
+  "id": "shippo-api-token",
+  "file": "rules/shippo.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "shippo_(?:live|test)_[a-fA-F0-9]{40}"
+ },
+ {
+  "id": "shopify-access-token",
+  "file": "rules/shopify.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "shopify-custom-access-token",
+  "file": "rules/shopify.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "shopify-private-app-access-token",
+  "file": "rules/shopify.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "shopify-shared-secret",
+  "file": "rules/shopify.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "sidekiq-secret",
+  "file": "rules/sidekiq.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "BUNDLE_ENTERPRISE__CONTRIBSYS__COM",
+   "BUNDLE_GEMS__CONTRIBSYS__COM"
+  ],
+  "body": "(?i)[a-f0-9]{8}:[a-f0-9]{8}"
+ },
+ {
+  "id": "sidekiq-sensitive-url",
+  "file": "rules/sidekiq.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "slack-app-token",
+  "file": "rules/slack.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "slack-bot-token",
+  "file": "rules/slack.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "slack-config-access-token",
+  "file": "rules/slack.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "slack-config-refresh-token",
+  "file": "rules/slack.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "slack-legacy-bot-token",
+  "file": "rules/slack.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "slack-legacy-token",
+  "file": "rules/slack.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "slack-legacy-workspace-token",
+  "file": "rules/slack.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "slack-session-cookie",
+  "file": "rules/slack.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "slack-session-token",
+  "file": "rules/slack.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "slack-user-token",
+  "file": "rules/slack.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "slack-webhook-url",
+  "file": "rules/slack.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "snowflake-account-host.1",
+  "file": "rules/snowflake.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "snowflake-programmatic-access-token.1",
+  "file": "rules/snowflake.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "(?:snowflake[_. -]*(?:programmatic[_. -]*)?(?:access[_. -]*)?token|sf[_. -]*token)"
+  ],
+  "body": "[A-Za-z0-9_-]{100,500}"
+ },
+ {
+  "id": "snyk-api-token",
+  "file": "rules/snyk.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "snyk[_.-]?(?:(?:api|oauth)[_.-]?)?(?:key|token)"
+  ],
+  "body": "(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+ },
+ {
+  "id": "sonar-api-token",
+  "file": "rules/sonar.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "sonar[_.-]?(login|token)"
+  ],
+  "body": "(?i)(?:squ_|sqp_|sqa_)?[a-z0-9=_\\-]{40}"
+ },
+ {
+  "id": "sourcegraph-access-token",
+  "file": "rules/sourcegraph.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)sgp_(?:[a-fA-F0-9]{16}|local)_[a-fA-F0-9]{40}|sgp_[a-fA-F0-9]{40}"
+ },
+ {
+  "id": "square-access-token",
+  "file": "rules/square.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?:EAAA|sq0atp-)[\\w-]{22,60}"
+ },
+ {
+  "id": "squarespace-access-token",
+  "file": "rules/squarespace.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "squarespace"
+  ],
+  "body": "(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "sslmate-api-key.1",
+  "file": "rules/sslmate.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "sslmate(?:[_. -]*(?:api))?[_. -]*(?:secret|key|token)"
+  ],
+  "body": "[A-Za-z0-9]{36}"
+ },
+ {
+  "id": "stability-ai-api-key",
+  "file": "rules/stabilityai.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "stability"
+  ],
+  "body": "(?i)sk-[A-Za-z0-9]{48}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "stripe-access-token",
+  "file": "rules/stripe.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?:sk|rk)_(?:test|live|prod)_[a-zA-Z0-9]{10,99}"
+ },
+ {
+  "id": "sumologic-access-id",
+  "file": "rules/sumologic.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "(?-i:[Ss]umo|SUMO)"
+  ],
+  "body": "(?i)(?-i:su)[a-zA-Z0-9]{12}"
+ },
+ {
+  "id": "sumologic-access-token",
+  "file": "rules/sumologic.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "(?-i:[Ss]umo|SUMO)"
+  ],
+  "body": "(?i)[a-z0-9]{64}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "supabase-management-token",
+  "file": "rules/supabase.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "sbp_[a-z0-9_-]{40}"
+ },
+ {
+  "id": "supabase-project-api-key",
+  "file": "rules/supabase.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "sb_secret_[A-Za-z0-9_-]{31}"
+ },
+ {
+  "id": "supabase-project-url",
+  "file": "rules/supabase.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "tableau-personal-access-token-name.1",
+  "file": "rules/tableau.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "tableau(?:[_. -]*(?:personal[_. -]*access|pat))?[_. -]*(?:token[_. -]*)?name"
+  ],
+  "body": "[A-Za-z][A-Za-z0-9_-]{2,50}"
+ },
+ {
+  "id": "tableau-personal-access-token.1",
+  "file": "rules/tableau.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "tableau-server-host.1",
+  "file": "rules/tableau.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "tailscale-api-key.1",
+  "file": "rules/tailscale.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "tailscale-auth-key",
+  "file": "rules/tailscale.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "tailscale-key",
+  "file": "rules/tailscale.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "tailscale-oauth-client-secret",
+  "file": "rules/tailscale.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "tailscale-scim-key",
+  "file": "rules/tailscale.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "tailscale-webhook-secret",
+  "file": "rules/tailscale.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "tavily-api-key",
+  "file": "rules/tavily.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?:tvly-[A-Za-z0-9]{32}|tvly-[A-Za-z0-9]{6}-[A-Za-z0-9]{42})"
+ },
+ {
+  "id": "telegram-bot-api-token",
+  "file": "rules/telegram.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "telegr"
+  ],
+  "body": "(?i)[0-9]{5,16}:(?-i:A)[a-z0-9_\\-]{34}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "telnyx-api-v2-key.1",
+  "file": "rules/telnyx.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "telnyx(?:[_. -]*(?:api))?[_. -]*(?:secret|key|token)"
+  ],
+  "body": "KEY[0-9A-Za-z_-]{55}"
+ },
+ {
+  "id": "temporal-cloud-api-key.1",
+  "file": "rules/temporal.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]*Y2NvdW50X2lk[A-Za-z0-9_-]*InRlbXBvcmFsLmlv[A-Za-z0-9_-]*(?:ICJrZXlfaWQiOi|a2V5X2lk|rZXlfaWQi)[A-Za-z0-9_-]{20,}\\.[A-Za-z0-9_-]{20,}"
+ },
+ {
+  "id": "thunderstore-api-token.1",
+  "file": "rules/thunderstore.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "tss_[A-Za-z0-9_-]{20,80}"
+ },
+ {
+  "id": "togetherai-api-key",
+  "file": "rules/togetherai.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)tgp_v1_[A-Za-z0-9_-]{43}"
+ },
+ {
+  "id": "travisci-access-token",
+  "file": "rules/travisci.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "travis"
+  ],
+  "body": "(?i)[a-z0-9]{22}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "tuist-api-token",
+  "file": "rules/tuist.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "tuist_[0-9a-zA-Z]{8}-[0-9a-zA-Z]{4}-[0-9a-zA-Z]{4}-[0-9a-zA-Z]{4}-[0-9a-zA-Z]{12}_[A-Za-z0-9+/=]{8,28}"
+ },
+ {
+  "id": "tumblr-api-key",
+  "file": "rules/tumblr.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "tumblr"
+  ],
+  "body": "[A-Za-z0-9]{50}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "twilio-api-key",
+  "file": "rules/twilio.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "twitch-api-token",
+  "file": "rules/twitch.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "twitch"
+  ],
+  "body": "(?i)[a-z0-9]{30}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "twitter-access-secret",
+  "file": "rules/twitter.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "twitter"
+  ],
+  "body": "(?i)[a-z0-9]{45}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "twitter-access-token",
+  "file": "rules/twitter.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "twitter"
+  ],
+  "body": "(?i)[0-9]{15,25}-[a-zA-Z0-9]{20,40}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "twitter-api-key",
+  "file": "rules/twitter.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "twitter"
+  ],
+  "body": "(?i)[a-z0-9]{25}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "twitter-api-secret",
+  "file": "rules/twitter.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "twitter"
+  ],
+  "body": "(?i)[a-z0-9]{50}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "twitter-bearer-token",
+  "file": "rules/twitter.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "twitter"
+  ],
+  "body": "(?i)A{22}[a-zA-Z0-9%]{80,100}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "typeform-api-token",
+  "file": "rules/typeform.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "typeform"
+  ],
+  "body": "(?i)tfp_[a-z0-9\\-_\\.=]{59}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "unkey-root-key.1",
+  "file": "rules/unkey.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "unkey_[A-Za-z0-9]{20,32}"
+ },
+ {
+  "id": "upcloud-api-token",
+  "file": "rules/upcloud.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "ucat_[0-9A-Za-z]{24,32}"
+ },
+ {
+  "id": "upstage-api-key",
+  "file": "rules/upstage.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "upstage"
+  ],
+  "body": "(?i)[A-Za-z0-9]{40,50}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "upstash-blob-token.1",
+  "file": "rules/upstash.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "AgAkADAM[A-Za-z0-9+/_-]{128}"
+ },
+ {
+  "id": "upstash-box-api-key.1",
+  "file": "rules/upstash.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "box_[0-9a-f]{64}"
+ },
+ {
+  "id": "upstash-developer-api-key.1",
+  "file": "rules/upstash.go",
+  "builder": "raw",
+  "verified": false
+ },
+ {
+  "id": "upstash-qstash-signing-key.1",
+  "file": "rules/upstash.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "sig_[A-Za-z0-9]{27,28}"
+ },
+ {
+  "id": "upstash-qstash-token.1",
+  "file": "rules/upstash.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "eyJVc2VySUQiOi[IJ][A-Za-z0-9_-]{112}(?:=?|[A-Za-z0-9_-]{25})"
+ },
+ {
+  "id": "upstash-redis-rest-token.1",
+  "file": "rules/upstash.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "upstash"
+  ],
+  "body": "(?:[A-Za-z0-9]{32,48}|AYNgAS[A-Za-z0-9+/_-]{26,90}={0,2})|[A-Za-z0-9_\\-]{58,100}"
+ },
+ {
+  "id": "upstash-redis-rest-url.1",
+  "file": "rules/upstash.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)https://[a-z0-9][a-z0-9-]{2,63}\\.upstash\\.io"
+ },
+ {
+  "id": "upstash-vector-rest-token.1",
+  "file": "rules/upstash.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "A[A-D][AEIMQUYcgkosw048][FI]M[A-H][A-Za-z0-9+/_-]{74,161}={0,2}"
+ },
+ {
+  "id": "upstash-vector-rest-url.1",
+  "file": "rules/upstash.go",
+  "builder": "raw",
+  "verified": true
+ },
+ {
+  "id": "val-town-api-token.1",
+  "file": "rules/valtown.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "vtwn_[A-Za-z0-9_-]{20,80}"
+ },
+ {
+  "id": "vault-batch-token",
+  "file": "rules/hashicorp_vault.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "hvb\\.[\\w-]{138,300}"
+ },
+ {
+  "id": "vault-service-token",
+  "file": "rules/hashicorp_vault.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?:hvs\\.[\\w-]{90,120}|s\\.(?i:[a-z0-9]{24}))"
+ },
+ {
+  "id": "vercel-ai-gateway-key",
+  "file": "rules/vercel.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)vck_[A-Za-z0-9_-]{56}"
+ },
+ {
+  "id": "vercel-api-token",
+  "file": "rules/vercel.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "vercel"
+  ],
+  "body": "(?i)[A-Z0-9]{24}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "vercel-app-access-token",
+  "file": "rules/vercel.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)vca_[A-Za-z0-9_-]{56}"
+ },
+ {
+  "id": "vercel-app-refresh-token",
+  "file": "rules/vercel.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)vcr_[A-Za-z0-9_-]{56}"
+ },
+ {
+  "id": "vercel-integration-token",
+  "file": "rules/vercel.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)vci_[A-Za-z0-9_-]{56}"
+ },
+ {
+  "id": "vercel-personal-access-token",
+  "file": "rules/vercel.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)vcp_[A-Za-z0-9_-]{56}"
+ },
+ {
+  "id": "virustotal-api-key.1",
+  "file": "rules/virustotal.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "virustotal"
+  ],
+  "body": "(?i)[a-f0-9]{64}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "voyageai-api-key",
+  "file": "rules/voyageai.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "voyage"
+  ],
+  "body": "(?:pa|al)-[A-Za-z0-9_-]{43}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "vultr-api-key.1",
+  "file": "rules/vultr.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "vultr"
+  ],
+  "body": "(?i)[a-f0-9]{36}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "wakatime-api-key.1",
+  "file": "rules/wakatime.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "waka[_. -]?time(?:[_. -]*(?:api))?[_. -]*(?:secret|key|token)"
+  ],
+  "body": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+ },
+ {
+  "id": "wakatime-api-key.2",
+  "file": "rules/wakatime.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)waka_[a-z0-9]{36,64}"
+ },
+ {
+  "id": "weatherstack-api-key.1",
+  "file": "rules/weatherstack.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "weatherstack(?:[_. -]*(?:api))?[_. -]*(?:secret|key|token)"
+  ],
+  "body": "[0-9a-z]{32}"
+ },
+ {
+  "id": "weights-and-biases-api-key",
+  "file": "rules/weightsandbiases.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "wandb",
+   "weightsandbiases"
+  ],
+  "body": "(?i)[a-f0-9]{40}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "weights-and-biases-api-key-v1",
+  "file": "rules/weightsandbiases.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)wandb_v1_[A-Za-z0-9_]{77}"
+ },
+ {
+  "id": "wiz-client-id.1",
+  "file": "rules/wiz.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "wiz"
+  ],
+  "body": "[A-Za-z0-9]{53,56}"
+ },
+ {
+  "id": "wiz-client-secret.1",
+  "file": "rules/wiz.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "wiz"
+  ],
+  "body": "[A-Za-z0-9]{64}"
+ },
+ {
+  "id": "woocommerce-consumer-secret.1",
+  "file": "rules/woocommerce.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "woo"
+  ],
+  "body": "(?i)cs_[a-f0-9]{40}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "workato-developer-api-token.1",
+  "file": "rules/workato.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "wrka(?:[a-z]{2})?-eyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{16,}\\.[A-Za-z0-9_-]{64,}"
+ },
+ {
+  "id": "workos-production-api-key.1",
+  "file": "rules/workos.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "workos(?:[_. -]*(?:api))?[_. -]*(?:secret|key|token)"
+  ],
+  "body": "sk_live_a2V5Xz[A-Za-z0-9+/]{69}={0,2}"
+ },
+ {
+  "id": "xai-api-key",
+  "file": "rules/xai.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "(?i)xai-[A-Za-z0-9_-]{70,120}"
+ },
+ {
+  "id": "xendit-production-api-key.1",
+  "file": "rules/xendit.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "xnd_production_[A-Za-z0-9]{56,72}"
+ },
+ {
+  "id": "yandex-access-token",
+  "file": "rules/yandex.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "yandex"
+  ],
+  "body": "(?i)t1\\.[A-Z0-9a-z_-]+[=]{0,2}\\.[A-Z0-9a-z_-]{86}[=]{0,2}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "yandex-api-key",
+  "file": "rules/yandex.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "yandex"
+  ],
+  "body": "(?i)AQVN[A-Za-z0-9_\\-]{35,38}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "yandex-aws-access-token",
+  "file": "rules/yandex.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "yandex"
+  ],
+  "body": "(?i)YC[a-zA-Z0-9_\\-]{38}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "zai-api-key",
+  "file": "rules/zai.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "zai",
+   "z_ai",
+   "z\\.ai",
+   "glm",
+   "zlm"
+  ],
+  "body": "(?i)[a-f0-9]{32}\\.[a-z0-9]{16}"
+ },
+ {
+  "id": "zendesk-secret-key",
+  "file": "rules/zendesk.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "zendesk"
+  ],
+  "body": "(?i)[a-z0-9]{40}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "zhipu-api-key",
+  "file": "rules/zhipu.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "zhipu",
+   "bigmodel"
+  ],
+  "body": "(?i)[a-f0-9]{32}\\.[A-Za-z0-9]{16,17}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "zoho-client-id.1",
+  "file": "rules/zoho.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "zoho"
+  ],
+  "body": "(?i)1000\\.[a-z0-9]{30}"
+ },
+ {
+  "id": "zoho-client-secret.1",
+  "file": "rules/zoho.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "zoho"
+  ],
+  "body": "(?i)[a-f0-9]{42}"
+ },
+ {
+  "id": "zoho-oauth-token.1",
+  "file": "rules/zoho.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "zoho"
+  ],
+  "body": "(?i)1000\\.[a-f0-9]{32}\\.[a-f0-9]{32}",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "zoho-zapi-key.1",
+  "file": "rules/zoho.go",
+  "builder": "ProviderAssignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "zoho"
+  ],
+  "body": "(?i)(?:1001\\.[a-f0-9]{32}\\.[a-f0-9]{32}(?:-d)?|1003\\.[a-f0-9]{32,64})",
+  "fields": [],
+  "aliases": []
+ },
+ {
+  "id": "zoom-client-id",
+  "file": "rules/zoom.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "zoom"
+  ],
+  "body": "[A-Za-z0-9_\\-]{21,22}"
+ },
+ {
+  "id": "zoom-client-secret",
+  "file": "rules/zoom.go",
+  "builder": "Assignment",
+  "verified": true,
+  "prefix": "",
+  "names": [
+   "zoom"
+  ],
+  "body": "[A-Za-z0-9]{32}"
+ },
+ {
+  "id": "zuplo-consumer-api-key.1",
+  "file": "rules/zuplo.go",
+  "builder": "Token",
+  "verified": true,
+  "prefix": "",
+  "body": "zpka_[a-z0-9]{32}_[0-9a-f]{8}"
+ }
+]

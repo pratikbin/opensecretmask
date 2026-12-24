@@ -36,7 +36,7 @@ cat > "$HOME/.claude.json" <<'EOF'
  "projects":{"/work":{"hasTrustDialogAccepted":true},"/tmp/inbox":{"hasTrustDialogAccepted":true}}}
 EOF
 
-M='anthropic/claude-sonnet-4.5'
+M="${OSM_MODEL:-anthropic/claude-haiku-4.5}"
 export ANTHROPIC_AUTH_TOKEN="$OPENROUTER_API_KEY"
 export ANTHROPIC_MODEL="$M" ANTHROPIC_DEFAULT_OPUS_MODEL="$M" ANTHROPIC_DEFAULT_SONNET_MODEL="$M"
 export ANTHROPIC_DEFAULT_HAIKU_MODEL="$M" CLAUDE_CODE_SUBAGENT_MODEL="$M"

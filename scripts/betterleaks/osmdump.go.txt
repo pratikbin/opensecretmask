@@ -1,0 +1,82 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+
+	"github.com/betterleaks/betterleaks/v2/internal/rulebuilder"
+	_ "github.com/betterleaks/betterleaks/v2/rules"
+)
+
+type test struct {
+	Name          string              `json:"name"`
+	Input         string              `json:"input"`
+	Secret        string              `json:"secret"`
+	Kind          string              `json:"kind"`
+	Component     bool                `json:"component"`
+	Mode          string              `json:"mode,omitempty"`
+	Attributes    map[string]string   `json:"attributes,omitempty"`
+	Captures      map[string]string   `json:"captures,omitempty"`
+	ComponentSets []map[string]string `json:"componentSets,omitempty"`
+	ExpectCount   int                 `json:"expectCount"`
+}
+
+type comp struct {
+	ID       string `json:"id"`
+	Optional bool   `json:"optional"`
+	Within   string `json:"within"`
+}
+
+type rule struct {
+	ID          string   `json:"id"`
+	Description string   `json:"description"`
+	Regex       string   `json:"regex"`
+	Keywords    []string `json:"keywords"`
+	Confidence  string   `json:"confidence"`
+	Filter      string   `json:"filter"`
+	SkipReport  bool     `json:"skipReport"`
+	Components  []comp   `json:"components"`
+	Path        string   `json:"path"`
+	ValueGroup  int      `json:"valueGroup"`
+	Specificity int      `json:"specificity"`
+	Tags        []string `json:"tags"`
+	File        string   `json:"file"`
+	Tests       []test   `json:"tests"`
+}
+
+func main() {
+	cfg, err := rulebuilder.Config()
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	out := []rule{}
+	for _, r := range cfg.Rules {
+		o := rule{ID: r.ID, Description: r.Description, Regex: r.Regex, Keywords: r.Keywords, Confidence: r.Confidence,
+			Filter: r.FilterExpr, SkipReport: r.SkipReport, Components: []comp{}, Path: r.Path, ValueGroup: r.ValueGroup,
+			Specificity: r.Specificity, Tags: r.Tags, File: rulebuilder.File(r.ID), Tests: []test{}}
+		for _, c := range r.Components {
+			o.Components = append(o.Components, comp{c.RuleID, c.Optional, c.Within})
+		}
+		for _, t := range r.Tests {
+			x := test{Name: t.Name, Input: t.Input, Kind: "nomatch", Component: t.Mode == "match", Mode: t.Mode,
+				Attributes: t.Attributes, ExpectCount: len(t.Expect)}
+			if len(t.Expect) > 0 {
+				x.Kind = "match"
+				x.Secret = t.Expect[0].Secret
+				x.Captures = t.Expect[0].Captures
+				x.ComponentSets = t.Expect[0].ComponentSets
+			}
+			o.Tests = append(o.Tests, x)
+		}
+		out = append(out, o)
+	}
+	enc := json.NewEncoder(os.Stdout)
+	enc.SetIndent("", " ")
+	enc.SetEscapeHTML(false)
+	if err := enc.Encode(out); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}

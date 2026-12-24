@@ -1,0 +1,92 @@
+[
+  {
+    "rule": "apollo-api-key.1",
+    "test": "true positive 2",
+    "reason": "The vendor name is written as a domain (`apollo.io token:`); the osm provider rule takes the name, then a credential word, with nothing between."
+  },
+  {
+    "rule": "dropbox-api-token",
+    "test": "Python OAuth flow",
+    "reason": "The secret is on a later line than the call that names Dropbox; the compact provider rule is single line."
+  },
+  {
+    "rule": "dropbox-api-token",
+    "test": "JS auth multiline",
+    "reason": "The secret is on a later line than the call that names Dropbox; the compact provider rule is single line."
+  },
+  {
+    "rule": "dropbox-api-token",
+    "test": ".NET Web.config",
+    "reason": "XML attribute form: the name is in `key=\"DropboxAppSecret\"` and the value in a separate `value=` attribute."
+  },
+  {
+    "rule": "dropbox-api-token",
+    "test": "rclone.conf",
+    "reason": "Vendor name is a section or parent key (`[dropbox]`, `dropbox:`); the secret is on a later line. A 15-character body has no evidence of its own, so osm will not read across lines."
+  },
+  {
+    "rule": "dropbox-api-token",
+    "test": "legacy rclone.conf",
+    "reason": "Vendor name is a section or parent key (`[dropbox]`, `dropbox:`); the secret is on a later line. A 15-character body has no evidence of its own, so osm will not read across lines."
+  },
+  {
+    "rule": "dropbox-api-token",
+    "test": "YAML",
+    "reason": "Vendor name is a section or parent key (`[dropbox]`, `dropbox:`); the secret is on a later line. A 15-character body has no evidence of its own, so osm will not read across lines."
+  },
+  {
+    "rule": "dropbox-api-token",
+    "test": "Laravel filesystems",
+    "reason": "The vendor is the array key (`'dropbox' => [`) and `'secret' =>` is on a later line."
+  },
+  {
+    "rule": "ebay-client-secret",
+    "test": "secret without client ID",
+    "reason": "Upstream only reports the secret next to a client ID (component rule). The PRD- UUID shape is a secret by itself, and masking it alone is correct."
+  },
+  {
+    "rule": "gumroad-access-token",
+    "test": "true positive 2",
+    "reason": "`gumroadPRIVATE=` names the vendor and a qualifier but no credential word; the provider rule requires one, and a bare 64-hex body is too weak to relax that."
+  },
+  {
+    "rule": "miro-access-token",
+    "test": "false positive 1",
+    "reason": "The token body is the base64 of `miro`, but the NoMatch text never spells `miro`, so upstream keyword prefilter skipped it. osm keys on the eyJtaXJv head and masks it."
+  },
+  {
+    "rule": "monday-api-token.1",
+    "test": "false positive 1",
+    "reason": "A three-part eyJ value is JWT-shaped; osm masks it by shape (JWT Token) under any name. Rule lives in builtin.ts."
+  },
+  {
+    "rule": "mapbox-secret-token",
+    "test": "assignment",
+    "reason": "The fake round trip: Vault.maskOf keeps the shape but cannot keep the base64 JSON payload, so mapboxPayloadOk rejects the fake. The vault never re-detects its own fakes, so nothing is lost at run time."
+  },
+  {
+    "rule": "mapbox-secret-token",
+    "test": "bare secret",
+    "reason": "The fake round trip: Vault.maskOf keeps the shape but cannot keep the base64 JSON payload, so mapboxPayloadOk rejects the fake. The vault never re-detects its own fakes, so nothing is lost at run time."
+  },
+  {
+    "rule": "mapbox-secret-token",
+    "test": "true positive 1",
+    "reason": "The fake round trip: Vault.maskOf keeps the shape but cannot keep the base64 JSON payload, so mapboxPayloadOk rejects the fake. The vault never re-detects its own fakes, so nothing is lost at run time."
+  },
+  {
+    "rule": "mapbox-secret-token",
+    "test": "true positive 2",
+    "reason": "The fake round trip: Vault.maskOf keeps the shape but cannot keep the base64 JSON payload, so mapboxPayloadOk rejects the fake. The vault never re-detects its own fakes, so nothing is lost at run time."
+  },
+  {
+    "rule": "mapbox-secret-token",
+    "test": "bare secret 2",
+    "reason": "The fake round trip: Vault.maskOf keeps the shape but cannot keep the base64 JSON payload, so mapboxPayloadOk rejects the fake. The vault never re-detects its own fakes, so nothing is lost at run time."
+  },
+  {
+    "rule": "mapbox-secret-token",
+    "test": "bare secret 3",
+    "reason": "The fake round trip: Vault.maskOf keeps the shape but cannot keep the base64 JSON payload, so mapboxPayloadOk rejects the fake. The vault never re-detects its own fakes, so nothing is lost at run time."
+  }
+]

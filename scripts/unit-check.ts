@@ -10,17 +10,16 @@ const R = new URL("../hooks", import.meta.url).pathname;
 const { Vault } = await import(`${R}/vault/index.ts`);
 const { scan, RULES, gatesIn, SIGNATURES } = await import(`${R}/detect/index.ts`);
 const { garble } = await import(`${R}/vault/garble.ts`);
-const { literalPrefix } = await import(`${R}/detect/prefix.ts`);
-const { parseEnv, parseValue } = await import(`${R}/env.ts`);
+const { literalPrefix, fixedHead } = await import(`${R}/detect/prefix.ts`);
+const { parseEnv, parseValue, looksLikeSecret } = await import(`${R}/env.ts`);
 const { isModelFacing, RESERVED } = await import(`${R}/policy/model-facing.ts`);
 const { denyRules } = await import(`${R}/detect/rules/deny.ts`);
 const { isPlaceholder, denialOf } = await import(`${R}/detect/suppress.ts`);
 const { inbound, outbound } = await import(`${R}/policy/boundary.ts`);
 const { isOpaque } = await import(`${R}/vault/walk.ts`);
-const { load, save, prune, identityKey, resetKnownStore } = await import(`${R}/vault/persist.ts`);
+const { save, resetKnownStore } = await import(`${R}/vault/persist.ts`);
 const { readOptions } = await import(`${R}/options.ts`);
 const { guard } = await import(`${R}/policy/budget.ts`);
-const { elide, secretsTable, provenance, age } = await import(`${R}/events/command.ts`);
 const { maskBlocks, withhold, WITHHELD } = await import(`${R}/events/append.ts`);
 
 let pass = 0,
@@ -180,238 +179,6 @@ console.log(`rules: ${RULES.length}\n`);
   ok('OPT persist "false" is honoured', readOptions({ persist: "false" } as any).persist === false);
 }
 
-// persistence round trip: env ref carries no secret
-{
-  const v = new Vault();
-  v.register("hunter2-correct-horse-staple", { kind: "env", file: "/p/.env", key: "DB_PASSWORD" });
-  const entries = v.entries();
-  const json = JSON.stringify(entries);
-  ok("P env entry stores no secret", !json.includes("hunter2-correct-horse-staple"));
-  ok("P env entry is a pointer", entries[0].kind === "env" && entries[0].key === "DB_PASSWORD");
-
-  let stored: any;
-  const port = {
-    get: async () => stored,
-    set: async (_k: string, v: unknown) => {
-      stored = v;
-    },
-    readFile: async (p: string) =>
-      p === "/p/.env" ? "DB_PASSWORD=hunter2-correct-horse-staple\n" : "",
-  };
-  await save(port, entries, 120);
-  const resolved = await load(port, 120);
-  ok(
-    "P env entry rebinds from .env",
-    resolved.length === 1 && resolved[0].secret === "hunter2-correct-horse-staple",
-  );
-
-  // literal entry does store the value, and expires
-  const v2 = new Vault();
-  v2.register(KEY);
-  const lit = v2.entries(Date.now() - 200 * 86400000);
-  ok("P literal entry stores value", JSON.stringify(lit).includes(KEY));
-  ok("P literal expires past window", prune(lit, 120, Date.now()).length === 0);
-  ok(
-    "P env never expires",
-    prune(
-      entries.map((e) => ({ ...e, at: 0 })),
-      120,
-      Date.now(),
-    ).length === 1,
-  );
-}
-
-// RC reconciling a save against the store, not overwriting it. Two sessions
-// share one store file, and a session's own snapshot only grows — so a save
-// that just writes "everything I hold" resurrects anything a concurrent
-// session purged since this one loaded. That happened twice in one day.
-{
-  const literal = (secret: string, fake: string) => ({
-    kind: "literal" as const,
-    fake,
-    secret,
-    at: Date.now(),
-  });
-  const snap = (entries: unknown[]) => ({ version: 1, entries });
-  const portOver = (initial: unknown) => {
-    let stored = initial;
-    return {
-      get: async () => stored,
-      set: async (_k: string, v: unknown) => {
-        stored = v;
-      },
-      readFile: async () => "",
-      peek: () => stored as { entries: any[] } | undefined,
-    };
-  };
-
-  ok(
-    "RC identityKey ignores the fake",
-    (() => {
-      const a = literal("hunter2-correct-horse-one", "sk-ant-api03-aaaa");
-      const b = { ...a, fake: "sk-ant-api03-bbbb" };
-      return identityKey(a) === identityKey(b);
-    })(),
-  );
-  ok(
-    "RC identityKey separates env by file and key, not by value",
-    (() => {
-      const a = { kind: "env" as const, fake: "x", file: "/p/.env", key: "A", at: 0 };
-      const b = { ...a, key: "B" };
-      return identityKey(a) !== identityKey(b);
-    })(),
-  );
-
-  {
-    // A purge on disk must survive this session's next save, even though this
-    // session's own vault never learned the entry was gone.
-    const gone = literal("hunter2-correct-horse-gone", "sk-ant-api03-gggg");
-    const port = portOver(snap([gone]));
-    resetKnownStore();
-    await load(port, 120); // seeds `known` with `gone`'s identity
-    port.set("", snap([])); // another session purges it, out from under this one
-    await save(port, [gone], 120); // this session still holds it; save() must not restore it
-    ok("RC a purge is not resurrected by a stale save", port.peek()!.entries.length === 0);
-  }
-
-  {
-    // A genuinely new entry, never seen on disk or by this session before,
-    // must still be added — reconciling is not a synonym for "never write".
-    const known = literal("hunter2-correct-horse-known", "sk-ant-api03-kkkk");
-    const fresh = literal("hunter2-correct-horse-fresh", "sk-ant-api03-ffff");
-    const port = portOver(snap([known]));
-    resetKnownStore();
-    await load(port, 120);
-    await save(port, [known, fresh], 120);
-    const secrets = port.peek()!.entries.map((e: any) => e.secret);
-    ok("RC a genuinely new entry is added", secrets.includes("hunter2-correct-horse-fresh"));
-  }
-
-  {
-    // A concurrent session's own new entry, which this session never adopted,
-    // must not be dropped just because this session's own snapshot omits it.
-    const mine = literal("hunter2-correct-horse-mine", "sk-ant-api03-mmmm");
-    const theirs = literal("hunter2-correct-horse-theirs", "sk-ant-api03-tttt");
-    const port = portOver(snap([mine]));
-    resetKnownStore();
-    await load(port, 120);
-    port.set("", snap([mine, theirs])); // the other session adds its own entry
-    await save(port, [mine], 120); // this session never saw `theirs`
-    const secrets = port.peek()!.entries.map((e: any) => e.secret);
-    ok(
-      "RC a concurrent addition is not clobbered",
-      secrets.includes("hunter2-correct-horse-theirs"),
-    );
-  }
-
-  {
-    // A read failure must skip the save outright, not read as "disk was
-    // empty" — that would silently erase every entry a concurrent session
-    // has written.
-    const theirs = literal("hunter2-correct-horse-guard", "sk-ant-api03-uuuu");
-    let stored = snap([theirs]);
-    const port = {
-      get: async () => {
-        throw new Error("store unreadable");
-      },
-      set: async (_k: string, v: unknown) => {
-        stored = v;
-      },
-      readFile: async () => "",
-    };
-    resetKnownStore();
-    await save(port, [], 120);
-    ok(
-      "RC a read failure skips the save rather than erasing the store",
-      (stored as any).entries.length === 1,
-    );
-  }
-
-  resetKnownStore();
-}
-
-// DS a degraded store. Everything below reached the vault through `load()`
-// once, and the empty case made every later mask() cut between every
-// character of every string. The happy-path round trip above cannot see any
-// of it, which is why the bug shipped with 85 checks green.
-{
-  const snap = (entries: unknown[]) => ({ version: 1, entries });
-  const portFor = (stored: unknown, files: Record<string, string> = {}) => ({
-    get: async () => stored,
-    set: async () => undefined,
-    readFile: async (p: string) => {
-      const text = files[p];
-      if (text === undefined) throw new Error("ENOENT");
-      return text;
-    },
-  });
-  const envEntry = {
-    kind: "env",
-    fake: "sk-ant-api03-ffff",
-    file: "/p/.env",
-    key: "TOKEN",
-    at: Date.now(),
-  };
-
-  const drops = async (label: string, env: string | undefined) => {
-    const files = env === undefined ? {} : { "/p/.env": env };
-    const got = await load(portFor(snap([envEntry]), files), 120);
-    ok(`DS drops ${label}`, got.length === 0);
-  };
-  await drops("an emptied key", "TOKEN=");
-  await drops("a key emptied with quotes", 'TOKEN=""');
-  await drops("a value under the minimum", "TOKEN=abc");
-  await drops("a key that is gone", "OTHER=hunter2-correct-horse");
-  await drops("a file that no longer reads", undefined);
-
-  const kept = await load(
-    portFor(snap([envEntry]), { "/p/.env": "TOKEN=hunter2-correct-horse" }),
-    120,
-  );
-  ok("DS keeps a key that still resolves", kept.length === 1);
-
-  // A store written by an older or broken writer, straight from JSON.
-  const literal = { kind: "literal", fake: "sk-ant-api03-gggg", secret: "", at: Date.now() };
-  const badLiteral = await load(portFor(snap([literal])), 120);
-  ok("DS an empty literal does not resolve", badLiteral.length === 0);
-  ok(
-    "DS an empty literal never survives adoption",
-    (() => {
-      const v = new Vault();
-      for (const r of badLiteral) v.adopt(r.entry.fake, r.secret);
-      return v.size === 0 && v.mask("hello world") === "hello world";
-    })(),
-  );
-
-  for (const [label, raw] of [
-    ["a missing store", undefined],
-    ["a store of the wrong version", { version: 99, entries: [] }],
-    ["a store whose entries are not an array", { version: 1, entries: "nope" }],
-    ["a store entry of the wrong shape", snap([{ kind: "env", fake: 1 }])],
-    ["a store that throws on read", "THROW"],
-  ] as [string, unknown][]) {
-    const port =
-      raw === "THROW"
-        ? {
-            ...portFor(undefined),
-            get: async () => {
-              throw new Error("store gone");
-            },
-          }
-        : portFor(raw);
-    ok(`DS survives ${label}`, (await load(port, 120)).length === 0);
-  }
-
-  // The invariant the whole file exists to protect: whatever the store says,
-  // a vault built from it leaves ordinary text alone.
-  const v = new Vault();
-  for (const bad of ["", " ", "\n", "a", "short"]) v.adopt(`sk-ant-api03-${bad || "x"}zz`, bad);
-  ok("DS no short or blank secret enters the map", v.size === 0);
-  ok(
-    "DS ordinary text is untouched by a poisoned store",
-    v.mask("the quick brown fox") === "the quick brown fox",
-  );
-}
 
 // budget: a hook that cannot mask denies instead of being skipped
 {
@@ -592,105 +359,6 @@ console.log(`rules: ${RULES.length}\n`);
   ok("RT idempotent", v.mask(m) === m);
 }
 
-// LG the ledger behind /osm-secrets
-{
-  ok("LG elide hides the middle only", elide("0123456789") === "0123•••789");
-  ok("LG elide leaves both ends", elide(KEY).startsWith("sk-ant-") && elide(KEY).endsWith("AAA"));
-  ok("LG elide keeps the length", elide(KEY).length === KEY.length);
-
-  const v = new Vault();
-  v.register(KEY, { file: "/work/.env", key: "ANTHROPIC_API_KEY" });
-  const fake = v.maskOf(KEY);
-  v.mask(`use ${KEY} twice: ${KEY}`, "Bash");
-  v.unmask(`curl ${fake}`);
-
-  const [entry] = v.ledger();
-  ok(
-    "LG ledger records the env source",
-    entry.file === "/work/.env" && entry.key === "ANTHROPIC_API_KEY",
-  );
-  ok("LG ledger counts substitutions", entry.masked === 2 && entry.restored === 1);
-  ok("LG ledger pairs the fake with the secret", entry.fake === fake && entry.secret === KEY);
-
-  const found = new Vault().mask(`token ${KEY}`, "Read");
-  const noted = new Vault();
-  noted.mask(`token ${KEY}`, "Read");
-  const [seen] = noted.ledger();
-  ok("LG ledger names the rule that fired", seen.rule !== "detected" && seen.rule.length > 0);
-  ok("LG ledger names the channel", seen.where === "Read" && found !== "");
-
-  // A capture-group rule's evidence is the context it matched, not the
-  // extracted value's own shape: `DB_PASSWORD=hunter2-…` carries the rule,
-  // `hunter2-…` alone carries nothing a whole-value rule would recognise.
-  // Re-deriving the rule by re-scanning the bare value after the fact — what
-  // mask() used to do — mislabels every context-caught secret `detected`,
-  // which is indistinguishable from "no rule fired" and made an unrelated
-  // debt of stale store entries look like the ruleset's fault.
-  const ctxVault = new Vault();
-  ctxVault.mask("DB_PASSWORD=hunter2-correct-horse-battery-staple", "Bash");
-  const [ctxSeen] = ctxVault.ledger();
-  ok(
-    "LG a context-caught secret keeps its real rule name",
-    ctxSeen.rule === "Environment Variable Secret",
-  );
-
-  // What the store carries back: the row must still name the rule, the
-  // channel and the first sighting, not the moment of the reload.
-  const next = new Vault();
-  for (const e of v.entries())
-    next.adopt(
-      e.fake,
-      e.kind === "env" ? KEY : e.secret,
-      e.kind === "env" ? { file: e.file, key: e.key } : undefined,
-      e,
-    );
-  const carried = next.ledger()[0];
-  ok(
-    "LG provenance survives the store",
-    carried.rule === entry.rule && carried.where === entry.where,
-  );
-  ok("LG first sighting survives the store", carried.at === entry.at);
-  ok("LG table row has exactly one pair", secretsTable(v.ledger())[1]!.split("→").length === 2);
-  ok(
-    "LG table row names the rule and the channel",
-    secretsTable(v.ledger())[1]!.includes(entry.rule) &&
-      secretsTable(v.ledger())[1]!.includes(entry.where),
-  );
-
-  const table = secretsTable(v.ledger());
-  ok("LG table never prints the whole secret", !table.join("\n").includes(KEY));
-  ok("LG table pairs each secret with its fake", table.join("\n").includes(fake.slice(0, 10)));
-  ok(
-    "LG table keeps every row on one line",
-    table.every((l: string) => !l.includes("\n") && l.length < 140),
-  );
-  ok("LG table says so when empty", secretsTable([])[0].includes("no secrets"));
-
-  ok("LG provenance names the env file", provenance({ ...entry }).includes("/work/.env"));
-  ok(
-    "LG provenance does not repeat where it already equals file",
-    // register() always sets where to the file itself for an env secret, so
-    // showing both would spend half the budget saying the same path twice.
-    (provenance({ ...entry }).match(/\/work\/\.env/g) ?? []).length === 1,
-  );
-  ok(
-    "LG provenance falls back to where when there is no file",
-    provenance(seen).includes(seen.where),
-  );
-  ok(
-    "LG provenance is bounded even for a long rule name",
-    provenance({ ...entry, rule: "X".repeat(80), file: undefined, key: undefined }).length <= 29,
-  );
-
-  const now = Date.now();
-  ok("LG age counts seconds", age(now - 5_000, now) === "5s");
-  ok("LG age counts minutes", age(now - 5 * 60_000, now) === "5m");
-  ok("LG age counts hours", age(now - 5 * 3_600_000, now) === "5h");
-  ok("LG age counts days", age(now - 5 * 86_400_000, now) === "5d");
-  ok("LG age never goes negative", age(now + 10_000, now) === "0s");
-
-  ok("LG table row shows the age", secretsTable(v.ledger(), Date.now())[1]!.includes("ago)"));
-}
 
 // The seven verified review findings, each locked to the behaviour that failed.
 {
@@ -955,9 +623,396 @@ console.log(`rules: ${RULES.length}\n`);
   hit("CR Bearer on the next line", `Authorization:\n  Bearer ${rnd(32)}`);
 }
 
+{
+  // HD a fake keeps the whole fixed head its rule pins (ghp_, not gh), never
+  // a character of the random body. Values are built from parts here.
+  const ALN = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  const rnd = (n: number, abc = ALN) =>
+    Array.from({ length: n }, () => abc[Math.floor(Math.random() * abc.length)]).join("");
+  const common = (a: string, b: string) => {
+    let n = 0;
+    while (n < a.length && a[n] === b[n]) n++;
+    return n;
+  };
+  const kept = (label: string, real: string, head: string) => {
+    const fake = new Vault().maskOf(real);
+    ok(
+      `HD ${label} fake keeps ${head.length} head chars, differs, same length`,
+      fake.startsWith(head) && fake !== real && fake.length === real.length,
+    );
+  };
+  for (const l of "pousr") kept(`GitHub gh${l}_`, "gh" + l + "_" + rnd(36), "gh" + l + "_");
+  for (const p of ["AKIA", "A3T", "AGPA", "AIDA", "AROA", "AIPA", "ANPA", "ANVA", "ASIA", "ABIA", "ACCA"])
+    kept(`AWS ${p}`, p + rnd(16, "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"), p);
+  for (const k of ["sk", "rk"])
+    for (const m of ["live", "test"]) kept(`Stripe ${k}_${m}_`, `${k}_${m}_` + rnd(24), `${k}_${m}_`);
+  for (const t of "bp") kept(`Slack xox${t}-`, `xox${t}-` + rnd(24, "0123456789abcdef"), `xox${t}-`);
+  kept("JWT ey", "eyJ" + rnd(20) + "." + rnd(30) + "." + rnd(20), "ey");
+  kept("Anthropic sk-ant-", "sk-ant-api03-" + rnd(80), "sk-ant-");
+  const { literalPrefixLen } = await import(`${R}/detect/index.ts`);
+  ok("HD ghp_ head is exactly 4", literalPrefixLen("ghp_" + rnd(36)) === 4);
+  ok("HD sk_live_ head is exactly 8", literalPrefixLen("sk_live_" + rnd(24)) === 8);
+  ok("HD a lone [MN] class is not a head", literalPrefixLen("M" + rnd(30)) === 0);
+  let worst = 0;
+  for (let i = 0; i < 50; i++) {
+    const real = "ghp_" + rnd(36);
+    worst = Math.max(worst, common(real, new Vault().maskOf(real)));
+  }
+  ok(`HD no body leak: 50 fakes share at most 7 leading chars with the real value (worst ${worst})`, worst >= 4 && worst <= 7);
+
+  const { patternFixtures } = await import("./pattern-fixtures");
+  for (const c of patternFixtures()) {
+    const fake = new Vault().maskOf(c.value);
+    const n = literalPrefixLen(c.value);
+    ok(
+      `HD fixture ${c.name} keeps its ${n}-char head`,
+      n >= (c.prefix?.length ?? 0) && fake.startsWith(c.value.slice(0, n)) && fake !== c.value && fake.length === c.value.length,
+    );
+  }
+}
+
+{
+  // PEM markers stay verbatim and only the key material changes, in a file and in a JSON string.
+  const lines = Array.from({ length: 6 }, () => "MIIE" + Math.random().toString(36).slice(2).repeat(8).slice(0, 60));
+  const pem = "-----BEGIN RSA PRIVATE KEY-----\n" + lines.join("\n") + "\n-----END RSA PRIVATE KEY-----";
+  const v = new Vault();
+  const out = v.mask("before\n" + pem + "\nafter");
+  ok(
+    "PM marker lines kept, body changed",
+    out.includes("-----BEGIN RSA PRIVATE KEY-----\n") &&
+      out.includes("\n-----END RSA PRIVATE KEY-----") &&
+      lines.every((l) => !out.includes(l)),
+  );
+  ok("PM round trip", v.unmask(out) === "before\n" + pem + "\nafter");
+
+  const json = JSON.stringify({ type: "service_account", private_key: pem + "\n", client_email: "svc@example.org" });
+  const v2 = new Vault();
+  const masked = v2.mask(json);
+  let parsed: any = null;
+  try {
+    parsed = JSON.parse(masked);
+  } catch {}
+  ok("PM masked service-account JSON still parses", parsed !== null && parsed.client_email === "svc@example.org");
+  ok(
+    "PM JSON key keeps markers, changes body",
+    parsed !== null &&
+      parsed.private_key.startsWith("-----BEGIN RSA PRIVATE KEY-----\n") &&
+      parsed.private_key.endsWith("\n-----END RSA PRIVATE KEY-----\n") &&
+      parsed.private_key !== pem + "\n",
+  );
+  ok("PM JSON round trip restores the original bytes", v2.unmask(masked) === json);
+  ok("PM garble copies \\n \\r \\t whole", garble("1\\n2\\r3\\t4".repeat(5), 0).replace(/\d/g, "0") === "0\\n0\\r0\\t0".repeat(5));
+}
+
+{
+  // HX a hex secret gets a hex fake; position classes stay as they were.
+  const hex = (n: number, abc: string) => Array.from({ length: n }, () => abc[Math.floor(Math.random() * abc.length)]).join("");
+  const eth = "0x" + hex(64, "0123456789abcdef");
+  ok("HX 0x + 64 hex stays hex", /^0x[0-9a-f]{64}$/.test(garble(eth, 2)));
+  const key40 = hex(40, "0123456789abcdef");
+  const fake40 = garble(key40, 0);
+  ok("HX 40-hex key stays lower hex, digits stay digits", /^[0-9a-f]{40}$/.test(fake40) && [...key40].every((c, i) => /\d/.test(c) === /\d/.test(fake40[i]!)));
+  ok("HX upper-case hex stays A-F", /^[0-9A-F]{40}$/.test(garble(key40.toUpperCase(), 0)));
+  ok("HX a hex UUID body keeps its dashes", /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(garble("a1b2c3d4-e5f6-a7b8-c9d0-e1f2a3b4c5d6", 0)));
+  ok("HX a non-hex letter keeps the full alphabet", /[g-z]/.test(garble("z".repeat(40), 0)));
+  ok("HX mixed-case hex stays hex, case by position", /^(?:[a-f][A-F]){20}$/.test(garble("aB".repeat(20), 0)));
+  ok("HX a marker inside another secret is not kept", !garble("q".repeat(8) + "-----BEGIN ABCDEFGHIJKL-----", 0).includes("ABCDEFGHIJKL"));
+}
+
+{
+  // SQ a short literal prefix must not start in the middle of a base64 run (a PNG or JPEG body).
+  const ALN = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  const rnd = (n: number) => Array.from({ length: n }, () => ALN[Math.floor(Math.random() * ALN.length)]).join("");
+  for (const [name, value] of [
+    ["Square", "EAAA" + rnd(30)],
+    ["AWS", "AKIA" + "ABCDEFGHIJKLMNOP"],
+    ["Google API", "AIza" + rnd(35)],
+    ["Alibaba", "LTAI" + rnd(20)],
+    ["Bedrock", "ABSK" + rnd(110)],
+    ["Artifactory", "AKCp" + rnd(69)],
+  ] as const) {
+    keep(`${name} inside a base64 run`, "iVBORw0KGgo" + value);
+    hit(`${name} after a space`, "token " + value);
+    hit(`${name} directly after a slash`, "/" + value);
+    hit(`${name} directly after a plus`, "+" + value);
+  }
+}
+
 // Expanded vendor rules share fixtures with the live runner.
+{
+  // CTX the rules that read a secret-named field, flag, header or URL parameter,
+  // and the vendor formats added beside them. Every value is generated here.
+  let seed = 41;
+  const ALNUM = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  const rnd = (n: number, abc = ALNUM) =>
+    Array.from({ length: n }, () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0), abc[seed % abc.length])).join("");
+  const secret = (n = 24) => rnd(n - 3) + "aZ9";
+  const word = "PASS" + "WORD";
+  const hex = (n: number) => rnd(n, "0123456789abcdef");
+  const finds = (t: string) => scan(t).map((f: any) => f.value);
+  const found = (label: string, text: (v: string) => string, n = 24) => {
+    const v = secret(n);
+    ok("CTX " + label, finds(text(v)).includes(v));
+  };
+  const kept = (label: string, text: string) => ok("CTX keeps " + label, scan(text).length === 0);
+  const D = "$" + "{";
+
+  found("JSON password", (v) => '{"password": "' + v + '"}');
+  found("escaped JSON password", (v) => '{\\"password\\": \\"' + v + '\\"}');
+  found("JSON env-style name", (v) => '{"STRIPE_API_KEY": "' + v + '"}');
+  found("dict apiKey", (v) => "{'apiKey': '" + v + "'}");
+  found("code client_secret", (v) => 'client_secret = "' + v + '"');
+  found("Go Password :=", (v) => 'Password := "' + v + '"');
+  found("TOML access_key", (v) => 'access_key = "' + v + '"');
+  found("YAML api_key", (v) => "api_key: " + v);
+  found("YAML secret", (v) => "secret: " + v);
+  found("YAML token with a dotted prefix", (v) => "db.token: " + v);
+  found("JSON apiKey hex", (v) => '{"apiKey":"' + v + '"}', 32);
+  found("PG password name", (v) => "PG" + word + "=" + v);
+  found("MYSQL_PWD", (v) => "MYSQL_PWD=" + v);
+  found("REDIS password", (v) => "REDIS_" + word + "=" + v);
+  found("bare password name", (v) => word + "=" + v);
+  found("x-api-key header", (v) => "x-api-key: " + v);
+  found("api-key header", (v) => "api-key: " + v);
+  found("X-Auth-Token header", (v) => "X-Auth-Token: " + v);
+  found("quoted x-api-key", (v) => '"x-api-key": "' + v + '"');
+  found("--token", (v) => "cli --token " + v);
+  found("--password=", (v) => "cli --password=" + v);
+  found("--api-key", (v) => "cli --api-key " + v);
+  found("--secret", (v) => "cli --secret " + v);
+  found("--client-secret=", (v) => "cli --client-secret=" + v);
+  found("curl -u password", (v) => "curl -u admin:" + v + " https://x.test");
+  found("curl --user password", (v) => "curl --user admin:" + v + " https://x.test");
+  ok("CTX curl -u masks the password and not the user", (() => {
+    const v = secret(14);
+    const f = finds("curl -u svc_admin:" + v + " https://x.test");
+    return f.length === 1 && f[0] === v;
+  })());
+  found("SAS sig", (v) => "https://x.test/f?sv=2024&sig=" + v + "&se=2030", 43);
+  found("S3 X-Amz-Signature", (v) => "https://x.test/f?X-Amz-Signature=" + v, 64);
+  found("GCS X-Goog-Signature", (v) => "https://x.test/f?X-Goog-Signature=" + v, 40);
+  ok("CTX bcrypt password_hash", (() => {
+    const h = "$2b$12$" + rnd(53, "./" + ALNUM);
+    return finds('password_hash: "' + h + '"').includes(h);
+  })());
+  ok("CTX a quoted field is claimed by the field rule", scan('{"password": "' + secret() + '"}')[0]?.rule === "Secret Field");
+
+  kept("a type annotation", "password: string");
+  kept("a type name", "token: Token");
+  kept("a getter call", "secret = getSecret()");
+  kept("an input call", "password = input()");
+  kept("an env lookup", "apiKey: process.env.SERVICE_KEY");
+  kept("a validation rule", '"password": "required|min:8"');
+  kept("max_tokens", "max_tokens: 4096");
+  kept("total_tokens", "total_tokens: 1234567890");
+  kept("input_tokens", "input_tokens: 12345678");
+  kept("token_count", "token_count: 123456789");
+  kept("a tokenizer name", 'tokenizer: "bert-base-uncased"');
+  kept("secret_name", 'secret_name: "my-db-credentials"');
+  kept("secretRef", 'secretRef: "' + secret(16) + '"');
+  kept("secretKeyRef", "secretKeyRef: {name: db}");
+  kept("keyboard", 'keyboard: "layout-us-intl-2"');
+  kept("monkey", 'monkey: "business-banana-1"');
+  kept("passwordless", 'passwordless: "' + secret(16) + '"');
+  kept("tokenize", 'tokenize: "' + secret(16) + '"');
+  kept("a variable reference", "password: " + D + "DB_PASSWORD}");
+  kept("a CI template slot", "password: " + D + "{ secrets.DB_PASSWORD }}");
+  kept("an angle placeholder", "password: <your-password>");
+  kept("a Jinja slot", 'password: "{{ vault_db_pw }}"');
+  kept("null", "password: null");
+  kept("REDACTED", 'password: "REDACTED"');
+  kept("changeme", 'password: "changeme"');
+  kept("asterisks", 'password: "************"');
+  kept("a truncated key", 'api_key: "sk-ant-abcd..."');
+  kept("a slug", 'password: "hello-world-app"');
+  kept("a camelCase name", 'secret: "myApplicationSecretName"');
+  kept("a CSRF token", "csrf-token: " + secret());
+  kept("a public token", 'public_token = "' + secret() + '"');
+  kept("a next_page_token", 'next_page_token: "' + secret() + '"');
+  kept("a pageToken", 'pageToken: "' + secret() + '"');
+  kept("a path", "password: /etc/app/secrets/db_password");
+  kept("a URL", "token: https://example.com/oauth/token");
+  kept("a date", "token: 2024-10-01");
+  kept("a repeated filler", 'password: "' + "7".repeat(14) + 'k"');
+  kept("an object access", "secret: this.config.secretKey");
+  kept("a property chain", "token: data?.items.apiKey");
+  kept("a publishable key", 'api_key: "pk_live_' + rnd(24) + '"');
+  kept("--password-stdin", "docker login --password-stdin");
+  kept("--token-file", "cli --token-file ./token.txt");
+  kept("curl -u placeholder", "curl -u <user:password> https://x.test");
+  kept("curl -u variable", "curl -u admin:$ADMIN_PASS https://x.test");
+  kept("a password_hash that is not a hash", 'password_hash: "bcrypt"');
+  kept("a signature word", "https://x.test/?signature=ordinary-text");
+
+  // One denial per shape, so a deny line cannot go dead unnoticed.
+  const shapes: [string, string, boolean?][] = [
+    ["Code lookup", "process.env.SERVICE_KEY"],
+    ["Call expression", "getSecret()"],
+    ["Template expression", D + "{ secrets.KEY }}", true],
+    ["Filler", "7".repeat(12) + "k"],
+    ["Command substitution", "\x60cat key\x60", true],
+    ["HTML-escaped bracket", "&lt;YOURKEY&gt;"],
+    ["ARN", "arn:aws:iam::aws:policy/Name"],
+    ["Public key prefix", "pk_test_" + rnd(20)],
+    ["Masked or truncated", "sk-ant-abcd..."],
+    ["Plain keyword", "undefined"],
+    ["Validation rule", "required|min:8"],
+    ["Words joined", "primary-secret-name"],
+    ["Relative path", "cms/sites/passwords#edit"],
+    ["Versioned name", "jjwt-jackson-0.11.2"],
+    ["Dotted accessor", "this.config.secret_key2"],
+    ["Dotted words", "data?.items.apiKey"],
+    ["Hyphenated name", "pg-main-replica-02"],
+    ["Low variety", "abcabcabcabc9"],
+    ["Glued assignment", "abcdef=ghijklmnop"],
+    ["PEM marker", "-----BEGIN"],
+    ["Environment variable name", "GITHUB_TOKEN2"],
+  ];
+  for (const [name, sample, everywhere] of shapes) {
+    ok("CTX deny " + name, denialOf(sample, "Secret Field")?.name === name);
+    ok("CTX deny " + name + (everywhere ? " applies to every rule" : " is for field rules only"), (denialOf(sample, "Environment Variable Secret")?.name === name) === !!everywhere);
+  }
+
+  // The env rule keeps every name it had and gains the glued ones.
+  for (const name of ["PG" + word, "MYSQL_PWD", "REDIS_" + word, "DB_" + word, "DB-" + word, "MY_API_KEY", "SERVICE_TOKEN"]) {
+    const v = secret(16);
+    ok("CTX env rule " + name.replace(word, "<W>"), finds(name + "=" + v).includes(v));
+    ok("CTX .env parser accepts " + name.replace(word, "<W>"), looksLikeSecret(name));
+  }
+
+  // Vendor formats: the rule that claims each value, and nothing near it.
+  const ruleOf = (v: string) => scan("see " + v + " now").map((f: any) => f.rule + ":" + f.value.length);
+  const claim = (label: string, v: string, name: string) => ok("CTX " + label + " is " + name, ruleOf(v).join() === name + ":" + v.length);
+  claim("sk-ant-api03", "sk-ant-api03-" + rnd(80), "Anthropic API Key");
+  claim("sk-ant-admin01", "sk-ant-admin01-" + rnd(80), "Anthropic API Key");
+  claim("sk-ant other type", "sk-ant-zzy77-" + rnd(60), "Anthropic API Key");
+  claim("sk-proj", "sk-proj-" + rnd(60), "OpenAI API Key");
+  claim("sk-or-v1", "sk-or-v1-" + hex(64), "OpenRouter API Key");
+  claim("sk-svcacct", "sk-svcacct-" + rnd(40), "OpenAI Service Key");
+  claim("sk-admin", "sk-admin-" + rnd(40), "OpenAI Admin Key");
+  claim("sk-lf", "sk-lf-" + hex(8) + "-" + hex(4) + "-" + hex(4) + "-" + hex(4) + "-" + hex(12), "Langfuse Secret Key");
+  claim("sk- 48", "sk-" + rnd(48), "OpenAI API Key (legacy, 48)");
+  claim("sk- 32 hex", "sk-" + hex(32), "DeepSeek API Key");
+  claim("AVNS_", "AVNS_" + rnd(19, ALNUM + "_-"), "Aiven Service Password");
+  claim("Resend", "re_" + rnd(8) + "_" + rnd(24), "Resend API Key");
+  claim("skp_ 32", "skp_" + rnd(32), "FC API Key");
+  claim("skp_sb_", "skp_sb_" + rnd(43, ALNUM + "_-"), "FC API Key");
+  claim("hvs. with _ and -", "hvs." + rnd(60) + "_" + rnd(10) + "-" + rnd(20), "HashiCorp Vault Token");
+  claim("hvs. alphanumeric", "hvs." + rnd(24), "HashiCorp Vault Token");
+  claim("Composio", "ak_" + rnd(19) + "7", "Composio API Key");
+  claim("absec_", "absec_" + rnd(32), "absec_ App Secret");
+  claim("sba_", "sba_" + hex(40), "sba_ Token");
+  const tg = String(1e8 + (seed % 9e8)) + ":" + rnd(35, ALNUM + "_-");
+  claim("Telegram", tg, "Telegram Bot Token");
+  for (const c of ["7", "Q", "_", "-"]) {
+    const v = "123456789:" + "a".repeat(34) + c;
+    ok("CTX Telegram body with a lone " + c + " is masked", finds("bot " + v).includes(v));
+  }
+  ok("CTX Telegram inside a sentence", finds("send it to bot " + tg + " today, then").includes(tg));
+  ok("CTX Telegram in an API URL", finds("https://api.telegram.org/bot" + tg + "/getMe").includes(tg));
+  ok("CTX Telegram has no gate and still runs", literalPrefix(RULES.find((r: any) => r.name === "Telegram Bot Token").re.source) === "");
+  for (const [label, v] of [
+    ["break_", "break_" + rnd(20)],
+    ["task_", "task_" + rnd(20)],
+    ["a hyphen before ak_", "my-ak_" + rnd(20)],
+    ["a letter before ak_", "x" + "ak_" + rnd(19) + "7"],
+    ["a snake_case ak_", "ak_some_snake_case_name"],
+    ["an ak_ one character long", "ak_" + rnd(19) + "7" + "z"],
+    ["a short AVNS_", "AVNS_" + rnd(18)],
+    ["a glued AVNS_", "x" + "AVNS_" + rnd(19)],
+    ["a 31-hex sk-", "sk-" + hex(31)],
+    ["a 33-hex sk-", "sk-" + hex(33)],
+    ["a glued task-hex", "task-" + hex(32)],
+    ["a 7-digit Telegram", "1234567:" + rnd(35)],
+    ["an 11-digit Telegram", "12345678901:" + rnd(35)],
+    ["a short Telegram tail", "123456789:" + rnd(34)],
+    ["a lower-case-only Telegram body", "123456789:" + rnd(35, "abcdefghijklmnopqrstuvwxyz")],
+  ] as [string, string][]) kept(label, v);
+
+  // The fixed head is what a fake keeps.
+  const heads: [string, string][] = [
+    ["Anthropic API Key", "sk-ant-admin01-"],
+    ["JWT Token", "eyJ"],
+    ["Composio API Key", "ak_"],
+    ["Telegram Bot Token", ""],
+  ];
+  for (const [name, head] of heads) {
+    const r = RULES.find((x: any) => x.name === name);
+    ok("CTX fixed head of " + name, fixedHead(r.re.source) === head);
+  }
+  for (const [label, v, keep] of [
+    ["sk-ant-api03-", "sk-ant-api03-" + rnd(80), "sk-ant-api03-"],
+    ["sk-ant-admin01-", "sk-ant-admin01-" + rnd(80), "sk-ant-admin01-"],
+    ["sk-ant-oat01-", "sk-ant-oat01-" + rnd(80), "sk-ant-oat01-"],
+    ["an unknown sk-ant type", "sk-ant-zzy77-" + rnd(60), "sk-ant-"],
+    ["eyJ", "eyJ" + rnd(20) + ".eyJ" + rnd(30) + "." + rnd(30), "eyJ"],
+  ] as [string, string, string][]) {
+    const vault = new Vault();
+    const fake = vault.maskOf(v);
+    ok("CTX the fake of " + label + " keeps " + keep, fake.startsWith(keep) && fake !== v && fake.length === v.length);
+  }
+  ok("CTX a JWT whose header opens eyA is still masked", (() => {
+    const j = "eyA" + rnd(20) + ".eyJ" + rnd(30) + "." + rnd(30);
+    return finds("auth " + j + " end").includes(j);
+  })());
+  ok("CTX hvs. glued to a letter is still masked", (() => {
+    const h = "hvs." + rnd(30, ALNUM + "_-");
+    return finds("x" + h).includes(h);
+  })());
+  ok("CTX a JWT glued to a letter, digit, _ or - is still masked", (() => {
+    const j = "eyJ" + rnd(20) + ".eyJ" + rnd(30) + "." + rnd(30);
+    return ["x", "7", "_", "-"].every((c) => finds(c + j).includes(j));
+  })());
+  ok("CTX a JWT whose header opens eyA keeps its left edge", scan("x" + "eyA" + rnd(20) + ".eyJ" + rnd(30) + "." + rnd(30)).length === 0);
+  for (const run of ["eyJ", "eyJ=", "ey", "eyJ" + "a".repeat(10) + "."]) {
+    const t1 = performance.now();
+    scan(run.repeat(Math.ceil(2e6 / run.length)));
+    ok("CTX a 2 MB run of " + run + " scans in under 250 ms", performance.now() - t1 < 250);
+  }
+
+  // A call-shaped value is refused by the field rules and the URL rule, and nowhere else.
+  const call = "Abc12716()";
+  ok("CTX the env rule masks a call-shaped value", scan("DB_" + word + "=" + call)[0]?.rule === "Environment Variable Secret");
+  ok("CTX the env rule masks a call-shaped value after a dash", scan("DB-" + word + "=" + call).length === 1);
+  ok("CTX a call is denied under the URL rule", denialOf("getSecret()", "Credential in URL")?.name === "Call expression");
+  for (const [name, sample] of [["Template expression", D + "{ secrets.KEY }}"], ["Command substitution", "$(pass show x)"]]) {
+    ok("CTX " + name + " is denied under the env rule", denialOf(sample!, "Environment Variable Secret")?.name === name);
+  }
+
+  // A dotted accessor is code under the URL rule, but a dotted token with a digit run is not.
+  ok("CTX a property accessor is denied under the URL rule", denialOf("config.auth.token", "Credential in URL")?.name === "Property accessor");
+  ok("CTX a property accessor is not denied under the env rule", denialOf("config.auth.token", "Environment Variable Secret") === undefined);
+  ok("CTX a dotted value with a digit run is not an accessor", denialOf("abc.def.ghi4567", "Credential in URL") === undefined);
+  kept("a property accessor", "token = config.auth.token");
+  kept("a pg- name ending in a number", "password: pg-main-replica-2");
+
+  // 12 characters or more under a field name; 8 to 11 only when they look generated.
+  const field = (v: string) => scan('{"password": "' + v + '"}').some((f: any) => f.value === v);
+  ok("CTX Secret Field takes a 9-character mixed value", field("Xy7#kq9Lm"));
+  ok("CTX Secret Field takes an 8-character mixed value", field("Xy7#kq9L"));
+  ok("CTX Secret Field takes an 11-character mixed value", field("aB3dE5gH7jK"));
+  for (const [label, v] of [
+    ["a plain word", "Wonderful"],
+    ["a lower-case word and digit", "wonderful1"],
+    ["letters of one case and a digit", "abcdefg12"],
+    ["a snake_case name", "my_user_id"],
+    ["digits only", "12345678"],
+    ["a lower-case hex-like id", "a1b2c3d4"],
+  ] as [string, string][]) ok("CTX Secret Field leaves " + label + " alone", !field(v));
+  ok("CTX Secret Field still takes 12 lower-case letters and a digit", field("abcdefghijk7"));
+
+  // A run like api_key=api_key=… began a JWT attempt at every "ey" inside it.
+  const t0 = performance.now();
+  scan("api_key=".repeat(60000));
+  ok("CTX a 480 KB run of api_key= scans in linear time", performance.now() - t0 < 1500);
+}
+
 const { checkPatterns } = await import("./pattern-check");
+const { checkStore } = await import("./store-check");
+const { checkCore } = await import("./core-check");
 checkPatterns(ok);
+await checkStore(ok);
+await checkCore(ok);
 
 console.log(`\npassed ${pass}, failed ${fail}`);
 if (fail) process.exit(1);

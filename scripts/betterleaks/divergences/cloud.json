@@ -1,0 +1,27 @@
+[
+  {
+    "rule": "artifactory-api-key",
+    "test": "key without host",
+    "reason": "upstream is a composite rule: it fires only when a companion value (the host) sits near the token. osm masks a token with a literal head on its own, because the head is the evidence and a leaked key is worse than a masked one"
+  },
+  {
+    "rule": "artifactory-reference-token",
+    "test": "token without host",
+    "reason": "upstream is a composite rule: it fires only when a companion value (the host) sits near the token. osm masks a token with a literal head on its own, because the head is the evidence and a leaked key is worse than a masked one"
+  },
+  {
+    "rule": "upstash-qstash-signing-key.1",
+    "test": "no provider context",
+    "reason": "upstream wants an Upstash or QStash name near the bare `sig_` value. osm keeps the bare token: `sig_` plus 27 or 28 characters with entropy of 3.5 or more is a signing key in practice, and a leaked signing key is worse than a masked id"
+  },
+  {
+    "rule": "upstash-qstash-token.1",
+    "test": "no provider context",
+    "reason": "the token is base64 of {\"UserID\":\"…, which no other service issues; the literal head is the evidence, so osm masks it without a provider name nearby"
+  },
+  {
+    "rule": "upstash-redis-rest-token.1",
+    "test": "Vector token and URL",
+    "reason": "a Vector REST token after an UPSTASH_ name is a credential too; the Redis rule upstream needs a Redis URL beside the token, osm needs only the Upstash name"
+  }
+]

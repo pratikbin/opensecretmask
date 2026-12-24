@@ -1,0 +1,577 @@
+[
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 1",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 2",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 3",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 4",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 5",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 6",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 7",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 8",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 9",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 10",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 11",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 12",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 13",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 14",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 15",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 16",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 17",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 18",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 19",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 20",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 21",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 22",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 23",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 24",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 25",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 26",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 27",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 28",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 29",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 30",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 31",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 32",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 33",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 34",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 35",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 36",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 37",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 38",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 39",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 40",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 41",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 42",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 43",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 44",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 45",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 46",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 47",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 48",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 49",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 50",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 51",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 52",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 53",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 54",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 55",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 56",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 57",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 58",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 59",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 60",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 61",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 62",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 63",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 64",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 65",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 66",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 67",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 68",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 69",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 70",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 71",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 72",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 73",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 74",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 75",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 76",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 77",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 78",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 79",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 80",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 81",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 82",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 83",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 84",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 85",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 86",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 87",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 88",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 89",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 90",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 91",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 92",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 93",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 94",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 95",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 96",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 97",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 98",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 99",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 100",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 101",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 102",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 103",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 104",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 105",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 106",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 107",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 108",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 109",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 110",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 111",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 112",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 113",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "jwt-base64",
+  "test": "true positive 114",
+  "reason": "upstream expects the 7-12 character header marker its regex captures first, not the token; osm masks the whole base64 JWT"
+ },
+ {
+  "rule": "microsoft-teams-webhook",
+  "test": "true positive 1",
+  "reason": "upstream expects the 5-character inner group `xxxx-` its regex captures first; osm masks the whole webhook URL"
+ }
+]

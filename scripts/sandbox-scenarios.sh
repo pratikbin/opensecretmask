@@ -44,7 +44,7 @@ claude --version
 
 echo
 echo "=== 4. provider ==="
-M="${OSM_MODEL:-anthropic/claude-sonnet-4.5}"
+M="${OSM_MODEL:-anthropic/claude-haiku-4.5}"
 export ANTHROPIC_BASE_URL=https://openrouter.ai/api
 export ANTHROPIC_AUTH_TOKEN="$OPENROUTER_API_KEY"
 export ANTHROPIC_MODEL="$M"

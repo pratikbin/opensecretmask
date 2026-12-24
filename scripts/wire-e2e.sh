@@ -60,7 +60,7 @@ for _ in $(seq 1 50); do
 done
 cat /tmp/recorder.log
 
-M='anthropic/claude-sonnet-4.5'
+M="${OSM_MODEL:-anthropic/claude-haiku-4.5}"
 export ANTHROPIC_BASE_URL="http://127.0.0.1:$WIRE_PORT"
 export ANTHROPIC_AUTH_TOKEN="$OPENROUTER_API_KEY"
 export ANTHROPIC_MODEL="$M"
