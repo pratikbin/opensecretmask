@@ -501,7 +501,7 @@ instead, because the engine rewrites the file.
 ## Build and test
 
 ```sh
-bun run scripts/unit-check.ts                          # 1242 pure-logic checks
+bun run scripts/unit-check.ts                          # 1244 pure-logic checks
 claude plugin test .                                   # 18 hook tests, real engine, no login
 bun run scripts/corpus-check.ts                        # our rules vs upstream fixtures
 bun run scripts/fetch-corpus.ts                        # refresh corpus/, needs network

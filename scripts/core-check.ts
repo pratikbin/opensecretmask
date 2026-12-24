@@ -151,4 +151,9 @@ export async function checkCore(ok: (name: string, condition: boolean) => void) 
   ok("REF a template reference before a literal newline is left alone", scan(ref).length === 0)
   ok("REF a bare value after the reference is still masked", scan(ref + apollo).length === 1)
   ok("REF a real value after the reference is still masked", scan(ref + "API_TOKEN=" + apollo).some((f: any) => f.value.startsWith(apollo)))
+
+  // END punctuation after a key ends it; a list of allowed followers missed the rest.
+  for (const [name, key] of [["Figma Personal Access Token", "figd_" + apollo + apollo.slice(0, 18)], ["Wakatime Prefixed API Key", "waka_" + (apollo + apollo).toLowerCase()]] as const) {
+    ok(`END ${name} before punctuation`, [",", ".", "]", "}", "<", ":", " "].every((e) => scan(key + e + " x").some((f: any) => f.value === key)))
+  }
 }

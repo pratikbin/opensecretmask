@@ -57,6 +57,7 @@ export type NormalizeOpts = {
 }
 
 const CANON_TERMINATOR = printAlts(parseGo(`(?:${SECRET_TERMINATOR})`), false)
+const NESTED_TERMINATOR = String.raw`(?=(?i:\\?['"\x60]|[\s;)]|\\[nr]|$))`
 const raw = (s: string): Node => ({ t: 'raw', s, f: { i: false, m: false, s: false } })
 
 /** Whether a body accepts `+` or `/`: a base64-style body, whose end must not fall before `/`, `+` or `=`. */
@@ -213,7 +214,9 @@ export function normalize(go: string, opts: NormalizeOpts = {}): Normalized {
   if (opts.pinHead) pin(top ?? alts[0]!, opts.pinHead)
 
   const all = alts.length === 1 ? alts[0]! : []
-  const source = printAlts(alts, false)
+  // A mid-pattern `(?i)` nests the terminator in its group, out of reach of the
+  // edge handling above: left as a list, it misses a key before a comma or a dot.
+  const source = printAlts(alts, false).replace(NESTED_TERMINATOR, () => (base64Like(alts) ? String.raw`(?![\w+/=-])` : String.raw`(?![\w-])`))
   new RegExp(source, 'g')
 
   const sequence = all.filter((n) => !isZeroWidth(n))
