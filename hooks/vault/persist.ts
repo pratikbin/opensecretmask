@@ -66,8 +66,9 @@ export type Snapshot = {
  * `$` only inside one file, so an adapter living here would fail validation.
  */
 export type PersistPort = {
-  get: (key: string) => Promise<unknown>
-  set: (key: string, value: unknown) => Promise<void>
+  get: (key: string) => Promise<{ value: unknown; version: number }>
+  /** Writes only while the key stands at `ifVersion`; false when another session wrote first. */
+  set: (key: string, value: unknown, ifVersion: number) => Promise<boolean>
   readFile: (path: string) => Promise<string>
 }
 
@@ -130,7 +131,7 @@ export async function load(
 ): Promise<Resolved[]> {
   let raw: unknown
   try {
-    raw = await port.get(STORE_KEY)
+    raw = (await port.get(STORE_KEY)).value
   } catch {
     return []
   }
@@ -187,6 +188,9 @@ export async function load(
  * back to overwriting: a transient read failure must not be read as "nothing
  * was ever on disk", which would silently drop every entry a concurrent
  * session has written. The next tool call retries.
+ *
+ * The write is a compare-and-set on the version just read, so a save or a purge
+ * that lands in between beats this one instead of being overwritten by it.
  */
 export async function save(
   port: PersistPort,
@@ -195,7 +199,11 @@ export async function save(
   now: number = Date.now(),
 ): Promise<boolean> {
   try {
-    const raw = (await port.get(STORE_KEY)) as Partial<Snapshot> | undefined
+    const read = await port.get(STORE_KEY)
+    // An engine before 2.1.333 has no versioned read and answers the bare snapshot.
+    // Reading that as "empty" would overwrite the store.
+    if (read && 'entries' in read) return false
+    const raw = read.value as Partial<Snapshot> | undefined
     const onDisk =
       raw?.version === 1 && Array.isArray(raw.entries) ? raw.entries.filter(isEntry) : []
     // Retention is a property of the durable state, not of one read. Pruning
@@ -212,7 +220,8 @@ export async function save(
       merged.set(key, e)
     }
 
-    await port.set(STORE_KEY, { version: 1, entries: [...merged.values()] } satisfies Snapshot)
+    const snapshot: Snapshot = { version: 1, entries: [...merged.values()] }
+    if (!(await port.set(STORE_KEY, snapshot, read.version))) return false
     known = new Set(merged.keys())
     return true
   } catch {

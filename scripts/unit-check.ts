@@ -366,9 +366,10 @@ console.log(`rules: ${RULES.length}\n`);
   const old = { kind: "literal", fake: "f", secret: "S".repeat(20), at: 0 };
   let disk: any = { version: 1, entries: [old] };
   const port = {
-    get: async () => disk,
+    get: async () => ({ value: disk, version: 1 }),
     set: async (_k: string, v: any) => {
       disk = v;
+      return true;
     },
     readFile: async () => "",
   };
@@ -383,7 +384,7 @@ console.log(`rules: ${RULES.length}\n`);
 
   // FX a failed write must report it, so the caller does not mark it saved.
   const dead = {
-    get: async () => ({ version: 1, entries: [] }),
+    get: async () => ({ value: { version: 1, entries: [] }, version: 1 }),
     set: async () => {
       throw new Error("full");
     },

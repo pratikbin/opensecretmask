@@ -90,8 +90,8 @@ async function loadEnvSecrets(
 /** Built here, not imported: the hook validator follows `$` only within a file. */
 function portOf($: EngineInterface): PersistPort {
   return {
-    get: (key) => $.store.get(key),
-    set: (key, value) => $.store.set(key, value),
+    get: (key) => $.store.get(key, { isVersioned: true }),
+    set: async (key, value, ifVersion) => (await $.store.set(key, value, { ifVersion })).isSet,
     readFile: (path) => $.fs.read(path),
   }
 }

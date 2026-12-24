@@ -54,7 +54,7 @@ anyway. This is the whole point of the project.
 
 ## Install
 
-Needs Claude Code **2.1.287+**, where mods are on by default.
+Needs Claude Code **2.1.333+**, where mods are on by default and the store has compare-and-set.
 
 ```sh
 claude plugin marketplace add pratikbin/opensecretmask
@@ -534,7 +534,7 @@ invisible leak.
 No Claude Code install needed:
 
 ```sh
-bun run scripts/unit-check.ts    # 1244 checks on the pure logic
+bun run scripts/unit-check.ts    # 1248 checks on the pure logic
 bun run scripts/corpus-check.ts  # our rules vs gitleaks, Nosey Parker, secretlint, betterleaks fixtures
 bun run scripts/betterleaks/check.ts  # each ported rule vs its upstream tests
 npx --yes --package typescript@7 tsc -p tsconfig.json

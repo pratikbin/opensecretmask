@@ -1,6 +1,6 @@
 {
   "name": "osm",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Replaces a secret with a format-preserving fake before the model reads it, and restores the real credential on the way into a tool call. The map lives in memory; turn persist on to carry it across a resume or a reload.",
   "author": {
     "name": "pratikbin"

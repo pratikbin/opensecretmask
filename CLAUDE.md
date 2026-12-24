@@ -79,7 +79,7 @@ new version, then copy `.claude-plugin/types/<name>/index.d.ts` over
 `types/<name>.d.ts` for `claude-code`, `claude-code-tools` and
 `claude-code-mcp`. Not `claude -p`: since 2.1.295 the engine writes no type
 files in `-p` or SDK sessions, so a headless load leaves the old ones in place
-and looks like nothing changed. Last refreshed from 2.1.296.
+and looks like nothing changed. Last refreshed from 2.1.358.
 
 Mods are on by default since 2.1.287; `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS` is
 no longer needed. To run Claude Code with osm OFF (an e2e control), use
@@ -379,10 +379,9 @@ new to both the disk and to what this session itself last knew (`known` in
 `persist.ts`, seeded by `load()`). An identity in `known` but missing from a
 fresh read is a purge to respect, not damage to repair. A read that fails
 skips the whole save rather than being read as "disk was empty" — that would
-silently erase whatever a concurrent session had written. This does not make
-concurrent purges safe in general, only routine growth: a purge run at the
-same moment as another session's save is still a race, same as editing any
-shared file.
+silently erase whatever a concurrent session had written. The write is a compare-and-set
+(`ifVersion`, engine 2.1.333+), so a purge that lands between the read and the
+write beats the save, which retries on the next tool call.
 
 **The log channel wraps, so a column table is not a table.** `$.ui.log` draws
 one line that the terminal folds at its own width, and a ledger row holds a PEM
@@ -501,7 +500,7 @@ instead, because the engine rewrites the file.
 ## Build and test
 
 ```sh
-bun run scripts/unit-check.ts                          # 1244 pure-logic checks
+bun run scripts/unit-check.ts                          # 1248 pure-logic checks
 claude plugin test .                                   # 18 hook tests, real engine, no login
 bun run scripts/corpus-check.ts                        # our rules vs upstream fixtures
 bun run scripts/fetch-corpus.ts                        # refresh corpus/, needs network

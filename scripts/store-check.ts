@@ -10,10 +10,14 @@ const snap = (entries: unknown[]) => ({ version: 1, entries });
 /** An in-memory store port; `peek` reads what was last saved. */
 function memPort(initial: unknown, readFile: (path: string) => Promise<string> = async () => "") {
   let stored = initial;
+  let version = 1;
   return {
-    get: async () => stored,
-    set: async (_k: string, v: unknown) => {
+    get: async () => ({ value: stored, version }),
+    set: async (_k: string, v: unknown, ifVersion?: number) => {
+      if (ifVersion !== undefined && ifVersion !== version) return false;
       stored = v;
+      version++;
+      return true;
     },
     readFile,
     peek: () => stored as { entries: any[] } | undefined,
@@ -145,6 +149,34 @@ export async function checkStore(ok: (name: string, condition: boolean) => void)
       );
     }
 
+    {
+      // Another session purges the store between this save's read and its write.
+      const theirs = literal("race-" + "a1".repeat(12), "race-fake-" + "b2".repeat(10));
+      const mem = memPort(snap([theirs]));
+      let raced = false;
+      const port = {
+        ...mem,
+        get: async () => {
+          const read = await mem.get();
+          if (!raced) await mem.set("", snap([]));
+          raced = true;
+          return read;
+        },
+      };
+      resetKnownStore();
+      ok("RC a save beaten to the store reports it", (await save(port, [], 120)) === false);
+      ok("RC a purge between read and write is not undone", mem.peek()!.entries.length === 0);
+      ok("RC the next save lands", (await save(port, [], 120)) === true);
+    }
+
+    {
+      // An engine before 2.1.333 ignores the versioned read and answers the bare snapshot.
+      const mem = memPort(snap([literal("old-" + "c3".repeat(12), "old-fake-" + "d4".repeat(10))]));
+      const port = { ...mem, get: async () => mem.peek() as any };
+      resetKnownStore();
+      ok("RC an unversioned engine leaves the store alone", !(await save(port, [], 120)) && mem.peek()!.entries.length === 1);
+    }
+
     resetKnownStore();
   }
 
@@ -159,7 +191,7 @@ export async function checkStore(ok: (name: string, condition: boolean) => void)
         if (text === undefined) throw new Error("ENOENT");
         return text;
       }),
-      set: async () => undefined,
+      set: async () => true,
     });
     const envEntry = {
       kind: "env",
