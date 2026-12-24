@@ -1,7 +1,7 @@
 # osm — project notes
 
-A Claude Code plugin that swaps secrets for format-preserving fakes before the
-model reads them, and restores the real value on the way into a tool call.
+Claude Code and Pi adapters that swap secrets for format-preserving fakes before
+the model reads them, and restore real values at external tool boundaries.
 
 This repo held a Go CA-MITM proxy before commit `e2c2b38`. That code is gone;
 `git log` has it.
@@ -38,7 +38,8 @@ Everything else in this codebase is negotiable. That is not.
 | `hooks/detect/prefix.ts` | Literal-prefix extraction |
 | `hooks/detect/entropy.ts` | Shannon layer |
 | `hooks/detect/suppress.ts` | Entropy scoring; capture-group shapes live in `rules/deny.ts` |
-| `hooks/detect/rules/*.ts` | 182 patterns in six groups |
+| `hooks/detect/span.ts` | How far one match reaches, so a keyword rule scans only slices |
+| `hooks/detect/rules/*.ts` | 498 patterns: seven group files, then `genericRules` (in `builtin.ts`), which go last |
 | `PATTERNS.md` | Format evidence, scanner research, corpus differences and Haiku live-test steps |
 | `hooks/policy/boundary.ts` | `outbound`/`inbound`, where `ref` is stripped |
 | `hooks/policy/model-facing.ts` | Arguments that must keep their fakes |
@@ -48,14 +49,24 @@ Everything else in this codebase is negotiable. That is not.
 | `hooks/detect/rules/deny.ts` | What a capture-group rule must refuse |
 | `corpus/corpus.json` | Upstream fixtures. Generated; see `THIRD-PARTY.md` |
 | `corpus/baseline.json` | What we catch and where we knowingly differ |
+| `corpus/betterleaks.json` | Pinned betterleaks catalog. Generated |
+| `scripts/betterleaks/` | Classification, Go→JS translator, per-rule oracle, ReDoS gates, negatives, divergences. Its README says how to port a rule. Upstream's live key validation is left out on purpose: it sends keys to vendors |
+| `scripts/core-check.ts` | Keyword, entropy, fixed-head and fake-fit checks, run by `unit-check.ts` |
 | `CONTRIBUTING.md` | How to add a rule. Update its counts when `RULES` grows |
+| `pi/index.ts` | Pi 1.3.0+ adapter, native summarizer integration, and UI ledger |
+| `pi/tests/pi.check.ts` | Real Pi CLI/RPC + local HTTP wire tests, run with Bun |
+| `package.json` | Pi package entry point and pinned development/test dependency |
 
 Adding a rule source is one file in `rules/` plus one line in `rules/index.ts`.
 No registry, no init-time side effects. Excluding a shape is one line in
-`rules/deny.ts`, which is the same directory on purpose: 172 rules match a
-whole value and need no exclusions, but nine match a context and take
-whatever follows, and what that wildcard must refuse is a property of the
-rules, not a heuristic hidden elsewhere.
+`rules/deny.ts`, which is the same directory on purpose: 302 rules match a
+whole value and need no exclusions, 196 match a context, and 11 of those have a
+wildcard capture that takes whatever follows. What that wildcard must refuse is
+a property of the rules, not a heuristic hidden elsewhere. Four rules (`Secret Field`,
+`Secret Flag`, `Basic Auth Flag`, `URL Signature`) read any value after any
+secret-looking name, so they get extra denials marked `field(...)`. Those lines
+would refuse real values from the older rules (`Words joined` and `Filler` did,
+in the corpus), so they stay off for them.
 
 `types/claude-code*.d.ts` are the engine's own declaration files, vendored so CI
 typechecks without a Claude Code install. Not our code. `.gitattributes` marks
@@ -76,7 +87,100 @@ no longer needed. To run Claude Code with osm OFF (an e2e control), use
 the plugin through `--settings`. Setting the old flag to `0` is not a
 verified off switch.
 
-## Engine facts that shape the code
+## Pi adapter
+
+`pi/index.ts` imports the engine-independent detector, env parser, and vault.
+Do not import Claude's `events/` or `policy/boundary.ts` into it. Pi uses
+`tool_call` input mutation and `tool_result` replacement; mask `content`,
+`details`, and `structuredContent`, not just visible text. Structured content
+is execution-only: test it through a nested tool consumer, not `getMessages()`.
+
+Use `context_with_system`, not `context`, to mask instructions. Plain `context`
+excludes system messages and Pi restores its own prompt/tool state afterward.
+`before_provider_request` covers subsequent forced-prompt/provider conversion.
+Neither hook is a universal interceptor for other extensions' direct model calls.
+Native compaction and branch summarization bypass the ordinary agent hooks;
+reuse `compact` / `generateBranchSummary` with a best-effort masked `streamFn`.
+If our summary handler fails, return nothing so Pi uses its default path.
+
+Only built-in external tool names restore by default. Unknown tools keep fakes;
+`--osm-restore-tools` is an explicit opt-in for trusted external custom/MCP tools.
+Never opt a model-facing tool in. Codemode scripts keep fakes, while nested
+`ctx.executeTool` calls restore at their own boundaries. Child sessions need
+separate integration; the parent's vault is not automatically available there.
+
+There is no Pi persistence. Reload/resume/fork leave old fakes stale; no mapping
+is guessed and no secret is placed in `appendEntry`. Raw prompts and execution
+metadata can still be stored by Pi itself.
+
+**Pi must never block the user's workflow because masking failed.** The user
+explicitly prioritizes usability over masking completeness. Pass original data
+through on exceptions; do not replace prompts with notices, send empty payloads,
+block tools, or cancel summaries. Restoration failures leave original arguments
+alone. Unmasked secrets can reach models on this fallback, intentionally.
+
+Pi calls the shared walker with a 64-level limit; Claude's default remains 12.
+Whole Pi request envelopes include nested tool schemas: `sandbox_fanout` reaches
+12 levels in an otherwise normal session. A preflight refusing the whole context
+there dropped the user's prompt and made every turn read only the withholding
+notice. The deep-schema regression asserts both prompt preservation and masking
+of a credential in a schema beyond twelve levels. Over-budget leaves pass through.
+
+Run `bun run check:pi` and `bun run test:pi`. The suite launches the pinned real
+Pi CLI with isolated agent/session directories against a local scripted HTTP
+endpoint. It asserts actual request bodies, restored filesystem writes, and
+an unmasked control. No paid model call or user credentials. Override the CLI
+with `OSM_PI_CLI=/path/to/dist/cli.js` to test another installed build. Keep its
+filename `pi.check.ts`: Claude recursively discovers `*.test.ts` even outside
+`tests/` and cannot load Bun's test APIs. Fault injection must load the fixture
+and osm in one extension module root; separate extensions get separate Vault
+class instances, so patching one would not exercise the other's failure path.
+
+`bun run test:pi:wire` is the opt-in live-provider counterpart. Its separate
+mitmproxy process (`scripts/wire-proxy.py`, shared with the Claude audit) terminates TLS on loopback, records
+request bytes and decoded bodies without authorization headers or responses,
+and forwards to the real hostname. `pi/tests/wire-live.ts` runs real Pi with
+isolated config, the existing login, fabricated canaries, and osm off/on under
+both SSE and `auto`. It requires control leaks, healthy masking in five channels,
+and restored read/write round trips. A temporary CA is trusted only by child
+Pi processes; no system CA install. Artifacts remain private under OS temp,
+including a symlink to the existing login: never share the whole directory.
+Real model calls consume quota. This is not the offline suite and does not
+certify unrelated extensions or every provider. See README for prerequisites.
+
+## Claude Code live wire audit
+
+`bun run test:claude:wire` runs installed Claude Code with the shared independent
+TLS recorder, fresh private config, fabricated canaries, and the existing login
+kept out of capture files. `tests/wire/claude-live.ts` drives real stream-json
+turns, a foreground subagent and built-in `/compact`; `tests/wire/mcp.ts` is a
+real stdio MCP fixture. No provider URL override or system CA installation.
+Prerequisites, safety, exact findings and limits: `tests/wire/README.md`.
+
+The complete 2026-10-20 audit on Claude Code 2.1.304 / `claude-haiku-5-5` captured
+19 successful HTTP requests and exposed five healthy-path gaps. A rerun on
+2.1.332 after `prompt.compose`, `tool.describe` and the `/compact`
+instructions fix (2026-11-30) leaves three, all with no hook to catch them:
+the CLI's `--append-system-prompt` and a custom subagent's own system prompt
+are added after `prompt.compose` runs (a probe plugin listed the sections and
+neither appeared), and `agent.spawn` carries no field for the child's prompt;
+`tool.describe` carries a description but no input schema, so a secret in a
+nested schema description reaches the model. The live command intentionally
+exits 1 on them. A 2.1.358 run (2026-12-25) shows the same three, directly and
+through a local gateway. The runner drops an inherited `ANTHROPIC_BASE_URL`,
+which otherwise carries the traffic past the proxy; `OSM_WIRE_GATEWAY` audits
+such a gateway on purpose. OpenTelemetry with tool details or content on
+exports real tool values. No hook covers that export.
+
+Do not use `--safe-mode` for these controls: 2.1.304 also disables instruction
+files, skills, classic hooks and MCP servers. Empty `--setting-sources` hid
+project memory/skills too. Private config with `project,local` sources keeps the
+fixture channels live. Child agents must finish before capture collection;
+`run_in_background=false` avoids killing an unfinished child. After compaction,
+SDK user messages can have string content rather than content-block arrays.
+Missing controls or compact boundaries are inconclusive, not masking passes.
+
+## Claude Code engine facts that shape the code
 
 These are not style choices. Each one caused a bug.
 
@@ -183,6 +287,57 @@ nothing in front of it. The gate is now a lookahead tried at every position,
 longest prefix first, and each found prefix also marks the shorter prefixes it
 starts with. `GATE` in `unit-check.ts` asserts every prefix is found in text.
 Found by running `karanb192/claude-code-redact`'s fixtures through `scan`.
+
+**A keyword is a gate, so the regex must imply it.** A rule with `keywords`
+runs only when one is in the lowercased text. A keyword that a match can do
+without is a silent miss. `scanUngated` and the oracle's `keywords` test check it.
+
+**A keyword rule scans slices, not the text.** `span.ts` reads how far a match
+and its lookarounds reach, and the rule runs only around keyword hits. A source
+it cannot bound (an unbounded quantifier, the `u` flag, `^` without `m`) scans
+the whole text, so keep the quantifiers bounded.
+
+**A bare provider assignment needs a digit and a letter.** A vendor name beside
+a plain value is no evidence: `finnhub = "InternationalMarkets"` passed on
+entropy alone. Where no credential word or fixed head backs the match,
+`translate.ts` requires both (`LOOKS_RANDOM`).
+
+**The fixed head, not the literal prefix, is what a fake keeps.**
+`literalPrefix()` is the text a pattern must begin with, and the prefix gate uses
+it. `fixedHead()` in `prefix.ts` reads further: every leading element that is a
+literal or a small choice, up to the first quantified or open-ended one.
+`gh[pousr]_[A-Za-z0-9_]{36,}` has the prefix `gh` and the head `gh[pousr]_`. A
+fake copies the head, so the model still reads `ghp_`, not `ghl_`. A head never
+holds a quantified element, an optional group or a class of more than eight
+characters, because copying those would leak bits of a random body. The
+Anthropic fake read `sk-ant-xyz12-…` until 2026-12-08, because the key type sat
+inside a class. A vendor with a few known types lists them as a literal
+alternation (`sk-ant-(?:api03|admin01|oat01|ort01|sid01)-`) and keeps a generic
+rule after it, so nothing that matched before stops matching. A JWT head is
+`eyJ`: all three characters, since every JSON object opens that way in base64.
+
+**`garble` copies structure, not only the head.** A PEM marker line
+(`-----BEGIN … KEY-----`) is kept only for a value that opens as a private key;
+the same text inside another secret is secret characters and is randomised. A
+`\n`, `\r` or `\t` escape is copied whole, so a key inside a JSON string still
+parses. A body whose letters all sit in a-f, or all in A-F, mixed or not (16 characters
+or more) gets a hex fake, so a hex key stays hex. Digits stay digits, case stays case, and `-`, `_`
+and `.` stay where they were.
+
+**A field rule is wide on purpose and guarded in four places.** `Secret Field`
+takes the value after any name that holds `password`, `secret`, `token`,
+`api key` and the like, in quotes or not. (1) The name must start at a word edge
+and end at the separator, so `max_tokens`, `secretRef`, `tokenizer` and
+`monkey` never reach it; CSRF, public and pagination tokens are named out. (2)
+The value needs 12 characters, a letter, and a digit or symbol or both cases; from
+8 to 11 it needs a letter, a digit, and a symbol or both cases. A word, a type
+name or a timestamp is not taken; that is why the rule runs
+case-sensitive and spells its words with `anyCase`. (3) The `field(...)` lines in
+`deny.ts` refuse code (`process.env.X`, `getSecret()`), slugs, paths, templates
+and filler. (4) The value is read inside a lookahead and read back with `\1`, so
+a value that fails its ending is dropped, not retried at every shorter length
+(2 MB of `PASSWORD=` repeated: 160 ms without it, 85 ms with it). Measured on three
+months of transcripts in PATTERNS.md.
 
 **A label re-derived after the fact is a guess, not a record.** `mask()` used
 to learn a new secret's rule name by re-scanning the bare captured value on
@@ -346,10 +501,12 @@ instead, because the engine rewrites the file.
 ## Build and test
 
 ```sh
-bun run scripts/unit-check.ts                          # 579 pure-logic checks
+bun run scripts/unit-check.ts                          # 1242 pure-logic checks
 claude plugin test .                                   # 18 hook tests, real engine, no login
 bun run scripts/corpus-check.ts                        # our rules vs upstream fixtures
 bun run scripts/fetch-corpus.ts                        # refresh corpus/, needs network
+bun run scripts/betterleaks/check.ts                   # upstream Match/NoMatch per ported rule
+bun run scripts/betterleaks/redos.ts                   # performance gates
 npx --yes --package typescript@7 tsc -p tsconfig.json  # NB: --package, see below
 bash scripts/local-e2e.sh                              # real model, 3 passes
 bash scripts/scenario-e2e.sh                           # 11 scenarios in tmux, 25 checks
@@ -374,8 +531,8 @@ need no model and catch the failure with no symptom, where the module is
 rejected, no hook loads, and every other scenario quietly reports the
 control's answer.
 
-The expanded-pattern live test uses `scripts/pattern-live.mjs` to prepare 31
-fabricated credentials and 47 harmless lookalikes. The procedure in
+The expanded-pattern live test uses `scripts/pattern-live.mjs` to prepare 59
+fabricated credentials and 106 harmless lookalikes. The procedure in
 `PATTERNS.md` drives Claude Haiku 5.5 in tmux, checks `/osm-secrets`
 after each file, and verifies the recorder's bodies plus a local grep round
 trip. It runs locally with persistence off; it needs no sandbox service.
@@ -473,3 +630,8 @@ storage key, the 48-character OpenAI key, the truncated private key, the
 `Basic`/`Token` authorization schemes, AWS `ABIA`/`ACCA`), adapted from
 `karanb192/claude-code-redact` (MIT). Its rule fixtures also exposed the
 prefix-gate bug fixed in `detect/index.ts`.
+
+<!-- entire-agent:begin -->
+Read .entire/agent-guide.md for this repository's workflow, source inspection, and verification guidance.
+@.entire/agent-guide.md
+<!-- entire-agent:end -->

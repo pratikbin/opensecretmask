@@ -47,9 +47,14 @@ not a trade-off to discuss. It is the reason the project exists.
 | `hooks/detect/rules/chat.ts` | Chat platforms and webhook URLs |
 | `hooks/detect/rules/git.ts` | Git platforms |
 | `hooks/detect/rules/devtools.ts` | Everything else a developer signs into |
+| `hooks/detect/rules/saas.ts` | SaaS products |
 
 Pick by where a reader would look for it. Nothing else depends on the choice.
 Adding a whole new group is one file plus one line in `rules/index.ts`.
+
+To port a [betterleaks](https://github.com/betterleaks/betterleaks) rule, follow
+[scripts/betterleaks/README.md](scripts/betterleaks/README.md): a script writes
+the line and the upstream tests prove it.
 
 ### 2. Write the rule
 
@@ -57,8 +62,11 @@ Adding a whole new group is one file plus one line in `rules/index.ts`.
 rule('Vendor Token', 'critical', /vnd_[A-Za-z0-9]{32}/g)
 ```
 
-The arguments are the display name, the severity, the pattern, and an optional
-capture-group index.
+The arguments are the display name, the severity, the pattern, an optional
+capture-group index, and optional `{ keywords, minEntropy, accept, source }`.
+A rule runs only when one of its `keywords` is in the text, so every match of the
+pattern must contain one. Keep quantifiers bounded, or the rule cannot be
+limited to the text around a keyword.
 
 **The pattern must carry the `g` flag.** The scanner uses `matchAll`.
 
@@ -69,12 +77,12 @@ the gate and the fake still retain the vendor prefix.
 
 **Start with a literal prefix when the vendor has one.** `literalPrefix()` in
 `hooks/detect/prefix.ts` reads the fixed text a pattern must begin with, and
-that prefix does two jobs. It gates the scan, so 182 rules cost one prefix scan
+that prefix does two jobs. It gates the scan, so 498 rules cost one prefix scan
 instead of a separate full-text search per rule. And `garble()` keeps it verbatim, so the fake stays
 recognizable as that vendor's key. For the Anthropic rule the prefix is
 `sk-ant-`, which is why `sk-ant-` survives and `api03` becomes something else.
 
-A rule with no literal prefix runs against every string. That is acceptable for
+A rule with no literal prefix and no `keywords` runs against every string. That is acceptable for
 a shape rule such as a JWT, and wasteful for a vendor that has a prefix you did
 not write into the pattern.
 
@@ -93,7 +101,8 @@ today. It documents what the value unlocks: `critical` for a credential that
 acts on an account, lower for an identifier.
 
 **Order matters.** When two rules claim the same value, the first one in
-`RULES` wins, so a specific vendor rule must come before a generic shape.
+`RULES` wins, so a specific vendor rule must come before a generic shape. Generic
+shapes live in `genericRules` (in `builtin.ts`), which `rules/index.ts` puts last.
 
 ### 3. Avoid the false positive
 
@@ -105,6 +114,12 @@ which is public by design and must stay readable.
 digit runs, and public object ids. A value in that set is masked only when a
 credential name sits immediately to its left. If your rule needs the same
 treatment, add the shape there rather than making the pattern more clever.
+
+A capture-group rule takes whatever follows its context, so what it must refuse
+lives in `hooks/detect/rules/deny.ts`: one line per shape, and one decoy for it in
+`scripts/pattern-fixtures.ts`. A line made with `field(...)` applies only to the
+rules listed in `FIELD_RULES`; use it when the shape is a real value for an older
+rule. Name a fixture value from parts in code, never from a real file.
 
 ### 4. Test it
 
@@ -128,7 +143,9 @@ issue, even a revoked one.
 
 ### 5. Update the counts
 
-The rule total appears in `README.md` and in `CLAUDE.md`. Both say 182 today.
+The rule total appears in `README.md`, in `CLAUDE.md` and in the check counts
+of both. They say 498 rules and 1242 checks today; `CLAUDE.md` also counts how
+many rules match a whole value and how many match a context.
 Expanded-rule fixtures live in `scripts/pattern-fixtures.ts`; `pattern-check.ts`
 checks full extraction, format, boundaries and round trips through `unit-check.ts`.
 Keep format evidence and deliberate corpus differences in `PATTERNS.md`.
@@ -174,10 +191,11 @@ guards this.
 
 | Command | Covers | Needs |
 | --- | --- | --- |
-| `bun run scripts/unit-check.ts` | Detection, vault, `.env`, persistence, guards | bun |
+| `bun run scripts/unit-check.ts` | Detection, vault, `.env`, guards; persistence and ledger in `store-check.ts` | bun |
 | `claude plugin test .` | Every hook, through the real engine | Claude Code (no login) |
 | `npx --yes --package typescript@7 tsc -p tsconfig.json` | Types | npx |
 | `claude plugin validate .claude-plugin/plugin.json` | The engine accepts the module | Claude Code |
+| `bun run scripts/betterleaks/check.ts` | Each ported rule against its upstream tests | bun |
 | `bash scripts/local-e2e.sh` | One round trip against a real model | Claude Code, money |
 | `bash scripts/scenario-e2e.sh` | Every channel and the fail cases | Claude Code, tmux, jq, money |
 | `cos offload … 'bash /work/scripts/sandbox-scenarios.sh'` | The same matrix in a disposable box | CreateOS, OpenRouter |

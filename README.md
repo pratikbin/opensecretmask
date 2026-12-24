@@ -2,9 +2,19 @@
 
 **Keep your API keys out of the model, without breaking what the model can do.**
 
-A [Claude Code](https://claude.com/claude-code) plugin. It swaps every secret
-for a format-preserving fake before Claude reads it, and puts the real value
-back on the way into a tool call.
+A [Claude Code](https://claude.com/claude-code) plugin and a
+[Pi](https://pi.dev) extension. They share the detector and vault: secrets become
+format-preserving fakes before the model reads them, and real values are restored
+at external tool boundaries. See [Pi support](#pi-support) for its installation
+and different restoration policy.
+
+**Known Claude Code gaps:** a live HTTPS audit on 2.1.358 masked 13 of 16
+channels. Three have no hook and reach the model unmasked: `--append-system-prompt`,
+a custom subagent's own system prompt, and text inside an MCP tool's input schema.
+OpenTelemetry export is a separate path: with `OTEL_LOG_TOOL_DETAILS` or
+`OTEL_LOG_TOOL_CONTENT` on, Claude Code sends real tool values to your collector.
+See the [network audit](tests/wire/README.md#rerun-2026-12-25). Do not treat osm as
+complete coverage.
 
 ![Installing osm, then watching Claude read a credential file and report a fake](.github/assets/osm-demo.gif)
 
@@ -65,6 +75,148 @@ plugin key becomes `osm@inline`, which keeps its own settings and store file.
 
 </details>
 
+## Pi support
+
+Requires **Pi 1.3.0+**; verified against 1.3.0. From a clone:
+
+```sh
+# Try it for one invocation, from your working project:
+pi -e /absolute/path/to/opensecretmask/pi/index.ts
+
+# Or install the local package for future sessions:
+pi install /absolute/path/to/opensecretmask
+```
+
+The Pi adapter in `pi/index.ts` shares `hooks/detect/`, `hooks/vault/`, and
+`hooks/env.ts` with Claude Code. It reads `.env` and `.env.local` at session
+start, masks tool results and the complete request context (including system
+instructions), and applies a second mask to the outgoing provider payload.
+Native compaction and branch summarization use a masking stream function.
+`/osm-secrets` shows rule, origin, and counters through Pi's UI, without
+putting credential values or the ledger into model context.
+
+**Restoration is conservative.** Built-in external tools (`read`, `bash`,
+`powershell`, `edit`, `write`, `grep`, `find`, `ls`) receive real values.
+Other tools keep fakes: an unknown tool might send its arguments to another
+model. This includes subagent prompts and codemode source. Codemode's nested
+tool calls restore at their own external boundaries.
+
+To let a trusted custom or MCP tool use credentials, explicitly name it:
+
+```sh
+pi -e /absolute/path/to/opensecretmask/pi/index.ts \
+  --osm-restore-tools 'mcp__your_server__external_operation'
+```
+
+Never add subagent, messaging, classifier, or other model-facing tools to that
+list. Names refer to the tools as Pi registers them, not their display labels.
+
+**Pi-specific limits:**
+
+- No vault persistence yet. Resume, fork, and `/reload` create a new map; old
+  fakes stay fake rather than being guessed back into credentials. Re-read
+  the source to obtain a usable fresh fake. Claude's `persist` option does
+  not configure Pi.
+- This protects model-bound content, not all data at rest. Pi can still store
+  raw user prompts, system instructions, and execution metadata in its own
+  session files. osm does not rewrite existing transcripts.
+- Child agents need their own masking extension and a mapping strategy if
+  they must use a parent's fake. Installing osm in the parent does not prove
+  protection inside every third-party child agent.
+- Direct model calls made by other extensions, and changes made by later
+  hooks, are outside the guaranteed boundary. Custom providers must honor
+  Pi's request hooks. Load only trusted extensions.
+- Pi uses the shared detector's default settings (entropy off). Claude's
+  configuration table below applies to Claude Code only.
+- **User experience takes priority.** Masking is best effort: on failure,
+  original prompts, tool results, and provider payloads pass through unchanged.
+  osm does not block tools, replace prompts, or cancel summaries. Failed
+  restoration leaves the original arguments (possibly still fake) in place.
+  This deliberately allows unmasked secrets to reach a model when masking
+  cannot run. Pi allows 64 traversal levels to accommodate nested tool schemas;
+  leaves beyond that limit or the shared string-size limit pass through.
+
+### Test against the real Pi CLI
+
+```sh
+bun install --frozen-lockfile
+bun run check:pi
+bun run test:pi
+```
+
+The suite starts the **actual Pi CLI** through its RPC client, uses real
+built-in tools, and records the HTTP bodies Pi sends to a local
+OpenAI-compatible SSE endpoint. The endpoint scripts model responses, not
+Pi behavior: no paid model calls or login are needed. It checks same-shaped
+fakes, restoration, a plugin-free leaking control, nested tools, actual
+codemode, parallel calls, failure handling, compaction, branch summaries,
+reload, resume, and UI-only command output. Each run uses an isolated Pi
+agent directory and fabricated credentials; temporary artifacts remain in
+the OS temp directory. Request headers are not recorded.
+
+By default it tests the pinned development dependency, Pi 1.3.0. To test
+another installed Pi build:
+
+```sh
+OSM_PI_CLI=/absolute/path/to/pi/dist/cli.js bun run test:pi
+```
+
+This verifies the real engine and its OpenAI Chat Completions transport,
+not the behavior of a live LLM or every provider/subagent extension. Tests
+live in `pi/tests/pi.check.ts`: the explicit filename keeps Claude Code's
+recursive `*.test.ts` discovery from trying to run Bun tests.
+
+### Inspect real provider traffic through an HTTPS proxy
+
+This is a separate, opt-in live test, not the scripted endpoint above. It uses
+real model calls and your existing Pi login, so it can consume subscription
+quota or incur API charges.
+
+```sh
+# Install/cache the isolated proxy tool using your existing Python runtime.
+uv tool run --python python3 --from mitmproxy==12.2.3 mitmdump --version
+bun run test:pi:wire
+```
+
+```text
+real Pi CLI + osm → local HTTPS inspection proxy → real provider
+                         │
+                         └─ raw request bytes + decoded JSON, no auth headers
+```
+
+The default is `openai/gpt-6-luna` through `api.openai.com`, using both SSE and
+Pi's default `auto` transport. Each transport runs a plugin-disabled control
+followed by osm enabled. The separate proxy records HTTP requests and outbound
+WebSocket messages, including compressed HTTP request bytes. Assertions require
+original fabricated credentials in the controls, no originals and same-shaped
+fakes with osm, actual read/write tool execution, and originals restored in the
+output file. It checks prompt, system, file, `.env`, and deep-schema channels.
+A missing capture, provider error, skipped tool, or failed assertion fails the run.
+
+Overrides: `OSM_PI_CLI` selects another Pi CLI; `OSM_WIRE_PROVIDER`,
+`OSM_WIRE_MODEL`, and `OSM_WIRE_HOST` select a provider/model and its actual
+network hostname; `OSM_WIRE_AGENT_DIR` selects the existing login directory;
+`OSM_MITMDUMP` selects an installed `mitmdump`; `OSM_WIRE_PORT` changes the
+loopback proxy port (default `18789`). Keep the model's original base URL so
+the test does not change provider routing or authentication behavior.
+
+Only the spawned Pi processes trust the temporary CA via `NODE_EXTRA_CA_CERTS`.
+No system certificate or normal Pi settings are changed. The isolated agent
+uses a symlink to your existing `auth.json`; normal OAuth refresh may update
+that file. Other extensions, MCP servers and context files are disabled, except
+osm and the deep-schema fixture. This does not certify every installed extension
+or its direct model calls.
+
+The command prints JSON verdicts and a private OS-temp artifact directory, not
+credentials or model output. Captures and CA keys remain there for inspection;
+**do not share the directory wholesale**. It includes a symlink to your login,
+and request bodies can contain unmasked values (intentionally in controls).
+Directories are mode `700`; capture files are mode `600`. The proxy stops after
+each scenario. A passing run covers these healthy paths, not arbitrary detector
+coverage or the deliberate fail-open behavior on masking errors.
+
+The remaining sections describe the Claude Code adapter unless stated otherwise.
+
 ## What you see
 
 A masking plugin is otherwise silent, so it reports three things.
@@ -72,7 +224,7 @@ A masking plugin is otherwise silent, so it reports three things.
 **At session start** — what is watched, and what is off:
 
 ```
-osm: masking (2 secrets from .env, .env.local, 182 rules, entropy on)
+osm: masking (2 secrets from .env, .env.local, 498 rules, entropy on)
 ```
 
 **Pinned under the prompt** — the round trip actually closing. `masked` counts
@@ -161,19 +313,27 @@ session's `.env` files. A value qualifies on its *name* (`*_KEY`, `*_TOKEN`,
 `PORT=3000` stays readable, and shapeless values like
 `DB_PASSWORD=zezyhd4-esvgwsw-islmz` are covered.
 
-**Detection rules — best effort.** 182 patterns in six groups under
+**Detection rules — best effort.** 498 patterns in seven files under
 `hooks/detect/rules/`, covering model providers, agent tools, cloud infrastructure,
 and developer services. Distinctive formats work in JSON, file contents and bare
 tokens; unprefixed values need explicit credential context.
 
-Most rules are gated on a literal vendor prefix (`sk-ant-`, `ghp_`). Seventeen
-run without a prefix gate, including shape and case-insensitive context rules:
+Many of them are ported from [betterleaks](https://github.com/betterleaks/betterleaks).
+Its live key validation is left out on purpose: no key is sent to a vendor to see
+whether it works.
+
+A rule is gated on a literal vendor prefix (`sk-ant-`, `ghp_`) or on a keyword
+such as the vendor's name. Thirty-one have neither and run on every string,
+including these shape and context rules:
 
 | Shape | Example |
 | --- | --- |
 | Credential in a URL | `postgres://user:PASS@host` |
 | Auth header | `Authorization: Bearer …` |
-| Assignment | `DD_API_KEY=…`, `aws_secret_access_key = "…"` |
+| Assignment | `DD_API_KEY=…`, `aws_secret_access_key = "…"`, `PGPASSWORD=…` |
+| Secret-named field | `"password": "…"`, `secret: …`, `x-api-key: …` |
+| CLI flag | `--token …`, `--password=…`, `curl -u user:…` (password only) |
+| Signed URL | `?sig=…`, `X-Amz-Signature=…` |
 | Private key block | PEM or PGP, the whole block |
 | JWT | a signed `eyJ…` token |
 
@@ -189,8 +349,11 @@ is masked later when it appears on its own.
 
 The expanded rules include OpenRouter, Langfuse, Tavily, Firecrawl, E2B,
 Tailscale, SonarQube, Harness, Fly.io, Azure DevOps and Buildkite formats.
-Existing generic rules and their exclusions are unchanged. Broad new context
-matching was deferred to avoid false positives.
+The field, flag and signed-URL rules need a value that looks like a credential
+(12 characters, a letter, and a digit, a symbol or both cases; 8 to 11 characters
+need a letter, a digit, and a symbol or both cases), so `max_tokens`,
+`password: string` and `token: process.env.X` stay readable. Their false-positive
+measurement is in PATTERNS.md.
 See [formats, research sources, limits and live test steps](PATTERNS.md).
 
 Adding a rule is one line in one file — see [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -337,7 +500,8 @@ your machine.
 - **A secret no layer recognizes.** Not in `.env`, matches no rule, entropy
   off — the model reads it.
 - **Prompt injection.** `osm` masks credentials; it is not an injection defense.
-- **Anything outside Claude Code.** A hook-boundary plugin, not a network proxy.
+- **Anything outside the configured Claude Code or Pi boundaries.** An
+  extension, not a network proxy.
 
 **Known limits**
 
@@ -357,7 +521,7 @@ your machine.
 
 ## Failure behavior
 
-**Every hook fails closed.** The engine *skips* a hook that throws or overruns
+For the Claude Code adapter, **every hook fails closed.** The engine *skips* a hook that throws or overruns
 its budget and runs core in its place — for a masking hook that is worse than
 not being installed, since the unmasked content goes straight through. So each
 hook answers for itself. The guard covers this plugin's own work and never a
@@ -370,8 +534,9 @@ invisible leak.
 No Claude Code install needed:
 
 ```sh
-bun run scripts/unit-check.ts    # 579 checks on the pure logic
-bun run scripts/corpus-check.ts  # our rules vs gitleaks, Nosey Parker, secretlint fixtures
+bun run scripts/unit-check.ts    # 1242 checks on the pure logic
+bun run scripts/corpus-check.ts  # our rules vs gitleaks, Nosey Parker, secretlint, betterleaks fixtures
+bun run scripts/betterleaks/check.ts  # each ported rule vs its upstream tests
 npx --yes --package typescript@7 tsc -p tsconfig.json
 claude plugin validate .claude-plugin/plugin.json
 claude plugin test .              # 18 hook tests through the real engine, no login
@@ -380,6 +545,7 @@ claude plugin test .              # 18 hook tests through the real engine, no lo
 These cost real model calls:
 
 ```sh
+bun run test:claude:wire         # real Anthropic HTTPS, 16 channels, osm off/on
 bash scripts/local-e2e.sh        # 3 passes, 8 checks
 bash scripts/scenario-e2e.sh     # 11 scenarios in parallel tmux windows, 25 checks
 bash scripts/wire-e2e.sh         # what actually left the machine
@@ -389,13 +555,21 @@ bash scripts/send-e2e.sh         # what a SendMessage recipient read
 ```
 
 <details>
-<summary>Why <code>wire-e2e.sh</code> is the only one that proves anything</summary>
+<summary>Why network captures matter</summary>
 
 Every unit and hook check asserts that our hook *returned* a fake. None can
 show the engine *sent* one — a skipped hook fails open, and a returned `ref`
 makes core serve the messages it already built. Both look fine from inside.
 
-`wire-e2e.sh` puts a recording proxy in `ANTHROPIC_BASE_URL`, plants a canary
+`bun run test:claude:wire` uses the shared TLS recorder in
+`scripts/wire-proxy.py`, preserves the real provider URL, and exercises native
+compaction, subagents, skills, instruction files, classic hooks, and MCP tool
+metadata/results. It uses private configuration and fabricated canaries with
+an osm-disabled control for each channel. See [setup, safety, and confirmed
+findings](tests/wire/README.md). The three remaining leaks make this
+command exit `1`; the report distinguishes leaks from incomplete tests.
+
+The older `wire-e2e.sh` puts a recording proxy in `ANTHROPIC_BASE_URL`, plants a canary
 credential, and reads the request bodies Claude Code actually sent. It asserts
 three things, and the third is what makes the other two mean anything: the
 canary appears in no request body, a same-shaped fake appears in one, and a
@@ -418,7 +592,7 @@ and `anthropic/claude-haiku-4.5`.
 
 One file per job: `hooks/events/` has one module per engine event, `vault/`
 holds the two-way map and the format-preserving `garble`, `detect/` the scanner
-and the six rule groups, `policy/` the boundary and the failure fallbacks.
+and the rule files, `policy/` the boundary and the failure fallbacks.
 [CLAUDE.md](CLAUDE.md) has the full module map and the engine facts behind each
 design decision.
 
@@ -442,6 +616,10 @@ uses.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+Many detection rules are ported from
+[betterleaks](https://github.com/betterleaks/betterleaks) (MIT); see
+[THIRD-PARTY.md](THIRD-PARTY.md).
 
 False-positive suppression shapes and the binary-payload skip list are adapted
 from [awesome-claude-code-function-hooks](https://github.com/ray-amjad/awesome-claude-code-function-hooks)
