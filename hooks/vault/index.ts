@@ -245,11 +245,21 @@ export class Vault {
       if (text.includes(secret) && !candidates.has(secret)) candidates.set(secret, 'unknown')
     }
 
+    // Fakes already in the text are set aside first. Most text is masked twice (a
+    // tool result, then the row that stores it), and where two rules overlap, one
+    // finds part of a fake: masking that part made a fake no unmask could undo.
     let out = text
     const pending: string[] = []
+    this.#masksByLength ??= [...this.#byMask.keys()].sort((a, b) => b.length - a.length)
+    for (const fake of this.#masksByLength) {
+      const parts = out.split(fake)
+      if (parts.length === 1) continue
+      out = parts.join(slot(pending.length))
+      pending.push(fake)
+    }
+    const shielded = out
     for (const secret of [...candidates.keys()].sort((a, b) => b.length - a.length)) {
-      // A fake already in flight must never be masked a second time.
-      if (this.#byMask.has(secret)) continue
+      if (!shielded.includes(secret)) continue
       const origin = this.#bySecret.has(secret)
         ? undefined
         : { rule: candidates.get(secret)!, where }

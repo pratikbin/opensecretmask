@@ -156,4 +156,11 @@ export async function checkCore(ok: (name: string, condition: boolean) => void) 
   for (const [name, key] of [["Figma Personal Access Token", "figd_" + apollo + apollo.slice(0, 18)], ["Wakatime Prefixed API Key", "waka_" + (apollo + apollo).toLowerCase()]] as const) {
     ok(`END ${name} before punctuation`, [",", ".", "]", "}", "<", ":", " "].every((e) => scan(key + e + " x").some((f: any) => f.value === key)))
   }
+
+  // TWICE a result is masked on its way out and again as the stored row; the second pass must leave it restorable.
+  const twice = new Vault()
+  const dsn = "BUNDLE_ENTERPRISE__CONTRIBSYS__COM=ab12cd34:ef56ab78 https://" + apollo + ":" + apollo.toLowerCase() + "@enterprise.contribsys.com postgres://u:" + apollo + "@h/db"
+  const once = twice.mask(dsn, "a")
+  ok("TWICE a second pass changes nothing", once !== dsn && twice.mask(once, "b") === once)
+  ok("TWICE the original comes back", twice.unmask(twice.mask(once, "b")) === dsn)
 }
