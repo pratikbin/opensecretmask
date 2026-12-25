@@ -13,7 +13,16 @@ export function mapboxPayloadOk(value: string): boolean {
   const parts = value.split('.')
   const payload = parts.length === 3 ? parts[1]! : ''
   if (payload.length % 4 === 1) return false
-  const text = Buffer.from(payload.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8')
+  // By hand: a mod's environment promises neither Buffer nor atob, and a throw here would withhold the whole text.
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
+  let text = ''
+  let bits = 0
+  let held = 0
+  for (const c of payload) {
+    held = ((held << 6) | alphabet.indexOf(c)) & 0xffff
+    bits += 6
+    if (bits >= 8) text += String.fromCharCode((held >> (bits -= 8)) & 0xff)
+  }
   // oxlint-disable-next-line no-control-regex
   return /^\{"u":"[^"\\\x00-\x1f]+"\s*,\s*"a"\s*:\s*"[A-Za-z0-9]+"\s*\}$/.test(text)
 }

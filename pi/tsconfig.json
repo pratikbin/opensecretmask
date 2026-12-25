@@ -2,7 +2,7 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "types": ["bun"],
-    "lib": ["es2023", "dom"]
+    "lib": ["es2025", "dom"]
   },
-  "include": ["../types", "./**/*.ts"]
+  "include": ["../types", "./**/*.ts", "../tests/wire/*.ts"]
 }
