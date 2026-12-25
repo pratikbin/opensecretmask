@@ -162,5 +162,11 @@ export async function checkCore(ok: (name: string, condition: boolean) => void) 
   const dsn = "BUNDLE_ENTERPRISE__CONTRIBSYS__COM=" + "ab12cd34:ef56ab78 https://" + apollo + ":" + apollo.toLowerCase() + "@enterprise.contribsys.com postgres://u:" + apollo + "@h/db"
   const once = twice.mask(dsn, "a")
   ok("TWICE a second pass changes nothing", once !== dsn && twice.mask(once, "b") === once)
+  const beside = new Vault()
+  const known = beside.mask(apollo + "Zz9", "a") === apollo + "Zz9" ? beside.maskOf(apollo + "Zz9") : beside.mask(apollo + "Zz9", "a")
+  const tail = "Qw7Er5Ty3Ui1Op9As"
+  const spanned = "API_" + "TOKEN=" + known + tail
+  ok("TWICE a real tail beside a fake is masked", !beside.mask(spanned, "b").includes(tail))
+  ok("TWICE and restores", beside.unmask(beside.mask(spanned, "b")).endsWith(tail))
   ok("TWICE the original comes back", twice.unmask(twice.mask(once, "b")) === dsn)
 }

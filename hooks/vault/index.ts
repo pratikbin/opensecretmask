@@ -258,6 +258,16 @@ export class Vault {
       pending.push(fake)
     }
     const shielded = out
+    // A candidate that runs across a fake is real text beside it: what is left is masked on its own.
+    for (const [secret, rule] of [...candidates]) {
+      if (pending.length === 0 || shielded.includes(secret)) continue
+      let rest = secret
+      for (const fake of pending) rest = rest.split(fake).join('\u0000')
+      if (rest === secret) continue
+      for (const piece of rest.split('\u0000')) {
+        if (piece.length >= MIN_SECRET_LEN && !candidates.has(piece)) candidates.set(piece, rule)
+      }
+    }
     for (const secret of [...candidates.keys()].sort((a, b) => b.length - a.length)) {
       if (!shielded.includes(secret)) continue
       const origin = this.#bySecret.has(secret)
