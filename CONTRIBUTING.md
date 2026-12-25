@@ -13,7 +13,7 @@ git clone https://github.com/pratikbin/opensecretmask
 cd opensecretmask
 bun run scripts/unit-check.ts
 claude plugin test .
-bunx -p typescript@7 tsc -p tsconfig.json
+bunx -p typescript@7.1.2 tsc -p tsconfig.json
 ```
 
 There is no build step and no dependency to install. The hooks are TypeScript
@@ -135,7 +135,7 @@ Then run the checks:
 
 ```sh
 bun run scripts/unit-check.ts
-npx --yes --package typescript@7 tsc -p tsconfig.json
+npx --yes --package typescript@7.1.2 tsc -p tsconfig.json
 ```
 
 Use a fabricated value. Never put a real credential in a test, a commit or an
@@ -193,7 +193,7 @@ guards this.
 | --- | --- | --- |
 | `bun run scripts/unit-check.ts` | Detection, vault, `.env`, guards; persistence and ledger in `store-check.ts` | bun |
 | `claude plugin test .` | Every hook, through the real engine | Claude Code (no login) |
-| `npx --yes --package typescript@7 tsc -p tsconfig.json` | Types | npx |
+| `npx --yes --package typescript@7.1.2 tsc -p tsconfig.json` | Types | npx |
 | `claude plugin validate .claude-plugin/plugin.json` | The engine accepts the module | Claude Code |
 | `bun run scripts/betterleaks/check.ts` | Each ported rule against its upstream tests | bun |
 | `bash scripts/local-e2e.sh` | One round trip against a real model | Claude Code, money |

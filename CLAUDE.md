@@ -506,7 +506,7 @@ bun run scripts/corpus-check.ts                        # our rules vs upstream f
 bun run scripts/fetch-corpus.ts                        # refresh corpus/, needs network
 bun run scripts/betterleaks/check.ts                   # upstream Match/NoMatch per ported rule
 bun run scripts/betterleaks/redos.ts                   # performance gates
-npx --yes --package typescript@7 tsc -p tsconfig.json  # NB: --package, see below
+npx --yes --package typescript@7.1.2 tsc -p tsconfig.json  # NB: --package, see below
 bash scripts/local-e2e.sh                              # real model, 3 passes
 bash scripts/scenario-e2e.sh                           # 11 scenarios in tmux, 25 checks
 bash scripts/sandbox-e2e.sh                            # real model, throwaway box

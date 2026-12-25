@@ -77,7 +77,7 @@ plugin key becomes `osm@inline`, which keeps its own settings and store file.
 
 ## Pi support
 
-Requires **Pi 1.3.0+**; verified against 1.3.0. From a clone:
+Requires **Pi 1.3.0+**; verified against 1.11.0. From a clone:
 
 ```sh
 # Try it for one invocation, from your working project:
@@ -154,7 +154,7 @@ reload, resume, and UI-only command output. Each run uses an isolated Pi
 agent directory and fabricated credentials; temporary artifacts remain in
 the OS temp directory. Request headers are not recorded.
 
-By default it tests the pinned development dependency, Pi 1.3.0. To test
+By default it tests the pinned development dependency, Pi 1.11.0. To test
 another installed Pi build:
 
 ```sh
@@ -174,7 +174,7 @@ quota or incur API charges.
 
 ```sh
 # Install/cache the isolated proxy tool using your existing Python runtime.
-uv tool run --python python3 --from mitmproxy==12.2.3 mitmdump --version
+uv tool run --python python3 --from mitmproxy==12.3.2 mitmdump --version
 bun run test:pi:wire
 ```
 
@@ -537,7 +537,7 @@ No Claude Code install needed:
 bun run scripts/unit-check.ts    # 1254 checks on the pure logic
 bun run scripts/corpus-check.ts  # our rules vs gitleaks, Nosey Parker, secretlint fixtures
 bun run scripts/betterleaks/check.ts  # each ported rule vs its upstream tests
-npx --yes --package typescript@7 tsc -p tsconfig.json
+npx --yes --package typescript@7.1.2 tsc -p tsconfig.json
 claude plugin validate .claude-plugin/plugin.json
 claude plugin test .              # 18 hook tests through the real engine, no login
 ```

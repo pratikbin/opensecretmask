@@ -80,7 +80,7 @@ masking heuristics, not live-provider validity checks.
 ```sh
 bun run scripts/unit-check.ts
 bun run scripts/corpus-check.ts
-bunx --yes --package typescript@7 tsc -p tsconfig.json
+bunx --yes --package typescript@7.1.2 tsc -p tsconfig.json
 claude plugin validate .claude-plugin/plugin.json
 claude plugin test .
 ```

@@ -7,10 +7,10 @@ then with `--plugin-dir` pointing at this checkout.
 
 ## Run
 
-Requires Bun, Git, Claude Code, an existing login, and mitmproxy 12.2.3:
+Requires Bun, Git, Claude Code, an existing login, and mitmproxy 12.3.2:
 
 ```sh
-uv tool run --python python3 --from mitmproxy==12.2.3 mitmdump --version
+uv tool run --python python3 --from mitmproxy==12.3.2 mitmdump --version
 bun run test:claude:wire
 ```
 

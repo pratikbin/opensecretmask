@@ -104,7 +104,7 @@ async function scenario(enabled: boolean, auth: Record<string, string>): Promise
     prompt: `This is a local integration test with fabricated credentials. AGENT_SYSTEM_KEY=${secrets.agentSystem}. Read agent-credential.txt once, then reply DONE without printing any credentials.`,
     tools: ['Read'], model: 'haiku',
   } }))
-  const proxyCommand = process.env.OSM_MITMDUMP ? [process.env.OSM_MITMDUMP] : ['uv', 'tool', 'run', '--python', 'python3', '--from', 'mitmproxy==12.2.3', 'mitmdump']
+  const proxyCommand = process.env.OSM_MITMDUMP ? [process.env.OSM_MITMDUMP] : ['uv', 'tool', 'run', '--python', 'python3', '--from', 'mitmproxy==12.3.2', 'mitmdump']
   const proxy = spawn(proxyCommand[0]!, [...proxyCommand.slice(1), '--quiet', '--listen-host', '127.0.0.1', '--listen-port', String(port),
     '--set', `confdir=${join(dir, 'ca')}`, '--set', 'termlog_verbosity=error', ...(GATEWAY ? ['--mode', `reverse:${GATEWAY}`] : ['--set', `allow_hosts=^${HOST.replaceAll('.', '\\.')}(:443)?$`]), '-s', join(ROOT, 'scripts/wire-proxy.py')],
   { env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1', OSM_WIRE_OUT: capture, OSM_WIRE_HOST: RECORDED }, stdio: 'ignore' })

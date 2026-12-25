@@ -52,7 +52,7 @@ async function scenario(enabled: boolean, transport: 'sse' | 'auto') {
   await writeFile(join(dir, 'credential.txt'), fixture)
   const proxyCommand = process.env.OSM_MITMDUMP
     ? [process.env.OSM_MITMDUMP]
-    : ['uv', 'tool', 'run', '--python', 'python3', '--from', 'mitmproxy==12.2.3', 'mitmdump']
+    : ['uv', 'tool', 'run', '--python', 'python3', '--from', 'mitmproxy==12.3.2', 'mitmdump']
   const proxy = spawn(proxyCommand[0]!, [...proxyCommand.slice(1),
     '--quiet', '--listen-host', '127.0.0.1', '--listen-port', PORT,
     '--set', `confdir=${join(dir, 'ca')}`, '--set', 'termlog_verbosity=error',

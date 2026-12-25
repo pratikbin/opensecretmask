@@ -10,18 +10,20 @@ jobs:
   typecheck:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24'
+          node-version: '26.15.1'
       - name: Typecheck hooks
-        run: npx --yes --package typescript@7 tsc -p tsconfig.json
+        run: npx --yes --package typescript@7.1.2 tsc -p tsconfig.json
 
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: oven-sh/setup-bun@v2.2.0
+        with:
+          bun-version: 1.5.0
       - name: Pure-logic checks
         run: bun run scripts/unit-check.ts
       - name: Corpus checks
@@ -32,10 +34,10 @@ jobs:
   hooks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24'
+          node-version: '26.15.1'
       - name: Install Claude Code
         run: npm install --global @anthropic-ai/claude-code@2.1.358
       - name: Hook tests
