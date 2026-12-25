@@ -168,5 +168,9 @@ export async function checkCore(ok: (name: string, condition: boolean) => void) 
   const spanned = "API_" + "TOKEN=" + known + tail
   ok("TWICE a real tail beside a fake is masked", !beside.mask(spanned, "b").includes(tail))
   ok("TWICE and restores", beside.unmask(beside.mask(spanned, "b")).endsWith(tail))
+  const mid = new Vault()
+  const edge = "zzzzzzz " + "hf_" + "AbCdEfGhIjKlMn"
+  mid.adopt(edge, "original-value-123456")
+  ok("TWICE a match that starts inside a fake keeps no real tail", !mid.mask(edge + "OpQrStUvWxYzAbCdEfGh end", "c").includes("OpQrStUvWxYz"))
   ok("TWICE the original comes back", twice.unmask(twice.mask(once, "b")) === dsn)
 }

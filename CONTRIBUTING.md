@@ -144,7 +144,7 @@ issue, even a revoked one.
 ### 5. Update the counts
 
 The rule total appears in `README.md`, in `CLAUDE.md` and in the check counts
-of both. They say 498 rules and 1252 checks today; `CLAUDE.md` also counts how
+of both. They say 498 rules and 1253 checks today; `CLAUDE.md` also counts how
 many rules match a whole value and how many match a context.
 Expanded-rule fixtures live in `scripts/pattern-fixtures.ts`; `pattern-check.ts`
 checks full extraction, format, boundaries and round trips through `unit-check.ts`.

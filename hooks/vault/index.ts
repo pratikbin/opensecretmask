@@ -25,6 +25,13 @@ const GARBLE_TRIES = 8
  */
 const slot = (i: number) => `\u0000${i}\u0000`
 
+/** Where `part` occurs in `text`, as [start, end). */
+function rangesOf(text: string, part: string): [number, number][] {
+  const out: [number, number][] = []
+  for (let i = text.indexOf(part); i >= 0; i = text.indexOf(part, i + part.length)) out.push([i, i + part.length])
+  return out
+}
+
 /** Replaces each slot with what the pass that made it set aside. */
 function fill(text: string, pending: readonly string[]): string {
   let out = text
@@ -258,14 +265,23 @@ export class Vault {
       pending.push(fake)
     }
     const shielded = out
-    // A candidate that runs across a fake is real text beside it: what is left is masked on its own.
-    for (const [secret, rule] of [...candidates]) {
-      if (pending.length === 0 || shielded.includes(secret)) continue
-      let rest = secret
-      for (const fake of pending) rest = rest.split(fake).join('\u0000')
-      if (rest === secret) continue
-      for (const piece of rest.split('\u0000')) {
-        if (piece.length >= MIN_SECRET_LEN && !candidates.has(piece)) candidates.set(piece, rule)
+    // A candidate that overlaps a fake, wholly or in part, is real text beside it:
+    // what no fake covers is masked on its own. A piece under MIN_SECRET_LEN stays,
+    // because replacing so short a string everywhere would corrupt ordinary text.
+    if (pending.length > 0) {
+      const covered = pending.flatMap((fake) => rangesOf(text, fake)).sort((x, y) => x[0] - y[0])
+      for (const [secret, rule] of [...candidates]) {
+        if (shielded.includes(secret)) continue
+        for (const [from, to] of rangesOf(text, secret)) {
+          let at = from
+          for (const [start, end] of [...covered, [to, to] as const]) {
+            if (end <= at && start < to) continue
+            const piece = text.slice(at, Math.min(start, to))
+            if (piece.length >= MIN_SECRET_LEN && !candidates.has(piece)) candidates.set(piece, rule)
+            at = Math.max(at, end)
+            if (at >= to) break
+          }
+        }
       }
     }
     for (const secret of [...candidates.keys()].sort((a, b) => b.length - a.length)) {
