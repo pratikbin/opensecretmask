@@ -271,7 +271,6 @@ export class Vault {
     if (pending.length > 0) {
       const covered = pending.flatMap((fake) => rangesOf(text, fake)).sort((x, y) => x[0] - y[0])
       for (const [secret, rule] of [...candidates]) {
-        if (shielded.includes(secret)) continue
         for (const [from, to] of rangesOf(text, secret)) {
           let at = from
           for (const [start, end] of [...covered, [to, to] as const]) {

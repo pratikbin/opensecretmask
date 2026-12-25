@@ -172,5 +172,9 @@ export async function checkCore(ok: (name: string, condition: boolean) => void) 
   const edge = "zzzzzzz " + "hf_" + "AbCdEfGhIjKlMn"
   mid.adopt(edge, "original-value-123456")
   ok("TWICE a match that starts inside a fake keeps no real tail", !mid.mask(edge + "OpQrStUvWxYzAbCdEfGh end", "c").includes("OpQrStUvWxYz"))
+  const both = new Vault()
+  both.adopt(edge, "original-value-123456")
+  const crossed = "hf_" + "AbCdEfGhIjKlMn" + "OpQrStUvWxYzAbCdEfGh"
+  ok("TWICE the same key alone and across a fake is masked in both places", !both.mask(edge + "OpQrStUvWxYzAbCdEfGh and " + crossed + " end", "d").includes("OpQrStUvWxYz"))
   ok("TWICE the original comes back", twice.unmask(twice.mask(once, "b")) === dsn)
 }

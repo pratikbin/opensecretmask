@@ -89,7 +89,7 @@ claude plugin test .
 storing complete keys in source. `pattern-check.ts`, called by `unit-check.ts`,
 adds **648 `PAT` checks** for extraction, gates, JSON, shape/length, remembered bare
 values, restoration, prefix preservation, malformed values and punctuation.
-`unit-check.ts` runs **1253 checks** in all.
+`unit-check.ts` runs **1254 checks** in all.
 
 A per-fixture comparison with the pre-change scanner found no lost previously
 detected positive and no newly matched negative. The corpus baseline rises
