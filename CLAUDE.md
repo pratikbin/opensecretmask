@@ -49,7 +49,7 @@ Everything else in this codebase is negotiable. That is not.
 | `hooks/detect/rules/deny.ts` | What a capture-group rule must refuse |
 | `corpus/corpus.json` | Upstream fixtures. Generated; see `THIRD-PARTY.md` |
 | `corpus/baseline.json` | What we catch and where we knowingly differ |
-| `corpus/betterleaks.json` | Pinned betterleaks catalog. Generated |
+| `corpus/betterleaks.json` | Pinned betterleaks catalog. Not in git: push protection rejects its test keys. `scripts/betterleaks/README.md` rebuilds it |
 | `scripts/betterleaks/` | Classification, Go→JS translator, per-rule oracle, ReDoS gates, negatives, divergences. Its README says how to port a rule. Upstream's live key validation is left out on purpose: it sends keys to vendors |
 | `scripts/core-check.ts` | Keyword, entropy, fixed-head and fake-fit checks, run by `unit-check.ts` |
 | `CONTRIBUTING.md` | How to add a rule. Update its counts when `RULES` grows |

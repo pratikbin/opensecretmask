@@ -36,6 +36,6 @@ jobs:
         with:
           node-version: '24'
       - name: Install Claude Code
-        run: npm install --global @anthropic-ai/claude-code@2.1.287
+        run: npm install --global @anthropic-ai/claude-code@2.1.358
       - name: Hook tests
         run: claude plugin test .

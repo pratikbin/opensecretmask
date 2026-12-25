@@ -7,7 +7,7 @@
 // scripts name a secret by its first four characters and its length (`show`)
 // and never print one in full.
 
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 
 export type CatalogTest = {
   name: string
@@ -47,6 +47,7 @@ export const CATALOG_PATH = `${REPO_ROOT}corpus/betterleaks.json`
 let cached: CatalogRule[] | undefined
 
 export function loadCatalog(): CatalogRule[] {
+  if (!existsSync(CATALOG_PATH)) throw new Error('corpus/betterleaks.json is not in the repository; scripts/betterleaks/README.md says how to rebuild it')
   cached ??= JSON.parse(readFileSync(CATALOG_PATH, 'utf8')) as CatalogRule[]
   return cached
 }

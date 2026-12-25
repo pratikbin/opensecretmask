@@ -5,7 +5,7 @@ rule into `hooks/detect/rules/` and prove the port, instead of trusting it.
 Nothing here ships in the plugin. Nothing here sends a secret anywhere.
 
 ```
-corpus/betterleaks.json      509 rules, 2555 tests (pinned catalog, generated)
+corpus/betterleaks.json      509 rules, 2555 tests (pinned catalog, generated; not in git, see below)
 scripts/betterleaks/
   osmdump.go.txt             the Go program that made the catalog
   shapes.ts → shapes.json    how each regex was built (Token / Assignment / ProviderAssignment), from the Go source
@@ -27,7 +27,8 @@ Pinned to betterleaks `dc012bc99ec90743f01e78605df02952a6040c64` (MIT, see
 `THIRD-PARTY.md`). `corpus/betterleaks.json` has sha256
 `a31eb1d5544f0bdca1307df28eb715b25c7fb7c847ec2e8d01589f1cca9ec727`.
 
-Regenerate only when the pin moves. The catalog comes from betterleaks' own rule
+The file holds thousands of upstream test keys, so GitHub push protection rejects
+it and git ignores it. Rebuild it once to run the scripts here. The catalog comes from betterleaks' own rule
 builder, so no model or script rewrote a regex. It ran in a CreateOS sandbox
 because it needs a Go toolchain and the module cache:
 
@@ -48,7 +49,6 @@ description, regex, keywords, confidence, filter, `skipReport`, components, path
 ```sh
 bun run scripts/betterleaks/shapes.ts <clone>     # shapes.json; `verified: true` means the rebuilt regex equals the catalog's
 bun run scripts/betterleaks/classify.ts           # classification.json and the family × disposition table
-bun run scripts/fetch-corpus.ts --betterleaks-only    # the betterleaks entries of corpus/corpus.json, offline
 ```
 
 ## Porting a rule

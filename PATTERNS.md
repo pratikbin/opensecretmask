@@ -101,8 +101,8 @@ differences from 117 to 116. No exceptions were added.
 The betterleaks port (498 rules) has its own gate,
 `bun run scripts/betterleaks/check.ts`: the exact upstream value on 888 of 1030
 `Match` tests, 656 of 695 `NoMatch` tests clean, and 187 divergences, each listed
-by rule and test with a reason. The corpus gate now reads 878 of 1266 positives
-and 1066 of 1082 positive documents. See
+by rule and test with a reason. That gate needs the catalog rebuilt first; it is
+not in git. The corpus gate reads 339 of 579 positives and 43 of 56 positive documents. See
 [scripts/betterleaks/README.md](scripts/betterleaks/README.md).
 
 ## Haiku 5.5 in local tmux

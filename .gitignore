@@ -27,3 +27,6 @@ docs/
 # Logs pulled back from a sandbox run
 matrix-*.log
 __pycache__/
+
+# Upstream test keys: GitHub push protection rejects them. scripts/betterleaks/README.md rebuilds it.
+corpus/betterleaks.json

@@ -535,7 +535,7 @@ No Claude Code install needed:
 
 ```sh
 bun run scripts/unit-check.ts    # 1248 checks on the pure logic
-bun run scripts/corpus-check.ts  # our rules vs gitleaks, Nosey Parker, secretlint, betterleaks fixtures
+bun run scripts/corpus-check.ts  # our rules vs gitleaks, Nosey Parker, secretlint fixtures
 bun run scripts/betterleaks/check.ts  # each ported rule vs its upstream tests
 npx --yes --package typescript@7 tsc -p tsconfig.json
 claude plugin validate .claude-plugin/plugin.json

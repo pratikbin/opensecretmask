@@ -6,6 +6,5 @@ types/claude-code*.d.ts linguist-generated=true -diff
 # Written by scripts/fetch-corpus.ts, scripts/betterleaks/shapes.ts and
 # scripts/betterleaks/classify.ts. Excluded from language stats and collapsed in pull request diffs.
 corpus/corpus.json linguist-generated=true
-corpus/betterleaks.json linguist-generated=true
 scripts/betterleaks/shapes.json linguist-generated=true
 scripts/betterleaks/classification.json linguist-generated=true
